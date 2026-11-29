@@ -112,6 +112,36 @@ export const apps: App[] = [
       {image: '/media/yks/kare-3.webp', title: 'İstatistik', body: 'Haftanın, ayın ve yılın dökümü tek ekranda.'},
     ],
   },
+  {
+    id: 'kpss',
+    name: 'KPSS & AGS Takip Çizelgesi',
+    kind: 'Uygulama · ANDROID',
+    tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
+    body: 'Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çözdüm, tekrar yaptım. Hangi konu bitti, hangisi yarım kaldı, tek bakışta gör.',
+    facts: ['Genel Yetenek ve Genel Kültür konuları hazır', 'A grubu alan bilgisi ve AGS dersleri tek dokunuşla', 'Soru sayını kaydet, ilerlemeni hafta hafta gör'],
+    icon: '/media/kpss/icon.webp',
+    poster: '/media/kpss/poster.jpg',
+    video: '8wU_IGJkuOg',
+    videoTitle: 'KPSS & AGS Takip Çizelgesi tanıtım videosu',
+    actions: [
+      {label: 'Testçi ol ve indir', href: 'https://play.google.com/apps/testing/com.kpssagstakip', external: true},
+      {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=8wU_IGJkuOg', external: true},
+    ],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Uygulama Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.kpssagstakip'},
+      ],
+    },
+    stills: [
+      {image: '/media/kpss/kare-1.webp', title: 'Tek liste', body: 'GY, GK, alan bilgisi ve AGS dersleri yan yana.'},
+      {image: '/media/kpss/kare-2.webp', title: 'Soru kaydı', body: 'Bugün kaç soru çözdün? Birkaç dokunuşla ekle.'},
+      {image: '/media/kpss/kare-3.webp', title: 'AGS dersleri', body: 'Öğretmenlik sınavı dersleri ayrı sekmede hazır.'},
+    ],
+  },
 ];
 
 export const shelf = {
@@ -125,13 +155,13 @@ export const shelf = {
 export const reel = {
   eyebrow: 'Kareler',
   heading: 'İçeriden görüntüler.',
-  body: 'Oyundan ve uygulamadan gerçek ekranlar. Kaydırdıkça şerit yana akar.',
+  body: 'Oyundan ve uygulamalardan gerçek ekranlar. Kaydırdıkça şerit yana akar.',
 };
 
 export const next = {
   eyebrow: 'Sırada',
   heading: 'Raf daha dolmadı.',
-  body: 'Yeni uygulamalar yolda. Yayına girdikçe bu sayfaya eklenecek; o zamana kadar ikisini de denemek serbest.',
+  body: 'Yeni uygulamalar yolda. Yayına girdikçe bu sayfaya eklenecek; o zamana kadar hepsini denemek serbest.',
   links: [
     {label: 'Google Play’de POFITO STUDIO', href: links.play},
     {label: 'YouTube kanalı', href: links.youtube},

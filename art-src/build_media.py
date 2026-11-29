@@ -94,6 +94,28 @@ for i, name in enumerate(shots, start=1):
     card.paste(s, (x, y), rounded(s.size, 36))
     card.save(out(f"media/yks/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- KPSS & AGS Konu Takip ------------------------------------------------------
+# Aynı depodan derlenen ikinci sınav; mor zemin uygulamanın kendi rengi.
+Image.open(YKS / "assets/kpss/icon.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/kpss/icon.webp"), "WEBP", quality=90)
+Image.open(YKS / "tanitim-video/kapak/kpss/kapak-v2.jpg").convert("RGB").save(out("media/kpss/poster.jpg"), quality=84)
+for i, name in enumerate(["01-ana-ekran", "03-soru-ekle", "07-ags-sekme"], start=1):
+    W, H = 840, 1120
+    card = Image.new("RGB", (W, H), (40, 22, 66))
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse((-100, 300, W + 100, H + 400), fill=120)
+    card.paste(Image.new("RGB", (W, H), (120, 64, 170)), (0, 0), glow.filter(ImageFilter.GaussianBlur(160)))
+    s = Image.open(YKS / f"tanitim-video/public/kpss/{name}.png").convert("RGB")
+    s = s.crop((0, 0, s.width, round(s.width * 2240 / 1260)))  # YKS karelerinin oranı
+    ph = 980
+    s = s.resize((round(s.width * ph / s.height), ph), Image.LANCZOS)
+    x, y = (W - s.width) // 2, 96
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x - 4, y + 18, x + s.width + 4, y + ph + 30), 44, fill=150)
+    card.paste(Image.new("RGB", (W, H), (12, 6, 24)), (0, 0), sh.filter(ImageFilter.GaussianBlur(28)))
+    ImageDraw.Draw(card).rounded_rectangle((x - 10, y - 10, x + s.width + 10, y + ph + 10), 46, fill=(20, 12, 34))
+    card.paste(s, (x, y), rounded(s.size, 36))
+    card.save(out(f"media/kpss/kare-{i}.webp"), "WEBP", quality=84)
+
 for p in sorted(PUB.rglob("*")):
     if p.is_file() and "layers" not in p.parts:
         print(p.relative_to(PUB), p.stat().st_size // 1024, "KB")

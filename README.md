@@ -69,6 +69,32 @@ TYT ve AYT konularını ders ders takip et, çözdüğün soruları kaydet, nere
 
 ---
 
+### <img src="public/media/kpss/icon.webp" width="32" align="top" alt=""> KPSS & AGS Takip Çizelgesi
+
+**Uygulama · Android** · *Bitirdin mi, yoksa sadece çalıştın mı?*
+
+Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çözdüm, tekrar yaptım. Hangi konu bitti, hangisi yarım kaldı, tek bakışta gör.
+
+- Genel Yetenek ve Genel Kültür konuları hazır
+- A grubu alan bilgisi ve AGS dersleri tek dokunuşla
+- Soru sayını kaydet, ilerlemeni hafta hafta gör
+
+<a href="https://www.youtube.com/watch?v=8wU_IGJkuOg"><img src="public/media/kpss/poster.jpg" width="640" alt="KPSS & AGS Takip Çizelgesi tanıtım videosu (YouTube)"></a>
+
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=8wU_IGJkuOg)
+
+| Tek liste | Soru kaydı | AGS dersleri |
+|---|---|---|
+| <img src="public/media/kpss/kare-1.webp" width="200" alt="Tek liste"> | <img src="public/media/kpss/kare-2.webp" width="200" alt="Soru kaydı"> | <img src="public/media/kpss/kare-3.webp" width="200" alt="AGS dersleri"> |
+| GY, GK, alan bilgisi ve AGS dersleri yan yana. | Bugün kaç soru çözdün? Birkaç dokunuşla ekle. | Öğretmenlik sınavı dersleri ayrı sekmede hazır. |
+
+**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
+
+1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
+2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.kpssagstakip): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+
+---
+
 ## Site
 
 <p>
