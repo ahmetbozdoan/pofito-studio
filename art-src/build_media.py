@@ -116,6 +116,29 @@ for i, name in enumerate(["01-ana-ekran", "03-soru-ekle", "07-ags-sekme"], start
     card.paste(s, (x, y), rounded(s.size, 36))
     card.save(out(f"media/kpss/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- Yol Durumu -----------------------------------------------------------------
+# Tanıtım videosu yok: kapak, Play'in öne çıkan görselinden 16:9'a kırpılır. Amber/koyu zemin uygulamanın kendi rengi.
+YOL = ROOT.parent / "traffic-alert" / "docs" / "play" / "gorseller"
+Image.open(YOL / "simge-512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/yol/icon.webp"), "WEBP", quality=90)
+cover(Image.open(YOL / "one-cikan-gorsel-1024x500.png").convert("RGB"), 1280, 720).save(out("media/yol/poster.jpg"), quality=86)
+for i, name in enumerate(["karsilama", "rota-secimi", "ayarlar-ses"], start=1):
+    W, H = 840, 1120
+    card = Image.new("RGB", (W, H), (30, 22, 12))
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse((-100, 300, W + 100, H + 400), fill=110)
+    card.paste(Image.new("RGB", (W, H), (170, 110, 20)), (0, 0), glow.filter(ImageFilter.GaussianBlur(160)))
+    s = Image.open(YOL / f"ham/{name}.png").convert("RGB")
+    s = s.crop((0, 0, s.width, round(s.width * 2240 / 1260)))  # YKS karelerinin oranı
+    ph = 980
+    s = s.resize((round(s.width * ph / s.height), ph), Image.LANCZOS)
+    x, y = (W - s.width) // 2, 96
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x - 4, y + 18, x + s.width + 4, y + ph + 30), 44, fill=150)
+    card.paste(Image.new("RGB", (W, H), (12, 8, 4)), (0, 0), sh.filter(ImageFilter.GaussianBlur(28)))
+    ImageDraw.Draw(card).rounded_rectangle((x - 10, y - 10, x + s.width + 10, y + ph + 10), 46, fill=(22, 16, 8))
+    card.paste(s, (x, y), rounded(s.size, 36))
+    card.save(out(f"media/yol/kare-{i}.webp"), "WEBP", quality=84)
+
 for p in sorted(PUB.rglob("*")):
     if p.is_file() and "layers" not in p.parts:
         print(p.relative_to(PUB), p.stat().st_size // 1024, "KB")

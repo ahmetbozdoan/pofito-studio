@@ -95,6 +95,30 @@ Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çöz
 
 ---
 
+### <img src="public/media/yol/icon.webp" width="32" align="top" alt=""> Yol Durumu: Trafik Uyarısı
+
+**Uygulama · Android** · *Yol açık mı? Binince öğren.*
+
+Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle söyler: "Yol açık." ya da "Trafik var." Uygulamayı açman, ekrana bakman gerekmez.
+
+- Her gün gittiğin yolu sen seçersin
+- Sabah ve akşam yolculukları için ayrı saatler
+- Seni takip etmez; hesap yok, reklam yok
+
+<img src="public/media/yol/poster.jpg" width="640" alt="Yol Durumu: Yol açık tabelası ve uygulamanın adı">
+
+| Ekrana bakmadan | Kendi yolun | Kadın ya da erkek sesi |
+|---|---|---|
+| <img src="public/media/yol/kare-1.webp" width="200" alt="Ekrana bakmadan"> | <img src="public/media/yol/kare-2.webp" width="200" alt="Kendi yolun"> | <img src="public/media/yol/kare-3.webp" width="200" alt="Kadın ya da erkek sesi"> |
+| Arabaya binince yolun durumunu telefon söyler. | En hızlısına değil, senin her gün gittiğin yola bakar. | Sesleri dinle, hoşuna gideni seç. |
+
+**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
+
+1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
+2. [Testçi ol ve indir](https://play.google.com/apps/testing/app.yoldurumu): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+
+---
+
 ## Site
 
 <p>

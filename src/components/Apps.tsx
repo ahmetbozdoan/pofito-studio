@@ -2,12 +2,14 @@ import {useState} from 'react';
 import {apps, shelf, type App} from '../content';
 import {useReveals} from '../hooks/useReveals';
 
-/** Kapak görseli; tıklanınca YouTube oynatıcısı yüklenir (öncesinde hiçbir istek gitmez). */
+/** Kapak görseli; tıklanınca YouTube oynatıcısı yüklenir (öncesinde hiçbir istek gitmez). Videosu olmayan uygulamada kapak sabit durur. */
 function Video({app}: {app: App}) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="relative aspect-video overflow-hidden rounded-[28px] bg-void-2 ring-1 ring-white/10">
-      {playing ? (
+      {!app.video ? (
+        <img src={app.poster} alt={app.videoTitle} width={1280} height={720} loading="lazy" decoding="async" className="size-full object-cover" />
+      ) : playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${app.video}?autoplay=1&rel=0`}
           title={app.videoTitle}

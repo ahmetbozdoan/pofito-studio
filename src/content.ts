@@ -49,8 +49,9 @@ export type App = {
   facts: string[];
   icon: string;
   poster: string;
-  /** YouTube video kimliği (watch?v=...). */
-  video: string;
+  /** YouTube video kimliği (watch?v=...). Yoksa kapak sabit görsel olarak durur. */
+  video?: string;
+  /** Videonun ya da (video yoksa) kapak görselinin açıklaması. */
   videoTitle: string;
   /** İlki ana düğme olur. */
   actions: {label: string; href: string; external?: boolean}[];
@@ -140,6 +141,32 @@ export const apps: App[] = [
       {image: '/media/kpss/kare-1.webp', title: 'Tek liste', body: 'GY, GK, alan bilgisi ve AGS dersleri yan yana.'},
       {image: '/media/kpss/kare-2.webp', title: 'Soru kaydı', body: 'Bugün kaç soru çözdün? Birkaç dokunuşla ekle.'},
       {image: '/media/kpss/kare-3.webp', title: 'AGS dersleri', body: 'Öğretmenlik sınavı dersleri ayrı sekmede hazır.'},
+    ],
+  },
+  {
+    id: 'yol',
+    name: 'Yol Durumu: Trafik Uyarısı',
+    kind: 'Uygulama · ANDROID',
+    tagline: 'Yol açık mı? Binince öğren.',
+    body: 'Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle söyler: “Yol açık.” ya da “Trafik var.” Uygulamayı açman, ekrana bakman gerekmez.',
+    facts: ['Her gün gittiğin yolu sen seçersin', 'Sabah ve akşam yolculukları için ayrı saatler', 'Seni takip etmez; hesap yok, reklam yok'],
+    icon: '/media/yol/icon.webp',
+    poster: '/media/yol/poster.jpg',
+    videoTitle: 'Yol Durumu: “Yol açık” tabelası ve uygulamanın adı',
+    actions: [{label: 'Testçi ol ve indir', href: 'https://play.google.com/apps/testing/app.yoldurumu', external: true}],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Uygulama Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/app.yoldurumu'},
+      ],
+    },
+    stills: [
+      {image: '/media/yol/kare-1.webp', title: 'Ekrana bakmadan', body: 'Arabaya binince yolun durumunu telefon söyler.'},
+      {image: '/media/yol/kare-2.webp', title: 'Kendi yolun', body: 'En hızlısına değil, senin her gün gittiğin yola bakar.'},
+      {image: '/media/yol/kare-3.webp', title: 'Kadın ya da erkek sesi', body: 'Sesleri dinle, hoşuna gideni seç.'},
     ],
   },
 ];
