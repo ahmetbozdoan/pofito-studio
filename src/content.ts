@@ -40,8 +40,24 @@ export const hero = {
 
 export type Still = {image: string; title: string; body: string; wide?: boolean};
 
+/** Ana sayfadaki "Kim için?" seçicisinin seçenekleri. */
+export const audiences = [
+  {id: 'hepsi', label: 'Hepsi'},
+  {id: 'cocuk', label: 'Çocuğum için'},
+  {id: 'sinav', label: 'Sınava hazırlanıyorum'},
+  {id: 'surucu', label: 'Her gün araba kullanıyorum'},
+  {id: 'oyun', label: 'Oyun oynamak istiyorum'},
+] as const;
+export type Audience = Exclude<(typeof audiences)[number]['id'], 'hepsi'>;
+
 export type App = {
   id: string;
+  /** Uygulamanın kendi sayfası: pofitostudio.com/<slug>. /bocukroll/ tarayıcı oyununa ayrılmış, kullanma. */
+  slug: string;
+  /** Hangi ziyaretçiye önerilir. */
+  for: Audience[];
+  /** Google Play: mağaza sayfası ya da kapalı testte "Testçi ol" sayfası. */
+  play: {url: string; testing?: boolean};
   name: string;
   kind: string;
   tagline: string;
@@ -53,7 +69,7 @@ export type App = {
   video?: string;
   /** Videonun ya da (video yoksa) kapak görselinin açıklaması. */
   videoTitle: string;
-  /** İlki ana düğme olur. */
+  /** İndirme dışındaki bağlantılar (tarayıcıda oyna, YouTube). */
   actions: {label: string; href: string; external?: boolean}[];
   note?: string;
   /** Sıralı adımlar (ör. kapalı teste katılım). Düğmelerin altında kutu olarak görünür. */
@@ -63,7 +79,39 @@ export type App = {
 
 export const apps: App[] = [
   {
+    id: 'pofito',
+    slug: 'pofito',
+    for: ['cocuk', 'oyun'],
+    play: {url: 'https://play.google.com/apps/testing/com.pofitostudio.playtime', testing: true},
+    name: 'Pofito: İngilizce Oyunlar',
+    kind: 'Oyun · ANDROID',
+    tagline: 'Oynarken İngilizce kulağına yerleşir.',
+    body: 'Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. Çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar.',
+    facts: ['3-7 yaş için 29 küçük oyun', 'Renkler, sayılar, hayvanlar, duygular ve daha fazlası', 'Sınav, puan, ceza yok; yanlışa dostça bir “bir daha dene”', 'Reklam yok, internetsiz çalışır'],
+    icon: '/media/pofito/icon.webp',
+    poster: '/media/pofito/poster.jpg',
+    videoTitle: 'Pofito ve keçe arkadaşları çimenlerin üstünde',
+    actions: [],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.pofitostudio.playtime'},
+      ],
+    },
+    stills: [
+      {image: '/media/pofito/kare-1.webp', title: 'Büyük Yarış', body: 'Doğru kartı seç, koşu sürsün.', wide: true},
+      {image: '/media/pofito/kare-2.webp', title: 'Bahçe', body: 'Ek, sula, büyüt; her şeyin İngilizcesini duy.', wide: true},
+      {image: '/media/pofito/kare-3.webp', title: 'Bubu nasıl hissediyor?', body: 'Mutlu, üzgün, şaşkın: duyguları sesle ve yüzle tanı.', wide: true},
+    ],
+  },
+  {
     id: 'bocukroll',
+    slug: 'bocuk-roll',
+    for: ['oyun'],
+    play: {url: 'https://play.google.com/apps/testing/com.bocuk.roll', testing: true},
     name: 'Böcük Roll',
     kind: 'Oyun · ANDROID ve tarayıcı',
     tagline: 'Bütün mahalle terlikle peşinde.',
@@ -94,6 +142,9 @@ export const apps: App[] = [
   },
   {
     id: 'yks',
+    slug: 'yks-takip',
+    for: ['sinav'],
+    play: {url: 'https://play.google.com/store/apps/details?id=com.ykstakip'},
     name: 'YKS Konu Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Defter tutmayı bırak.',
@@ -104,7 +155,6 @@ export const apps: App[] = [
     video: 'uwNremHrxBc',
     videoTitle: 'YKS Konu Takip Çizelgesi tanıtım videosu',
     actions: [
-      {label: 'Google Play’den indir', href: 'https://play.google.com/store/apps/details?id=com.ykstakip', external: true},
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=uwNremHrxBc', external: true},
     ],
     stills: [
@@ -115,6 +165,9 @@ export const apps: App[] = [
   },
   {
     id: 'kpss',
+    slug: 'kpss-ags-takip',
+    for: ['sinav'],
+    play: {url: 'https://play.google.com/apps/testing/com.kpssagstakip', testing: true},
     name: 'KPSS & AGS Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
@@ -125,7 +178,6 @@ export const apps: App[] = [
     video: '8wU_IGJkuOg',
     videoTitle: 'KPSS & AGS Takip Çizelgesi tanıtım videosu',
     actions: [
-      {label: 'Testçi ol ve indir', href: 'https://play.google.com/apps/testing/com.kpssagstakip', external: true},
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=8wU_IGJkuOg', external: true},
     ],
     note: 'Google Play sürümü kapalı testte',
@@ -145,6 +197,9 @@ export const apps: App[] = [
   },
   {
     id: 'yol',
+    slug: 'yol-durumu',
+    for: ['surucu'],
+    play: {url: 'https://play.google.com/apps/testing/app.yoldurumu', testing: true},
     name: 'Yol Durumu: Trafik Uyarısı',
     kind: 'Uygulama · ANDROID',
     tagline: 'Yol açık mı? Binince öğren.',
@@ -153,7 +208,7 @@ export const apps: App[] = [
     icon: '/media/yol/icon.webp',
     poster: '/media/yol/poster.jpg',
     videoTitle: 'Yol Durumu: “Yol açık” tabelası ve uygulamanın adı',
-    actions: [{label: 'Testçi ol ve indir', href: 'https://play.google.com/apps/testing/app.yoldurumu', external: true}],
+    actions: [],
     note: 'Google Play sürümü kapalı testte',
     join: {
       title: 'Test grubumuza katıl',
@@ -173,16 +228,32 @@ export const apps: App[] = [
 
 export const shelf = {
   eyebrow: 'Uygulamalar',
-  heading: 'Az ama özenli.',
+  heading: 'Hangisi sana göre?',
   body: 'Pofito Studio küçük bir stüdyo. Her uygulamayı kendimiz kullanmak isteyeceğimiz kadar özenle yapıyoruz.',
-  count: `${apps.length} uygulama yayında`,
+  filter: 'Kim için?',
+  count: (n: number) => `${n} uygulama`,
+  open: 'İncele',
   play: 'Oynat',
+  status: {live: 'Google Play’de', testing: 'Kapalı testte'},
+};
+
+/** İndirme kutusu: ziyaretçinin cihazına göre değişir. */
+export const download = {
+  eyebrow: 'İndir',
+  play: 'Google Play’den indir',
+  open: 'Google Play’de aç',
+  qrTitle: 'Telefonunla okut',
+  qrBody: 'Telefonunun kamerasını kareye tut. Bu sayfa telefonunda açılır, oradan indirirsin.',
+  ios: 'Şimdilik yalnız Android’de',
+  iosBody: 'iPhone sürümü henüz yok. Bu sayfayı Android bir telefondan açarak indirebilirsin.',
+  others: 'Diğer uygulamalar',
+  back: 'Bütün uygulamalar',
 };
 
 export const reel = {
   eyebrow: 'Kareler',
   heading: 'İçeriden görüntüler.',
-  body: 'Oyundan ve uygulamalardan gerçek ekranlar. Kaydırdıkça şerit yana akar.',
+  body: 'Oyunlardan ve uygulamalardan gerçek ekranlar. Kaydırdıkça şerit yana akar.',
 };
 
 export const next = {

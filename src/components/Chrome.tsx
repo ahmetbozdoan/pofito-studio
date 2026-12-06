@@ -15,12 +15,16 @@ function Mark({className = ''}: {className?: string}) {
   return <img src={brand.mark} alt="" aria-hidden="true" width={320} height={320} className={className} />;
 }
 
-export function Header() {
+/** Uygulama sayfasında menü bağlantıları ana sayfanın bölümlerine gider. */
+const href = (hash: string, home: boolean) => (home ? hash : `/${hash}`);
+
+export function Header({home}: {home: boolean}) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 text-white">
-      <div className="flex items-center justify-between px-4 pt-4 sm:px-6 sm:pt-5 md:px-[3vw]">
-        <a href="#top" onClick={(e) => go(e)} className="flex items-center gap-2.5" aria-label={`${brand.name}: başa dön`}>
+    <header className={`fixed inset-x-0 top-0 z-50 text-white ${home ? '' : 'bg-void/85 backdrop-blur-xl'}`}>
+      {/* Ana sayfada başlık sahnenin üstünde süzülür; uygulama sayfasında yazının üstüne binmesin diye zemini var. */}
+      <div className={`flex items-center justify-between px-4 pt-4 sm:px-6 sm:pt-5 md:px-[3vw] ${home ? '' : 'pb-4 sm:pb-5'}`}>
+        <a href={home ? '#top' : '/'} onClick={(e) => go(e)} className="flex items-center gap-2.5" aria-label={home ? `${brand.name}: başa dön` : `${brand.name}: ana sayfa`}>
           <Mark className="size-8" />
           <span className="font-display text-[0.875rem] font-medium tracking-[0.3em]">
             {brand.wordmark} <span className="text-white/55 max-sm:hidden">{brand.suffix}</span>
@@ -28,11 +32,11 @@ export function Header() {
         </a>
         <nav aria-label="Ana menü" className="hidden items-center gap-8 md:flex">
           {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={(e) => go(e)} className="font-mono text-label text-white/75 uppercase transition-colors duration-200 hover:text-white">
+            <a key={item.href} href={href(item.href, home)} onClick={(e) => go(e)} className="font-mono text-label text-white/75 uppercase transition-colors duration-200 hover:text-white">
               {item.label}
             </a>
           ))}
-          <a href="#uygulamalar" onClick={(e) => go(e)} className="rounded-full bg-white px-5 py-2.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-moon">
+          <a href={href('#uygulamalar', home)} onClick={(e) => go(e)} className="rounded-full bg-white px-5 py-2.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-moon">
             {hero.cta}
           </a>
         </nav>
@@ -42,7 +46,7 @@ export function Header() {
       </div>
       <div id="menu" inert={!open} className={`fixed inset-0 -z-10 flex flex-col justify-center gap-6 bg-void/95 px-6 backdrop-blur-xl transition-opacity md:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         {nav.map((item, i) => (
-          <a key={item.href} href={item.href} onClick={(e) => go(e, () => setOpen(false))} className="flex items-baseline gap-4 font-display text-[1.625rem] font-medium tracking-[-0.01em]">
+          <a key={item.href} href={href(item.href, home)} onClick={(e) => go(e, () => setOpen(false))} className="flex items-baseline gap-4 font-display text-[1.625rem] font-medium tracking-[-0.01em]">
             <span className="font-mono text-label text-moon">0{i + 1}</span>
             {item.label}
           </a>

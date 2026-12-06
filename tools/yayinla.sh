@@ -26,6 +26,6 @@ yukle() {
   fi
 }
 cd "$DIST" || exit 1
-for f in $(find . -type f ! -name index.html | sed 's|^\./||' | sort); do yukle "$f"; done
+for f in $(find . -type f ! -path ./index.html | sed 's|^\./||' | sort); do yukle "$f"; done
 yukle index.html
 echo "bitti: $n dosya yuklendi -> https://pofitostudio.com/"

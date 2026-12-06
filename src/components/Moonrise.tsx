@@ -19,7 +19,8 @@ import {onFrame} from '../lib/scroll';
  * Üstte ince bir gösterge katmanı: akşam saati ve ayın yüksekliği.
  */
 
-const STAGE_VH = 440;
+// Kısa tutuldu: ziyaretçi uygulama rafına çabuk insin (önceden 440).
+const STAGE_VH = 320;
 
 type LayerName = 'sky' | 'moon' | 'hills' | 'clouds' | 'pofito' | 'ground';
 const ORDER: LayerName[] = ['sky', 'moon', 'hills', 'clouds', 'pofito', 'ground'];

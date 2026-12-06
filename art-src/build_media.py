@@ -139,6 +139,14 @@ for i, name in enumerate(["karsilama", "rota-secimi", "ayarlar-ses"], start=1):
     card.paste(s, (x, y), rounded(s.size, 36))
     card.save(out(f"media/yol/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- Pofito: İngilizce Oyunlar -------------------------------------------------------
+# Tanıtım videosu yok: kapak, Play'in öne çıkan görselinden 16:9'a kırpılır. Yatay oyun; kareler Böcük gibi geniş.
+POF = ROOT.parent / "ingilizce-oyun" / "docs" / "yayin" / "gorseller"
+Image.open(POF / "icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/pofito/icon.webp"), "WEBP", quality=90)
+cover(Image.open(POF / "feature_1024x500.png").convert("RGB"), 1280, 720).save(out("media/pofito/poster.jpg"), quality=86)
+for i, name in enumerate(["screen_02_yaris", "screen_07_garden", "screen_08_duygu"], start=1):
+    cover(Image.open(POF / f"{name}.png").convert("RGB"), 1400, 1120).save(out(f"media/pofito/kare-{i}.webp"), "WEBP", quality=82)
+
 for p in sorted(PUB.rglob("*")):
     if p.is_file() and "layers" not in p.parts:
         print(p.relative_to(PUB), p.stat().st_size // 1024, "KB")

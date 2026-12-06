@@ -1,0 +1,104 @@
+import {useState} from 'react';
+import {apps, audiences, download, shelf, type App, type Audience} from '../content';
+import {useReveals} from '../hooks/useReveals';
+import {device} from '../lib/device';
+import {appPath} from '../lib/route';
+
+/** Rafta bir uygulama: kapak, simge, tek cümle. Bütün kart uygulamanın sayfasına gider. */
+export function AppCard({app, compact = false}: {app: App; compact?: boolean}) {
+  const direct = device === 'android' && !app.play.testing;
+  return (
+    <article className="group relative flex flex-col overflow-hidden rounded-[28px] bg-void-2 ring-1 ring-white/10 transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-moon/50">
+      {!compact && (
+        <div className="relative aspect-video overflow-hidden">
+          <img src={app.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
+          <span className="absolute top-3 left-3 rounded-full bg-void/80 px-3 py-1.5 font-mono text-label text-white uppercase backdrop-blur">
+            {app.play.testing ? shelf.status.testing : shelf.status.live}
+          </span>
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <div className="flex items-center gap-3.5">
+          <img src={app.icon} alt="" width={256} height={256} loading="lazy" decoding="async" className="size-12 shrink-0 rounded-[12px] ring-1 ring-white/10" />
+          <div className="min-w-0">
+            <h3 className="font-display text-[1.0625rem] leading-[1.2] font-medium tracking-[-0.01em] text-white">
+              {/* Kartın tamamı tıklanır: bağlantının görünmez katmanı bütün kartı kaplar. */}
+              <a href={appPath(app)} className="after:absolute after:inset-0 after:content-['']">
+                {app.name}
+              </a>
+            </h3>
+            <p className="mt-1 font-mono text-label text-moon uppercase">{app.kind}</p>
+          </div>
+        </div>
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-mist/75">{app.tagline}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          <span className="font-mono text-label text-white/70 uppercase transition-colors duration-200 group-hover:text-moon">
+            {shelf.open} <span aria-hidden="true">→</span>
+          </span>
+          {direct && (
+            <a href={app.play.url} target="_blank" rel="noopener" className="relative z-10 rounded-full bg-moon px-4 py-2.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
+              {download.play}
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Ana sayfanın uygulama rafı: "Kim için?" seçicisi ve uygulama kartları. */
+export function Rack() {
+  const ref = useReveals<HTMLElement>();
+  const [who, setWho] = useState<'hepsi' | Audience>('hepsi');
+  const shown = apps.filter((a) => who === 'hepsi' || a.for.includes(who));
+  return (
+    <section ref={ref} id="uygulamalar" aria-labelledby="uygulamalar-title" className="relative bg-void px-4 pt-24 pb-28 sm:px-6 md:px-[6vw] md:pt-32 md:pb-40">
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
+        <div>
+          <p className="font-mono text-label text-moon uppercase">{shelf.eyebrow}</p>
+          <h2 id="uygulamalar-title" className="mt-4 font-display text-display font-medium text-white">
+            {shelf.heading}
+          </h2>
+          <p className="mt-5 max-w-[34rem] text-body text-mist/70">{shelf.body}</p>
+        </div>
+        <p className="font-mono text-label text-mist/50 uppercase" aria-live="polite">
+          {shelf.count(shown.length)}
+        </p>
+      </div>
+
+      <div className="mt-10 md:mt-14" data-reveal>
+        <p id="kim-icin" className="font-mono text-label text-mist/60 uppercase">
+          {shelf.filter}
+        </p>
+        <div role="group" aria-labelledby="kim-icin" className="mt-3 flex flex-wrap gap-2">
+          {audiences.map((a) => {
+            const on = who === a.id;
+            return (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setWho(a.id)}
+                className={`rounded-full px-4 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-200 ${
+                  on ? 'bg-moon text-void' : 'text-white ring-1 ring-white/20 hover:bg-white/10'
+                }`}
+              >
+                {a.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-10 md:gap-6">
+        {shown.map((app) => (
+          <li key={app.id} className="flex">
+            <div className="flex w-full flex-col [&>article]:flex-1">
+              <AppCard app={app} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

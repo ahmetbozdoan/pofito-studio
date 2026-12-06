@@ -21,6 +21,31 @@ Bu depo, Pofito Studio'nun tanıtım sitesinin kaynak kodudur. Sayfa kaydırdık
 
 ## Uygulamalar
 
+### <img src="public/media/pofito/icon.webp" width="32" align="top" alt=""> Pofito: İngilizce Oyunlar
+
+**Oyun · Android** · *Oynarken İngilizce kulağına yerleşir.*
+
+Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. Çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar.
+
+- 3-7 yaş için 29 küçük oyun
+- Renkler, sayılar, hayvanlar, duygular ve daha fazlası
+- Sınav, puan, ceza yok; yanlışa dostça bir "bir daha dene"
+- Reklam yok, internetsiz çalışır
+
+<img src="public/media/pofito/poster.jpg" width="640" alt="Pofito ve keçe arkadaşları çimenlerin üstünde">
+
+| Büyük Yarış | Bahçe | Bubu nasıl hissediyor? |
+|---|---|---|
+| <img src="public/media/pofito/kare-1.webp" width="240" alt="Büyük Yarış"> | <img src="public/media/pofito/kare-2.webp" width="240" alt="Bahçe"> | <img src="public/media/pofito/kare-3.webp" width="240" alt="Bubu nasıl hissediyor?"> |
+| Doğru kartı seç, koşu sürsün. | Ek, sula, büyüt; her şeyin İngilizcesini duy. | Mutlu, üzgün, şaşkın: duyguları sesle ve yüzle tanı. |
+
+**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
+
+1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
+2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.pofitostudio.playtime): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+
+---
+
 ### <img src="public/media/bocuk/icon.webp" width="32" align="top" alt=""> Böcük Roll
 
 **Oyun · Android ve tarayıcı** · *Bütün mahalle terlikle peşinde.*
