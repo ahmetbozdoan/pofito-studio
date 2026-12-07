@@ -61,7 +61,7 @@ export function Rack() {
           </h2>
           <p className="mt-5 max-w-[34rem] text-body text-mist/70">{shelf.body}</p>
         </div>
-        <p className="font-mono text-label text-mist/50 uppercase" aria-live="polite">
+        <p className="font-mono text-label text-mist/65 uppercase" aria-live="polite">
           {shelf.count(shown.length)}
         </p>
       </div>

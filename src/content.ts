@@ -14,6 +14,7 @@ export const brand = {
   suffix: 'STUDIO',
   site: 'pofitostudio.com',
   mark: '/brand/pofito.webp',
+  markSmall: '/brand/pofito-64.webp',
   mascot: '/brand/pofito-el.webp',
 };
 
@@ -73,6 +74,8 @@ export type App = {
   poster: string;
   /** YouTube video kimliği (watch?v=...). Yoksa kapak sabit görsel olarak durur. */
   video?: string;
+  /** YouTube videosunun yayın günü (yapısal verideki uploadDate). */
+  videoDate?: string;
   /** Kapakta sessiz dönen kısa oynanış videosu: /media/<id>/dongu (.mp4 ve .jpg); date: hazırlandığı gün; tall: dikey (telefon) çekim. */
   clip?: {src: string; date: string; tall?: boolean};
   /** Videonun ya da (video yoksa) kapak görselinin açıklaması. */
@@ -100,6 +103,7 @@ export const apps: App[] = [
     icon: '/media/pofito/icon.webp',
     poster: '/media/pofito/poster.jpg',
     video: 'e4tOIWOCTlo',
+    videoDate: '2026-12-07',
     videoTitle: 'Pofito: İngilizce Oyunlar tanıtım videosu',
     clip: {src: '/media/pofito/dongu', date: '2026-12-07'},
     actions: [],
@@ -132,6 +136,7 @@ export const apps: App[] = [
     icon: '/media/bocuk/icon.webp',
     poster: '/media/bocuk/poster.jpg',
     video: 'C4r57BJzDXc',
+    videoDate: '2026-11-25',
     videoTitle: 'Böcük Roll oynanış fragmanı',
     actions: [
       {label: 'Tarayıcıda oyna', href: '/bocukroll/'},
@@ -166,6 +171,7 @@ export const apps: App[] = [
     icon: '/media/sumshot/icon.webp',
     poster: '/media/sumshot/poster.jpg',
     video: 'fvJ77z0NsKE',
+    videoDate: '2026-12-07',
     videoTitle: 'Sumshot tanıtım videosu',
     clip: {src: '/media/sumshot/dongu', date: '2026-12-07', tall: true},
     actions: [],
@@ -198,6 +204,7 @@ export const apps: App[] = [
     icon: '/media/wordfling/icon.webp',
     poster: '/media/wordfling/poster.jpg',
     video: 'oXrUxfUh8J0',
+    videoDate: '2026-12-07',
     videoTitle: 'Wordfling tanıtım videosu',
     clip: {src: '/media/wordfling/dongu', date: '2026-12-07', tall: true},
     actions: [],
@@ -230,6 +237,7 @@ export const apps: App[] = [
     icon: '/media/yks/icon.webp',
     poster: '/media/yks/poster.jpg',
     video: 'uwNremHrxBc',
+    videoDate: '2026-11-25',
     videoTitle: 'YKS Konu Takip Çizelgesi tanıtım videosu',
     actions: [
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=uwNremHrxBc', external: true},
@@ -254,6 +262,7 @@ export const apps: App[] = [
     icon: '/media/kpss/icon.webp',
     poster: '/media/kpss/poster.jpg',
     video: '8wU_IGJkuOg',
+    videoDate: '2026-11-26',
     videoTitle: 'KPSS & AGS Takip Çizelgesi tanıtım videosu',
     actions: [
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=8wU_IGJkuOg', external: true},

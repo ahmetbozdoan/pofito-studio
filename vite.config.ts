@@ -45,7 +45,7 @@ function appPages(): Plugin {
       );
       for (const app of apps) {
         const url = `${SITE}/${app.slug}/`;
-        const title = `${app.name} · Pofito Studio`;
+        const title = pageTitle(app);
         const html = base
           .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n    <link rel="canonical" href="${url}" />`)
           .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(clip(`${app.tagline} ${app.body}`))}`)
@@ -67,12 +67,22 @@ function appPages(): Plugin {
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`,
       );
       writeFileSync(join(outDir, 'llms.txt'), llmsTxt());
+      writeFileSync(join(outDir, '404.html'), notFound(base));
     },
   };
 }
 
-/** Meta açıklama: en çok 155 karakter, kelime ortasında kesmeden. */
-function clip(text: string, max = 155) {
+/** Sayfa başlığı: kısa adlara (30 karakterden az) uygulamanın türü eklenir. */
+function pageTitle(app: App) {
+  const short = `${app.name} · Pofito Studio`;
+  return short.length < 30 ? `${app.name}: ${app.category.label} · Pofito Studio` : short;
+}
+
+/**
+ * Meta açıklama: en çok 125 karakter, kelime ortasında kesmeden. Türkçe harfler geniş;
+ * arama sonucunda kesilmemesi için 155 değil 125 (yaklaşık 900 piksel).
+ */
+function clip(text: string, max = 125) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
@@ -94,7 +104,8 @@ const website = {'@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`,
 function appNode(app: App) {
   const url = `${SITE}/${app.slug}/`;
   return {
-    '@type': app.category.schema === 'GameApplication' ? ['MobileApplication', 'VideoGame'] : 'MobileApplication',
+    // Tek tür: VideoGame de SoftwareApplication alt türü; iki tür birden verilince bazı denetleyiciler çelişki sayıyor.
+    '@type': app.category.schema === 'GameApplication' ? 'VideoGame' : 'MobileApplication',
     '@id': `${url}#app`,
     name: app.name,
     url,
@@ -110,7 +121,7 @@ function appNode(app: App) {
     ...(app.play.status === 'live' ? {installUrl: app.play.url, sameAs: [app.play.url]} : {}),
     ...(app.play.status !== 'soon' ? {offers: {'@type': 'Offer', price: '0', priceCurrency: 'TRY', availability: 'https://schema.org/InStock'}} : {}),
     ...(!app.video && app.clip ? {video: {'@type': 'VideoObject', name: app.videoTitle, description: app.tagline, contentUrl: `${SITE}${app.clip.src}.mp4`, thumbnailUrl: `${SITE}${app.clip.src}.jpg`, uploadDate: app.clip.date}} : {}),
-    ...(app.video ? {video: {'@type': 'VideoObject', name: app.videoTitle, embedUrl: `https://www.youtube.com/embed/${app.video}`, contentUrl: `https://www.youtube.com/watch?v=${app.video}`, thumbnailUrl: `${SITE}${app.poster}`, description: app.tagline}} : {}),
+    ...(app.video ? {video: {'@type': 'VideoObject', name: app.videoTitle, embedUrl: `https://www.youtube.com/embed/${app.video}`, contentUrl: `https://www.youtube.com/watch?v=${app.video}`, thumbnailUrl: `${SITE}${app.poster}`, description: app.tagline, ...(app.videoDate ? {uploadDate: app.videoDate} : {})}} : {}),
   };
 }
 
@@ -133,7 +144,7 @@ function appLd(app: App) {
       organization,
       website,
       appNode(app),
-      {'@type': 'WebPage', '@id': url, url, name: `${app.name} · Pofito Studio`, inLanguage: 'tr', isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': `${url}#app`}, breadcrumb: {'@id': `${url}#breadcrumb`}},
+      {'@type': 'WebPage', '@id': url, url, name: pageTitle(app), inLanguage: 'tr', isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': `${url}#app`}, breadcrumb: {'@id': `${url}#breadcrumb`}},
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -144,6 +155,46 @@ function appLd(app: App) {
       },
     ],
   };
+}
+
+/**
+ * Bulunamayan adresler için sayfa (.htaccess: ErrorDocument 404). Betik yok: uygulama
+ * yüklenirse sayfanın yerine ana sayfayı çizerdi. Biçim satır içi; site CSS'i gerekmez.
+ */
+function notFound(base: string) {
+  const head = base.slice(0, base.indexOf('</head>'))
+    .replace(/<title>[^<]*<\/title>/, '<title>Sayfa bulunamadı · Pofito Studio</title>\n    <meta name="robots" content="noindex" />')
+    .replace(/\s*<link rel="canonical"[^>]*>/, '')
+    .replace(/\s*<script type="module"[^>]*><\/script>/g, '')
+    .replace(/\s*<link rel="modulepreload"[^>]*>/g, '')
+    .replace(/\s*<link rel="preload" as="image"[^>]*>/g, '');
+  const list = apps.map((a) => `<li><a href="/${a.slug}/">${esc(a.name)}</a> <span>${esc(a.category.label)}</span></li>`).join('\n        ');
+  return `${head}
+    <style>
+      body{margin:0;min-height:100vh;background:#0c0a17;color:#d8d2e6;font-family:Manrope,system-ui,sans-serif;display:grid;place-items:center}
+      main{max-width:36rem;padding:3rem 1.5rem}
+      h1{font-family:Unbounded,system-ui,sans-serif;font-size:clamp(1.75rem,5vw,2.5rem);margin:.5rem 0 1rem;color:#fff}
+      p{line-height:1.6;color:#c9c4dd}
+      .eyebrow{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:#ffc46b}
+      a{color:#fff}
+      .home{display:inline-block;margin:1rem 0 2rem;padding:.7rem 1.3rem;border-radius:999px;background:#ffc46b;color:#0c0a17;font-weight:600;text-decoration:none}
+      ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+      li span{color:#a39dbb;font-size:.875rem}
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">404</p>
+      <h1>Bu sayfa burada değil.</h1>
+      <p>Adres değişmiş ya da yanlış yazılmış olabilir. Ana sayfaya dön ya da uygulamalardan birini aç:</p>
+      <a class="home" href="/">Ana sayfaya dön</a>
+      <ul>
+        ${list}
+      </ul>
+    </main>
+  </body>
+</html>
+`;
 }
 
 /** Yapay zekâ yanıt motorları için düz metin özet (llmstxt.org biçimi). */

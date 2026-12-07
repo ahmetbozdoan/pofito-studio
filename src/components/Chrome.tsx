@@ -10,9 +10,9 @@ function go(e: MouseEvent<HTMLAnchorElement>, then?: () => void) {
   scrollToHash(hash);
 }
 
-/** İşaret: Pofito'nun yüzü. */
+/** İşaret: Pofito'nun yüzü. Üst ve alt barda en çok 32 piksel; iki kat çözünürlükte 64 piksellik sürüm yeter. */
 function Mark({className = ''}: {className?: string}) {
-  return <img src={brand.mark} alt="" aria-hidden="true" width={320} height={320} className={className} />;
+  return <img src={brand.markSmall} alt="" aria-hidden="true" width={64} height={64} fetchPriority="high" className={className} />;
 }
 
 /** Uygulama sayfasında menü bağlantıları ana sayfanın bölümlerine gider. */
@@ -59,7 +59,7 @@ export function Header({home}: {home: boolean}) {
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-void px-4 py-8 sm:px-6 md:px-[6vw]">
-      <div className="flex flex-col gap-4 font-mono text-label text-mist/50 uppercase md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 font-mono text-label text-mist/65 uppercase md:flex-row md:items-center md:justify-between">
         <span className="flex items-center gap-2.5 text-white/80">
           <Mark className="size-6" />
           {brand.caps}

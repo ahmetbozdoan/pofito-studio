@@ -7,13 +7,13 @@ import {AppCard} from './Rack';
 /** Kapak: oynanış döngüsü (varsa) ya da sabit görsel. Dikey döngü, karartılmış kapağın ortasında telefon oranında döner. */
 function Preview({app}: {app: App}) {
   if (!app.clip) {
-    return <img src={app.poster} alt={app.video ? '' : app.videoTitle} width={1280} height={720} loading="lazy" decoding="async" className="size-full object-cover" />;
+    return <img src={app.poster} alt={app.video ? '' : app.videoTitle} width={1280} height={720} fetchPriority="high" className="size-full object-cover" />;
   }
   const clip = {src: `${app.clip.src}.mp4`, poster: `${app.clip.src}.jpg`, autoPlay: true, muted: true, loop: true, playsInline: true, preload: 'metadata', 'aria-label': app.video ? undefined : app.videoTitle};
   if (!app.clip.tall) return <video {...clip} className="size-full object-cover" />;
   return (
     <>
-      <img src={app.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" className="size-full scale-110 object-cover opacity-40 blur-md" />
+      <img src={app.poster} alt="" width={1280} height={720} fetchPriority="high" className="size-full scale-110 object-cover opacity-40 blur-md" />
       <video {...clip} className="absolute inset-y-[5%] left-1/2 h-[90%] w-auto -translate-x-1/2 rounded-[18px] shadow-2xl ring-1 ring-white/15" />
     </>
   );
@@ -71,7 +71,7 @@ export function AppPage({app}: {app: App}) {
             <img src={app.icon} alt="" width={256} height={256} decoding="async" className="size-14 rounded-[14px] ring-1 ring-white/10 md:size-16" />
             <div>
               <p className="font-mono text-label text-moon uppercase">{app.kind}</p>
-              <p className="mt-1.5 font-mono text-label text-mist/50 uppercase">{shelf.status[app.play.status]}</p>
+              <p className="mt-1.5 font-mono text-label text-mist/65 uppercase">{shelf.status[app.play.status]}</p>
             </div>
           </div>
           <h1 id={`${app.id}-title`} className="mt-6 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.02em] text-white">

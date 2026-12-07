@@ -212,7 +212,7 @@ export function Moonrise() {
             <p ref={clockRef} className="tabular-nums">
               19:30
             </p>
-            <p className="text-mist/50 max-md:hidden">{hero.clockLabel}</p>
+            <p className="text-mist/65 max-md:hidden">{hero.clockLabel}</p>
           </div>
           <div className="absolute top-16 right-3 space-y-1 text-right md:top-20 md:right-4">
             <p>
@@ -221,7 +221,7 @@ export function Moonrise() {
                 0.0°
               </span>
             </p>
-            <p className="text-mist/50 max-md:hidden">{hero.moonLabel}</p>
+            <p className="text-mist/65 max-md:hidden">{hero.moonLabel}</p>
           </div>
           <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4">{brand.site}</div>
           <div className="absolute right-3 bottom-3 flex items-center gap-2 md:right-4 md:bottom-4">
