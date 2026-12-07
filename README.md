@@ -32,7 +32,9 @@ Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İ
 - Sınav, puan, ceza yok; yanlışa dostça bir "bir daha dene"
 - Reklam yok, internetsiz çalışır
 
-<img src="public/media/pofito/poster.jpg" width="640" alt="Pofito ve keçe arkadaşları çimenlerin üstünde">
+<a href="https://www.youtube.com/watch?v=e4tOIWOCTlo"><img src="public/media/pofito/poster.jpg" width="640" alt="Pofito: İngilizce Oyunlar tanıtım videosu (YouTube)"></a>
+
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=e4tOIWOCTlo)
 
 | Büyük Yarış | Bahçe | Bubu nasıl hissediyor? |
 |---|---|---|
@@ -84,7 +86,9 @@ Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarpar
 - Her gün yeni bir günlük bulmaca
 - Süre sınırı yok; ipucu ve geri al var
 
-<img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot: oklu sayı karolarıyla üç bölüm">
+<a href="https://www.youtube.com/watch?v=DF4ybZHfBsw"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
+
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=DF4ybZHfBsw)
 
 | Dokun, uçsun | Kayalara çarpma | Günlük bulmaca |
 |---|---|---|
@@ -109,7 +113,14 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 - Her gün yeni bir kelime
 - İnternetsiz oynanır
 
-<img src="public/media/wordfling/poster.jpg" width="640" alt="Wordfling: uçan harflerle kelime kurulan üç ekran">
+**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
+
+1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
+2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.wordfling.game): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+
+<a href="https://www.youtube.com/watch?v=oXrUxfUh8J0"><img src="public/media/wordfling/poster.jpg" width="640" alt="Wordfling tanıtım videosu (YouTube)"></a>
+
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=oXrUxfUh8J0)
 
 | Harfe dokun, uçsun | Rafta beklesin | Buzlu harfler, kayalar |
 |---|---|---|

@@ -73,7 +73,7 @@ export type App = {
   poster: string;
   /** YouTube video kimliği (watch?v=...). Yoksa kapak sabit görsel olarak durur. */
   video?: string;
-  /** YouTube videosu yoksa kapakta sessiz dönen kısa oynanış videosu: /media/<id>/dongu (.mp4 ve .jpg); date: hazırlandığı gün; tall: dikey (telefon) çekim. */
+  /** Kapakta sessiz dönen kısa oynanış videosu: /media/<id>/dongu (.mp4 ve .jpg); date: hazırlandığı gün; tall: dikey (telefon) çekim. */
   clip?: {src: string; date: string; tall?: boolean};
   /** Videonun ya da (video yoksa) kapak görselinin açıklaması. */
   videoTitle: string;
@@ -99,7 +99,8 @@ export const apps: App[] = [
     facts: ['3-7 yaş için 29 küçük oyun', 'Renkler, sayılar, hayvanlar, duygular ve daha fazlası', 'Sınav, puan, ceza yok; yanlışa dostça bir “bir daha dene”', 'Reklam yok, internetsiz çalışır'],
     icon: '/media/pofito/icon.webp',
     poster: '/media/pofito/poster.jpg',
-    videoTitle: 'Pofito oynanış videosu: yarış, bahçe, duygular ve tren oyunları',
+    video: 'e4tOIWOCTlo',
+    videoTitle: 'Pofito: İngilizce Oyunlar tanıtım videosu',
     clip: {src: '/media/pofito/dongu', date: '2026-12-07'},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
@@ -164,7 +165,8 @@ export const apps: App[] = [
     facts: ['40 el yapımı bölüm, 4 dünya', 'Kayalar, buzlu karolar ve dünya finalleri', 'Her gün yeni bir günlük bulmaca', 'Süre sınırı yok; ipucu ve geri al var'],
     icon: '/media/sumshot/icon.webp',
     poster: '/media/sumshot/poster.jpg',
-    videoTitle: 'Sumshot oynanış videosu: kayalı bölüm birleşmelerle çözülüyor',
+    video: 'DF4ybZHfBsw',
+    videoTitle: 'Sumshot tanıtım videosu',
     clip: {src: '/media/sumshot/dongu', date: '2026-12-07', tall: true},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
@@ -187,7 +189,7 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Kelime bulmaca oyunu'},
     slug: 'wordfling',
     for: ['oyun', 'bulmaca'],
-    play: {status: 'soon'},
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.wordfling.game'},
     name: 'Wordfling: Uçan Harf Bulmacası',
     kind: 'Oyun · ANDROID',
     tagline: 'Harfleri uçur, kelimeyi tamamla.',
@@ -195,10 +197,19 @@ export const apps: App[] = [
     facts: ['120 el yapımı bölüm, 12 dünya', 'Her dünyada yeni bir kural: kaya, buz, kilitli harf', 'Her gün yeni bir kelime', 'İnternetsiz oynanır'],
     icon: '/media/wordfling/icon.webp',
     poster: '/media/wordfling/poster.jpg',
-    videoTitle: 'Wordfling oynanış videosu: harfler uçuyor, BALIK kelimesi tamamlanıyor',
+    video: 'oXrUxfUh8J0',
+    videoTitle: 'Wordfling tanıtım videosu',
     clip: {src: '/media/wordfling/dongu', date: '2026-12-07', tall: true},
     actions: [],
-    note: 'Yakında Google Play’de',
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.wordfling.game'},
+      ],
+    },
     stills: [
       {image: '/media/wordfling/kare-1.webp', title: 'Harfe dokun, uçsun', body: 'Harf okun yönüne uçar, kelimede yerini bulur.'},
       {image: '/media/wordfling/kare-2.webp', title: 'Rafta beklesin', body: 'Sırası gelmeyen harf rafta bekler.'},
