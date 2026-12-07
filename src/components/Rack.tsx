@@ -6,14 +6,14 @@ import {appPath} from '../lib/route';
 
 /** Rafta bir uygulama: kapak, simge, tek cümle. Bütün kart uygulamanın sayfasına gider. */
 export function AppCard({app, compact = false}: {app: App; compact?: boolean}) {
-  const direct = device === 'android' && !app.play.testing;
+  const direct = device === 'android' && app.play.status === 'live' ? app.play.url : null;
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[28px] bg-void-2 ring-1 ring-white/10 transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-moon/50">
       {!compact && (
         <div className="relative aspect-video overflow-hidden">
           <img src={app.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
           <span className="absolute top-3 left-3 rounded-full bg-void/80 px-3 py-1.5 font-mono text-label text-white uppercase backdrop-blur">
-            {app.play.testing ? shelf.status.testing : shelf.status.live}
+            {shelf.status[app.play.status]}
           </span>
         </div>
       )}
@@ -36,7 +36,7 @@ export function AppCard({app, compact = false}: {app: App; compact?: boolean}) {
             {shelf.open} <span aria-hidden="true">→</span>
           </span>
           {direct && (
-            <a href={app.play.url} target="_blank" rel="noopener" className="relative z-10 rounded-full bg-moon px-4 py-2.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
+            <a href={direct} target="_blank" rel="noopener" className="relative z-10 rounded-full bg-moon px-4 py-2.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
               {download.play}
             </a>
           )}

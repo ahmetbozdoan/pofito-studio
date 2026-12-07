@@ -73,6 +73,53 @@ Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizi
 
 ---
 
+### <img src="public/media/sumshot/icon.webp" width="32" align="top" alt=""> Sumshot: Sayı Bulmaca Oyunu
+
+**Oyun · Android** · *Dokun, uçsun, birleşsin.*
+
+Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa bir can gider. Doğru sırayı bul, hedef sayıyı yap.
+
+- 40 el yapımı bölüm, 4 dünya
+- Kayalar, buzlu karolar ve dünya finalleri
+- Her gün yeni bir günlük bulmaca
+- Süre sınırı yok; ipucu ve geri al var
+
+<img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot: oklu sayı karolarıyla üç bölüm">
+
+| Dokun, uçsun | Kayalara çarpma | Günlük bulmaca |
+|---|---|---|
+| <img src="public/media/sumshot/kare-1.webp" width="200" alt="Dokun, uçsun"> | <img src="public/media/sumshot/kare-2.webp" width="200" alt="Kayalara çarpma"> | <img src="public/media/sumshot/kare-3.webp" width="200" alt="Günlük bulmaca"> |
+| Karo okun yönüne uçar, aynı sayıyla birleşir. | Kaya kımıldamaz; yolu başka karoyla aç. | Her gün yeni bir tahta, serini koru. |
+
+**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
+
+1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
+2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.sumshot.game): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+
+---
+
+### <img src="public/media/wordfling/icon.webp" width="32" align="top" alt=""> Wordfling: Uçan Harf Bulmacası
+
+**Oyun · Android** · *Harfleri uçur, kelimeyi tamamla.*
+
+Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir, değilse rafta bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.
+
+- 120 el yapımı bölüm, 12 dünya
+- Her dünyada yeni bir kural: kaya, buz, kilitli harf
+- Her gün yeni bir kelime
+- İnternetsiz oynanır
+
+<img src="public/media/wordfling/poster.jpg" width="640" alt="Wordfling: uçan harflerle kelime kurulan üç ekran">
+
+| Harfe dokun, uçsun | Rafta beklesin | Buzlu harfler, kayalar |
+|---|---|---|
+| <img src="public/media/wordfling/kare-1.webp" width="200" alt="Harfe dokun, uçsun"> | <img src="public/media/wordfling/kare-2.webp" width="200" alt="Rafta beklesin"> | <img src="public/media/wordfling/kare-3.webp" width="200" alt="Buzlu harfler, kayalar"> |
+| Harf okun yönüne uçar, kelimede yerini bulur. | Sırası gelmeyen harf rafta bekler. | Her dünyada yeni bir kural; 12 dünya, 120 bölüm. |
+
+**Yakında Google Play'de.**
+
+---
+
 ### <img src="public/media/yks/icon.webp" width="32" align="top" alt=""> YKS Konu Takip Çizelgesi
 
 **Uygulama · Android** · *Defter tutmayı bırak.*

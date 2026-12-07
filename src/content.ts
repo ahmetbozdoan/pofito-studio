@@ -47,6 +47,7 @@ export const audiences = [
   {id: 'sinav', label: 'Sınava hazırlanıyorum'},
   {id: 'surucu', label: 'Her gün araba kullanıyorum'},
   {id: 'oyun', label: 'Oyun oynamak istiyorum'},
+  {id: 'bulmaca', label: 'Bulmaca çözmeyi seviyorum'},
 ] as const;
 export type Audience = Exclude<(typeof audiences)[number]['id'], 'hepsi'>;
 
@@ -56,8 +57,11 @@ export type App = {
   slug: string;
   /** Hangi ziyaretçiye önerilir. */
   for: Audience[];
-  /** Google Play: mağaza sayfası ya da kapalı testte "Testçi ol" sayfası. */
-  play: {url: string; testing?: boolean};
+  /**
+   * Google Play: yayında (mağaza sayfası), kapalı testte ("Testçi ol" sayfası)
+   * ya da yakında (henüz Play'de yok, indirme bağlantısı gösterilmez).
+   */
+  play: {status: 'live' | 'testing'; url: string} | {status: 'soon'};
   name: string;
   kind: string;
   tagline: string;
@@ -82,7 +86,7 @@ export const apps: App[] = [
     id: 'pofito',
     slug: 'pofito',
     for: ['cocuk', 'oyun'],
-    play: {url: 'https://play.google.com/apps/testing/com.pofitostudio.playtime', testing: true},
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofitostudio.playtime'},
     name: 'Pofito: İngilizce Oyunlar',
     kind: 'Oyun · ANDROID',
     tagline: 'Oynarken İngilizce kulağına yerleşir.',
@@ -111,7 +115,7 @@ export const apps: App[] = [
     id: 'bocukroll',
     slug: 'bocuk-roll',
     for: ['oyun'],
-    play: {url: 'https://play.google.com/apps/testing/com.bocuk.roll', testing: true},
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.bocuk.roll'},
     name: 'Böcük Roll',
     kind: 'Oyun · ANDROID ve tarayıcı',
     tagline: 'Bütün mahalle terlikle peşinde.',
@@ -141,10 +145,60 @@ export const apps: App[] = [
     ],
   },
   {
+    id: 'sumshot',
+    slug: 'sumshot',
+    for: ['oyun', 'bulmaca'],
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.sumshot.game'},
+    name: 'Sumshot: Sayı Bulmaca Oyunu',
+    kind: 'Oyun · ANDROID',
+    tagline: 'Dokun, uçsun, birleşsin.',
+    body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa bir can gider. Doğru sırayı bul, hedef sayıyı yap.',
+    facts: ['40 el yapımı bölüm, 4 dünya', 'Kayalar, buzlu karolar ve dünya finalleri', 'Her gün yeni bir günlük bulmaca', 'Süre sınırı yok; ipucu ve geri al var'],
+    icon: '/media/sumshot/icon.webp',
+    poster: '/media/sumshot/poster.jpg',
+    videoTitle: 'Sumshot: oklu sayı karolarıyla üç bölüm',
+    actions: [],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.sumshot.game'},
+      ],
+    },
+    stills: [
+      {image: '/media/sumshot/kare-1.webp', title: 'Dokun, uçsun', body: 'Karo okun yönüne uçar, aynı sayıyla birleşir.'},
+      {image: '/media/sumshot/kare-2.webp', title: 'Kayalara çarpma', body: 'Kaya kımıldamaz; yolu başka karoyla aç.'},
+      {image: '/media/sumshot/kare-3.webp', title: 'Günlük bulmaca', body: 'Her gün yeni bir tahta, serini koru.'},
+    ],
+  },
+  {
+    id: 'wordfling',
+    slug: 'wordfling',
+    for: ['oyun', 'bulmaca'],
+    play: {status: 'soon'},
+    name: 'Wordfling: Uçan Harf Bulmacası',
+    kind: 'Oyun · ANDROID',
+    tagline: 'Harfleri uçur, kelimeyi tamamla.',
+    body: 'Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir, değilse rafta bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.',
+    facts: ['120 el yapımı bölüm, 12 dünya', 'Her dünyada yeni bir kural: kaya, buz, kilitli harf', 'Her gün yeni bir kelime', 'İnternetsiz oynanır'],
+    icon: '/media/wordfling/icon.webp',
+    poster: '/media/wordfling/poster.jpg',
+    videoTitle: 'Wordfling: uçan harflerle kelime kurulan üç ekran',
+    actions: [],
+    note: 'Yakında Google Play’de',
+    stills: [
+      {image: '/media/wordfling/kare-1.webp', title: 'Harfe dokun, uçsun', body: 'Harf okun yönüne uçar, kelimede yerini bulur.'},
+      {image: '/media/wordfling/kare-2.webp', title: 'Rafta beklesin', body: 'Sırası gelmeyen harf rafta bekler.'},
+      {image: '/media/wordfling/kare-3.webp', title: 'Buzlu harfler, kayalar', body: 'Her dünyada yeni bir kural; 12 dünya, 120 bölüm.'},
+    ],
+  },
+  {
     id: 'yks',
     slug: 'yks-takip',
     for: ['sinav'],
-    play: {url: 'https://play.google.com/store/apps/details?id=com.ykstakip'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.ykstakip'},
     name: 'YKS Konu Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Defter tutmayı bırak.',
@@ -167,7 +221,7 @@ export const apps: App[] = [
     id: 'kpss',
     slug: 'kpss-ags-takip',
     for: ['sinav'],
-    play: {url: 'https://play.google.com/apps/testing/com.kpssagstakip', testing: true},
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.kpssagstakip'},
     name: 'KPSS & AGS Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
@@ -199,7 +253,7 @@ export const apps: App[] = [
     id: 'yol',
     slug: 'yol-durumu',
     for: ['surucu'],
-    play: {url: 'https://play.google.com/apps/testing/app.yoldurumu', testing: true},
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/app.yoldurumu'},
     name: 'Yol Durumu: Trafik Uyarısı',
     kind: 'Uygulama · ANDROID',
     tagline: 'Yol açık mı? Binince öğren.',
@@ -234,7 +288,7 @@ export const shelf = {
   count: (n: number) => `${n} uygulama`,
   open: 'İncele',
   play: 'Oynat',
-  status: {live: 'Google Play’de', testing: 'Kapalı testte'},
+  status: {live: 'Google Play’de', testing: 'Kapalı testte', soon: 'Yakında'},
 };
 
 /** İndirme kutusu: ziyaretçinin cihazına göre değişir. */
@@ -244,6 +298,8 @@ export const download = {
   open: 'Google Play’de aç',
   qrTitle: 'Telefonunla okut',
   qrBody: 'Telefonunun kamerasını kareye tut. Bu sayfa telefonunda açılır, oradan indirirsin.',
+  soon: 'Yakında Google Play’de',
+  soonBody: 'Son dokunuşları yapıyoruz. Yayına girince bu sayfadan indirebileceksin.',
   ios: 'Şimdilik yalnız Android’de',
   iosBody: 'iPhone sürümü henüz yok. Bu sayfayı Android bir telefondan açarak indirebilirsin.',
   others: 'Diğer uygulamalar',

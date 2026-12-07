@@ -29,9 +29,9 @@ function JoinSteps({app}: {app: App}) {
 }
 
 /** Google Play rozeti biçiminde ana indirme düğmesi. */
-export function PlayButton({app, label = download.play}: {app: App; label?: string}) {
+export function PlayButton({url, label = download.play}: {url: string; label?: string}) {
   return (
-    <a href={app.play.url} target="_blank" rel="noopener" className="inline-flex items-center gap-3 rounded-full bg-moon py-3.5 pr-6 pl-4 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
+    <a href={url} target="_blank" rel="noopener" className="inline-flex items-center gap-3 rounded-full bg-moon py-3.5 pr-6 pl-4 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">
         <path d="M4 3.2v17.6c0 .5.5.8.9.6l15.4-8.8c.4-.3.4-.9 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6z" fill="currentColor" />
       </svg>
@@ -46,10 +46,19 @@ export function PlayButton({app, label = download.play}: {app: App; label?: stri
  * Android'de düğme ya da test adımları, bilgisayarda QR kod, iPhone'da not.
  */
 export function Download({app}: {app: App}) {
-  const testing = app.play.testing;
+  const play = app.play;
+  if (play.status === 'soon') {
+    return (
+      <div id="indir" className="scroll-mt-28 rounded-[28px] bg-void-2 p-6 ring-1 ring-white/10 md:p-7">
+        <p className="font-display text-[1.0625rem] font-medium tracking-[-0.01em] text-white">{download.soon}</p>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-mist/70">{download.soonBody}</p>
+      </div>
+    );
+  }
+  const testing = play.status === 'testing';
   return (
     <div id="indir" className="scroll-mt-28 space-y-4">
-      {device === 'android' && (testing ? <JoinSteps app={app} /> : <PlayButton app={app} />)}
+      {device === 'android' && (testing ? <JoinSteps app={app} /> : <PlayButton url={play.url} />)}
 
       {device === 'desktop' && (
         <>
@@ -60,7 +69,7 @@ export function Download({app}: {app: App}) {
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-mist/70">{download.qrBody}</p>
             </div>
           </div>
-          {testing ? <JoinSteps app={app} /> : <PlayButton app={app} label={download.open} />}
+          {testing ? <JoinSteps app={app} /> : <PlayButton url={play.url} label={download.open} />}
         </>
       )}
 

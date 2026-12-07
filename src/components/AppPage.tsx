@@ -56,7 +56,7 @@ export function AppPage({app}: {app: App}) {
             <img src={app.icon} alt="" width={256} height={256} decoding="async" className="size-14 rounded-[14px] ring-1 ring-white/10 md:size-16" />
             <div>
               <p className="font-mono text-label text-moon uppercase">{app.kind}</p>
-              <p className="mt-1.5 font-mono text-label text-mist/50 uppercase">{app.play.testing ? shelf.status.testing : shelf.status.live}</p>
+              <p className="mt-1.5 font-mono text-label text-mist/50 uppercase">{shelf.status[app.play.status]}</p>
             </div>
           </div>
           <h1 id={`${app.id}-title`} className="mt-6 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.02em] text-white">

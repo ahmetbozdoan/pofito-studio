@@ -147,6 +147,44 @@ cover(Image.open(POF / "feature_1024x500.png").convert("RGB"), 1280, 720).save(o
 for i, name in enumerate(["screen_02_yaris", "screen_07_garden", "screen_08_duygu"], start=1):
     cover(Image.open(POF / f"{name}.png").convert("RGB"), 1400, 1120).save(out(f"media/pofito/kare-{i}.webp"), "WEBP", quality=82)
 
+# ---- Sumshot ve Wordfling (puzzle-games) ------------------------------------------------
+# Tanıtım videosu yok: kapak, üç mağaza ekranının yan yana dizildiği sahne; kareler başlıklı mağaza ekranları.
+PUZ = ROOT.parent / "puzzle-games"
+
+
+def trio_poster(shots, bg, glow_rgb):
+    W, H = 1280, 720
+    im = Image.new("RGB", (W, H), bg)
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse((140, 160, W - 140, H + 300), fill=130)
+    im.paste(Image.new("RGB", (W, H), glow_rgb), (0, 0), glow.filter(ImageFilter.GaussianBlur(150)))
+    ph = 640
+    for i, sh in enumerate(shots):
+        s = sh.resize((round(sh.width * ph / sh.height), ph), Image.LANCZOS)
+        x = W // 2 - s.width // 2 + (i - 1) * (s.width + 40)
+        y = 40 if i == 1 else 70
+        shadow = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(shadow).rounded_rectangle((x, y + 20, x + s.width, y + ph + 20), 30, fill=140)
+        im.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), shadow.filter(ImageFilter.GaussianBlur(22)))
+        im.paste(s, (x, y), rounded(s.size, 26))
+    return im
+
+
+SUM = PUZ / "2048" / "build" / "store"
+Image.open(SUM / "icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sumshot/icon.webp"), "WEBP", quality=90)
+sum_shots = [Image.open(SUM / f"tr/{n}.png").convert("RGB") for n in ["01_s1", "04_s4", "07_s7"]]
+trio_poster([sum_shots[1], sum_shots[0], sum_shots[2]], (22, 24, 58), (70, 60, 150)).save(out("media/sumshot/poster.jpg"), quality=86)
+for i, s in enumerate(sum_shots, start=1):
+    cover(s, 840, 1120, 0.0).save(out(f"media/sumshot/kare-{i}.webp"), "WEBP", quality=84)
+
+WF = PUZ / "kelime-firlat" / "godot" / "art"
+Image.open(WF / "store_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/wordfling/icon.webp"), "WEBP", quality=90)
+# Güncel mağaza ekranları (başlıklı, 1080x1920): godot/art/store/screen_*.png
+wf_shots = {n: Image.open(WF / f"store/screen_{n}.png").convert("RGB") for n in (1, 3, 4, 5, 6)}
+trio_poster([wf_shots[4], wf_shots[1], wf_shots[6]], (40, 22, 48), (150, 80, 70)).save(out("media/wordfling/poster.jpg"), quality=86)
+for i, n in enumerate((1, 3, 5), start=1):
+    cover(wf_shots[n], 840, 1120, 0.0).save(out(f"media/wordfling/kare-{i}.webp"), "WEBP", quality=84)
+
 for p in sorted(PUB.rglob("*")):
     if p.is_file() and "layers" not in p.parts:
         print(p.relative_to(PUB), p.stat().st_size // 1024, "KB")
