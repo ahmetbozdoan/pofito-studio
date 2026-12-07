@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {apps, download, shelf, type App} from '../content';
+import {apps, brand, download, shelf, type App} from '../content';
 import {useReveals} from '../hooks/useReveals';
 import {Download} from './Download';
 import {AppCard} from './Rack';
@@ -9,7 +9,25 @@ function Video({app}: {app: App}) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="relative aspect-video overflow-hidden rounded-[28px] bg-void-2 ring-1 ring-white/10">
-      {!app.video ? (
+      {!app.video && app.clip && !app.clip.tall ? (
+        <video src={`${app.clip.src}.mp4`} poster={`${app.clip.src}.jpg`} autoPlay muted loop playsInline preload="metadata" aria-label={app.videoTitle} className="size-full object-cover" />
+      ) : !app.video && app.clip ? (
+        // Oynanış dikey: kapak arkada karartılmış durur, video ortada telefon oranında döner.
+        <>
+          <img src={app.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" className="size-full scale-110 object-cover opacity-40 blur-md" />
+          <video
+            src={`${app.clip.src}.mp4`}
+            poster={`${app.clip.src}.jpg`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={app.videoTitle}
+            className="absolute inset-y-[5%] left-1/2 h-[90%] w-auto -translate-x-1/2 rounded-[18px] shadow-2xl ring-1 ring-white/15"
+          />
+        </>
+      ) : !app.video ? (
         <img src={app.poster} alt={app.videoTitle} width={1280} height={720} loading="lazy" decoding="async" className="size-full object-cover" />
       ) : playing ? (
         <iframe
@@ -93,7 +111,27 @@ export function AppPage({app}: {app: App}) {
         </div>
       </article>
 
-      <ul className="mt-20 grid gap-5 sm:grid-cols-2 md:mt-28 lg:grid-cols-3 md:gap-6">
+      {/* Arama motorları ve yapay zekâ yanıtları için tek bakışta okunan künye. */}
+      <section aria-labelledby={`${app.id}-kisaca`} className="mt-20 md:mt-28">
+        <h2 id={`${app.id}-kisaca`} className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium tracking-[-0.01em] text-white">
+          {download.facts}
+        </h2>
+        <dl className="mt-6 grid gap-px overflow-hidden rounded-[20px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [download.factRows.maker, brand.name],
+            [download.factRows.kind, app.category.label],
+            [download.factRows.platform, 'Android (Google Play)'],
+            [download.factRows.status, shelf.status[app.play.status]],
+          ].map(([k, v]) => (
+            <div key={k} className="bg-void-2 px-5 py-4">
+              <dt className="font-mono text-label text-mist/55 uppercase">{k}</dt>
+              <dd className="mt-1.5 text-[0.9375rem] text-white">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 md:gap-6">
         {app.stills.map((s) => (
           <li key={s.image} data-reveal>
             <figure>

@@ -172,6 +172,8 @@ export function Moonrise() {
         <div ref={titleRef} className="pointer-events-none absolute inset-x-0 top-[16%] text-center md:top-[11%]" style={{opacity: 0}}>
           <h1 className="font-display text-hero font-semibold text-cream [text-shadow:0_4px_40px_rgb(12_10_23/0.6)]" style={{marginRight: '-0.24em'}}>
             {hero.title}
+            {/* Ekranda yalnız POFITO görünür; arama motorları ve ekran okuyucular tam başlığı okur. */}
+            <span className="sr-only"> Studio: Android oyunları ve uygulamaları</span>
           </h1>
           <p className="mt-3 font-mono text-label tracking-[0.16em] text-mist/85 uppercase md:mt-4">{hero.kicker}</p>
         </div>

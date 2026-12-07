@@ -17,4 +17,5 @@ export function detectDevice(): Device {
   return 'desktop';
 }
 
-export const device: Device = detectDevice();
+/** Sunucuda (önceden çizimde) bilgisayar görünümü: QR, test adımları ve Play bağlantısı birlikte görünür. */
+export const device: Device = typeof window === 'undefined' ? 'desktop' : detectDevice();

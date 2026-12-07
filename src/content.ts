@@ -57,6 +57,8 @@ export type App = {
   slug: string;
   /** Hangi ziyaretçiye önerilir. */
   for: Audience[];
+  /** schema.org applicationCategory (yapısal veri) ve sayfadaki "Tür" satırı. */
+  category: {schema: 'GameApplication' | 'EducationalApplication' | 'TravelApplication'; label: string};
   /**
    * Google Play: yayında (mağaza sayfası), kapalı testte ("Testçi ol" sayfası)
    * ya da yakında (henüz Play'de yok, indirme bağlantısı gösterilmez).
@@ -71,6 +73,8 @@ export type App = {
   poster: string;
   /** YouTube video kimliği (watch?v=...). Yoksa kapak sabit görsel olarak durur. */
   video?: string;
+  /** YouTube videosu yoksa kapakta sessiz dönen kısa oynanış videosu: /media/<id>/dongu (.mp4 ve .jpg); date: hazırlandığı gün; tall: dikey (telefon) çekim. */
+  clip?: {src: string; date: string; tall?: boolean};
   /** Videonun ya da (video yoksa) kapak görselinin açıklaması. */
   videoTitle: string;
   /** İndirme dışındaki bağlantılar (tarayıcıda oyna, YouTube). */
@@ -84,6 +88,7 @@ export type App = {
 export const apps: App[] = [
   {
     id: 'pofito',
+    category: {schema: 'EducationalApplication', label: 'Çocuklar için eğitici oyun (3-7 yaş)'},
     slug: 'pofito',
     for: ['cocuk', 'oyun'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofitostudio.playtime'},
@@ -94,7 +99,8 @@ export const apps: App[] = [
     facts: ['3-7 yaş için 29 küçük oyun', 'Renkler, sayılar, hayvanlar, duygular ve daha fazlası', 'Sınav, puan, ceza yok; yanlışa dostça bir “bir daha dene”', 'Reklam yok, internetsiz çalışır'],
     icon: '/media/pofito/icon.webp',
     poster: '/media/pofito/poster.jpg',
-    videoTitle: 'Pofito ve keçe arkadaşları çimenlerin üstünde',
+    videoTitle: 'Pofito oynanış videosu: yarış, bahçe, duygular ve tren oyunları',
+    clip: {src: '/media/pofito/dongu', date: '2026-12-07'},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
     join: {
@@ -113,6 +119,7 @@ export const apps: App[] = [
   },
   {
     id: 'bocukroll',
+    category: {schema: 'GameApplication', label: 'Aksiyon ve yarış oyunu'},
     slug: 'bocuk-roll',
     for: ['oyun'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.bocuk.roll'},
@@ -146,6 +153,7 @@ export const apps: App[] = [
   },
   {
     id: 'sumshot',
+    category: {schema: 'GameApplication', label: 'Sayı bulmaca oyunu'},
     slug: 'sumshot',
     for: ['oyun', 'bulmaca'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.sumshot.game'},
@@ -156,7 +164,8 @@ export const apps: App[] = [
     facts: ['40 el yapımı bölüm, 4 dünya', 'Kayalar, buzlu karolar ve dünya finalleri', 'Her gün yeni bir günlük bulmaca', 'Süre sınırı yok; ipucu ve geri al var'],
     icon: '/media/sumshot/icon.webp',
     poster: '/media/sumshot/poster.jpg',
-    videoTitle: 'Sumshot: oklu sayı karolarıyla üç bölüm',
+    videoTitle: 'Sumshot oynanış videosu: kayalı bölüm birleşmelerle çözülüyor',
+    clip: {src: '/media/sumshot/dongu', date: '2026-12-07', tall: true},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
     join: {
@@ -175,6 +184,7 @@ export const apps: App[] = [
   },
   {
     id: 'wordfling',
+    category: {schema: 'GameApplication', label: 'Kelime bulmaca oyunu'},
     slug: 'wordfling',
     for: ['oyun', 'bulmaca'],
     play: {status: 'soon'},
@@ -185,7 +195,8 @@ export const apps: App[] = [
     facts: ['120 el yapımı bölüm, 12 dünya', 'Her dünyada yeni bir kural: kaya, buz, kilitli harf', 'Her gün yeni bir kelime', 'İnternetsiz oynanır'],
     icon: '/media/wordfling/icon.webp',
     poster: '/media/wordfling/poster.jpg',
-    videoTitle: 'Wordfling: uçan harflerle kelime kurulan üç ekran',
+    videoTitle: 'Wordfling oynanış videosu: harfler uçuyor, BALIK kelimesi tamamlanıyor',
+    clip: {src: '/media/wordfling/dongu', date: '2026-12-07', tall: true},
     actions: [],
     note: 'Yakında Google Play’de',
     stills: [
@@ -196,6 +207,7 @@ export const apps: App[] = [
   },
   {
     id: 'yks',
+    category: {schema: 'EducationalApplication', label: 'YKS (TYT/AYT) çalışma takibi'},
     slug: 'yks-takip',
     for: ['sinav'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.ykstakip'},
@@ -219,6 +231,7 @@ export const apps: App[] = [
   },
   {
     id: 'kpss',
+    category: {schema: 'EducationalApplication', label: 'KPSS ve AGS çalışma takibi'},
     slug: 'kpss-ags-takip',
     for: ['sinav'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.kpssagstakip'},
@@ -251,6 +264,7 @@ export const apps: App[] = [
   },
   {
     id: 'yol',
+    category: {schema: 'TravelApplication', label: 'Sesli trafik uyarısı'},
     slug: 'yol-durumu',
     for: ['surucu'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/app.yoldurumu'},
@@ -304,6 +318,8 @@ export const download = {
   iosBody: 'iPhone sürümü henüz yok. Bu sayfayı Android bir telefondan açarak indirebilirsin.',
   others: 'Diğer uygulamalar',
   back: 'Bütün uygulamalar',
+  facts: 'Kısaca',
+  factRows: {maker: 'Geliştirici', kind: 'Tür', platform: 'Platform', status: 'Durum'},
 };
 
 export const reel = {

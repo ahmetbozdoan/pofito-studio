@@ -6,15 +6,15 @@ import {Next} from './components/Next';
 import {Rack} from './components/Rack';
 import {Reel} from './components/Reel';
 import {useReducedMotion} from './hooks/useReducedMotion';
-import {currentApp} from './lib/route';
 import {followLocationHash, startScroll} from './lib/scroll';
 
-/** Ana sayfa ya da /<slug>/ ile açılan bir uygulamanın sayfası. */
-const page = currentApp();
-// Derlemede her sayfanın kendi HTML'i var; geliştirirken başlık burada yazılır.
-if (page) document.title = `${page.name} · Pofito Studio`;
+import type {App as AppInfo} from './content';
 
-export default function App() {
+/**
+ * Ana sayfa (page = null) ya da /<slug>/ ile açılan bir uygulamanın sayfası.
+ * Derlemede tools/prerender ile sunucuda da çizilir: tarayıcıda/window'a yalnız efektlerde dokun.
+ */
+export default function App({page}: {page: AppInfo | null}) {
   const reduced = useReducedMotion();
   useEffect(() => {
     const stop = startScroll(reduced);

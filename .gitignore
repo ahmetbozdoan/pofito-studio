@@ -22,3 +22,6 @@ shots-canli
 .DS_Store
 Thumbs.db
 __pycache__/
+
+# Tanıtım videoları büyük; yerelde kalır
+art-src/video-out/
