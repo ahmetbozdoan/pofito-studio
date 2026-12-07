@@ -4,7 +4,8 @@ import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import QRCode from 'qrcode';
 import {createServer, defineConfig, type Plugin} from 'vite';
-import {apps, brand, links, type App} from './src/content';
+import {createHash} from 'node:crypto';
+import {apps, brand, info, infoTitle, links, pageTitle, type App, type Info} from './src/content';
 
 const SITE = 'https://pofitostudio.com';
 
@@ -33,7 +34,7 @@ function appPages(): Plugin {
       // Sayfaların gövdesini sunucuda çiz: içerik JavaScript'siz de (arama ve yapay zekâ tarayıcıları) okunur.
       const vite = await createServer({configFile: false, appType: 'custom', logLevel: 'error', server: {middlewareMode: true}, esbuild: {jsx: 'automatic'}});
       const {render} = (await vite.ssrLoadModule('/src/prerender.tsx')) as {render: (slug: string | null) => string};
-      const base = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const base = withCsp(readFileSync(join(outDir, 'index.html'), 'utf8'));
       const inject = (html: string, body: string, ld: object) =>
         html
           .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
@@ -58,10 +59,23 @@ function appPages(): Plugin {
         mkdirSync(join(outDir, app.slug), {recursive: true});
         writeFileSync(join(outDir, app.slug, 'index.html'), inject(html, render(app.slug), appLd(app)));
       }
+      for (const page of info) {
+        const url = `${SITE}/${page.slug}/`;
+        const title = infoTitle(page);
+        const html = base
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n    <link rel="canonical" href="${url}" />`)
+          .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(page.description)}`)
+          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
+          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(page.description)}`)
+          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
+          .replace(/\s*<link rel="preload" as="image" href="\/layers\/[^>]*>/g, '');
+        mkdirSync(join(outDir, page.slug), {recursive: true});
+        writeFileSync(join(outDir, page.slug, 'index.html'), inject(html, render(page.slug), infoLd(page)));
+      }
       await vite.close();
 
       const today = new Date().toISOString().slice(0, 10);
-      const urls = [`${SITE}/`, ...apps.map((a) => `${SITE}/${a.slug}/`)];
+      const urls = [`${SITE}/`, ...apps.map((a) => `${SITE}/${a.slug}/`), ...info.map((p) => `${SITE}/${p.slug}/`)];
       writeFileSync(
         join(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`,
@@ -72,10 +86,29 @@ function appPages(): Plugin {
   };
 }
 
-/** Sayfa başlığı: kısa adlara (30 karakterden az) uygulamanın türü eklenir. */
-function pageTitle(app: App) {
-  const short = `${app.name} · Pofito Studio`;
-  return short.length < 30 ? `${app.name}: ${app.category.label} · Pofito Studio` : short;
+/**
+ * İçerik güvenlik politikası, yalnız bu sitenin sayfalarına <meta> olarak (sunucu başlığı olsaydı
+ * /bocukroll/ altındaki tarayıcı oyununa da geçerdi). Satır içi tek betik özetiyle izinli.
+ * frame-ancestors <meta>'da çalışmaz; tıklama korumasını .htaccess'teki X-Frame-Options verir.
+ */
+function withCsp(html: string) {
+  // Tarayıcı özeti satır sonları LF'ye çevrilmiş metinden alır; dosya Windows'ta CRLF ile yazılabiliyor.
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1].replace(/\r\n?/g, '\n')).digest('base64')}'`);
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' ${inline.join(' ')}`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    "media-src 'self'",
+    'frame-src https://www.youtube-nocookie.com',
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ');
+  return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="${csp}" />`);
 }
 
 /**
@@ -96,6 +129,8 @@ const organization = {
   url: `${SITE}/`,
   logo: {'@type': 'ImageObject', url: `${SITE}/brand/icon-512.png`, width: 512, height: 512},
   description: 'Pofito Studio, Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
+  email: brand.email,
+  contactPoint: {'@type': 'ContactPoint', contactType: 'customer support', email: brand.email, availableLanguage: ['tr', 'en'], url: `${SITE}/iletisim/`},
   knowsAbout: ['Mobil oyun geliştirme', 'Bulmaca oyunları', 'Çocuklar için eğitici oyunlar', 'Sınav hazırlık uygulamaları'],
   sameAs: [links.youtube, links.play],
 };
@@ -151,6 +186,28 @@ function appLd(app: App) {
         itemListElement: [
           {'@type': 'ListItem', position: 1, name: brand.name, item: `${SITE}/`},
           {'@type': 'ListItem', position: 2, name: app.name, item: url},
+        ],
+      },
+    ],
+  };
+}
+
+/** Bilgi sayfaları: Hakkımızda AboutPage, İletişim ContactPage, Gizlilik düz WebPage. */
+function infoLd(page: Info) {
+  const url = `${SITE}/${page.slug}/`;
+  const type = page.slug === 'hakkimizda' ? 'AboutPage' : page.slug === 'iletisim' ? 'ContactPage' : 'WebPage';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization,
+      website,
+      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: 'tr', isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updated ? {dateModified: page.updatedIso} : {})},
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          {'@type': 'ListItem', position: 1, name: brand.name, item: `${SITE}/`},
+          {'@type': 'ListItem', position: 2, name: page.label, item: url},
         ],
       },
     ],
@@ -213,7 +270,11 @@ ${apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${sta
 - Uygulama sayısı: ${apps.length}
 - Dil: Türkçe (Pofito: İngilizce Oyunlar çocuklara İngilizce kelimeler öğretir)
 
+## Stüdyo
+${info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).join('\n')}
+
 ## Bağlantılar
+- E-posta: ${brand.email}
 - Google Play geliştirici sayfası: ${links.play}
 - YouTube kanalı: ${links.youtube}
 `;

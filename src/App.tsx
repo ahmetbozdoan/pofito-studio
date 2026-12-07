@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {AppPage} from './components/AppPage';
+import {InfoPage} from './components/InfoPage';
 import {Footer, Header} from './components/Chrome';
 import {Moonrise} from './components/Moonrise';
 import {Next} from './components/Next';
@@ -8,13 +9,13 @@ import {Reel} from './components/Reel';
 import {useReducedMotion} from './hooks/useReducedMotion';
 import {followLocationHash, startScroll} from './lib/scroll';
 
-import type {App as AppInfo} from './content';
+import type {App as AppInfo, Info} from './content';
 
 /**
- * Ana sayfa (page = null) ya da /<slug>/ ile açılan bir uygulamanın sayfası.
+ * Ana sayfa (page = null), /<slug>/ ile açılan bir uygulamanın sayfası ya da bilgi sayfası (info).
  * Derlemede tools/prerender ile sunucuda da çizilir: tarayıcıda/window'a yalnız efektlerde dokun.
  */
-export default function App({page}: {page: AppInfo | null}) {
+export default function App({page, info = null}: {page: AppInfo | null; info?: Info | null}) {
   const reduced = useReducedMotion();
   useEffect(() => {
     const stop = startScroll(reduced);
@@ -27,9 +28,11 @@ export default function App({page}: {page: AppInfo | null}) {
 
   return (
     <>
-      <Header home={!page} />
+      <Header home={!page && !info} />
       <main>
-        {page ? (
+        {info ? (
+          <InfoPage info={info} />
+        ) : page ? (
           <AppPage app={page} />
         ) : (
           <>
@@ -38,7 +41,7 @@ export default function App({page}: {page: AppInfo | null}) {
             <Reel />
           </>
         )}
-        <Next />
+        {!info && <Next />}
       </main>
       <Footer />
     </>

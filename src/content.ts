@@ -16,6 +16,7 @@ export const brand = {
   mark: '/brand/pofito.webp',
   markSmall: '/brand/pofito-64.webp',
   mascot: '/brand/pofito-el.webp',
+  email: 'ahmetbozdev@gmail.com',
 };
 
 export const links = {
@@ -362,3 +363,194 @@ export const footer = {
   note: 'Sahne ve maskot çizimleri yapay zekâ ile üretildi',
   top: 'Başa dön ↑',
 };
+
+/** Sayfa başlığı: kısa adlara (30 karakterden az) uygulamanın türü eklenir. Derleme ve tarayıcı aynısını kullanır. */
+export function pageTitle(app: App) {
+  const short = `${app.name} · Pofito Studio`;
+  return short.length < 30 ? `${app.name}: ${app.category.label} · Pofito Studio` : short;
+}
+
+/* ------------------------------------------------------------------
+   Hakkımızda, İletişim, Gizlilik
+   ------------------------------------------------------------------ */
+export type InfoSection = {heading: string; body?: string[]; list?: string[]; apps?: boolean; links?: {label: string; href: string}[]};
+export type Info = {
+  slug: 'hakkimizda' | 'iletisim' | 'gizlilik';
+  /** Alt bar ve sayfa arası bağlantılarda görünen kısa ad. */
+  label: string;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  /** Meta açıklama: en çok 125 karakter. */
+  description: string;
+  /** Gösterilen tarih ve schema.org için ISO karşılığı. */
+  updated?: string;
+  updatedIso?: string;
+  /** Sayfanın başında e-posta kutusu. */
+  mail?: boolean;
+  sections: InfoSection[];
+};
+
+export const info: Info[] = [
+  {
+    slug: 'hakkimizda',
+    label: 'Hakkımızda',
+    eyebrow: 'Hakkımızda',
+    heading: 'Küçük bir stüdyo, özenli uygulamalar.',
+    lead: 'Pofito Studio, Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
+    description: 'Pofito Studio kimdir, ne yapar? Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
+    sections: [
+      {
+        heading: 'Ne yapıyoruz?',
+        body: [
+          'Pofito Studio telefonda gerçekten açıp kullanılacak küçük uygulamalar yapar: çocuklar için İngilizce öğreten oyunlar, kısa molalarda oynanan bulmacalar, sınava hazırlananlar için konu takip çizelgeleri ve yola çıkmadan önce bakılan bir trafik uygulaması.',
+          'Her uygulamayı kendimiz kullanmak isteyeceğimiz kadar özenle yapıyoruz. Ekranlar sade, yazılar Türkçe, reklam ve izinler gerektiği kadar.',
+        ],
+      },
+      {
+        heading: 'Nasıl çalışıyoruz?',
+        list: [
+          'Az ama bitmiş iş: bir uygulama, ancak baştan sona kullanılabilir olduğunda yayına çıkar.',
+          'Önce test: yeni oyunlar Google Play’de kapalı testte denenir, gelen geri bildirimle düzeltilir.',
+          'Verine saygı: uygulamalarımızda hesap açman gerekmez; ilerlemen telefonunda saklanır.',
+          'Çocuklar için ayrı özen: Pofito: İngilizce Oyunlar reklamsızdır ve internet olmadan çalışır.',
+        ],
+      },
+      {
+        heading: 'Uygulamalarımız',
+        body: ['Şu an rafımızda yedi uygulama var. Hepsi Android’de, Google Play üzerinden indirilir.'],
+        apps: true,
+      },
+      {
+        heading: 'Maskotumuz Pofito',
+        body: [
+          'Stüdyoya adını veren Pofito, sitede ve Pofito: İngilizce Oyunlar’da karşına çıkan maskotumuz. Sitedeki sahne ve maskot çizimleri yapay zekâ yardımıyla üretildi.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'iletisim',
+    label: 'İletişim',
+    eyebrow: 'İletişim',
+    heading: 'Bize yaz.',
+    lead: 'Soru, öneri, hata bildirimi ya da iş birliği: hepsi için tek adres e-posta.',
+    description: 'Pofito Studio ile iletişim: uygulamalar hakkında soru, hata bildirimi, öneri ve iş birliği için e-posta adresi.',
+    mail: true,
+    sections: [
+      {
+        heading: 'Yazarken işimize yarayanlar',
+        list: [
+          'Hangi uygulamayı kullandığın (ör. Sumshot, YKS Konu Takip Çizelgesi).',
+          'Telefonunun markası, modeli ve Android sürümü.',
+          'Ne olduğu ve ne olmasını beklediğin; mümkünse bir ekran görüntüsü.',
+        ],
+      },
+      {
+        heading: 'Kapalı teste katılmak',
+        body: [
+          'Henüz yayında olmayan oyunları önceden denemek istersen, uygulamanın sayfasındaki adımları izleyebilir ya da bize yazabilirsin.',
+        ],
+      },
+      {
+        heading: 'Verilerini silmek',
+        body: [
+          'Uygulamalarımızda hesap yok; verilerin telefonunda durur ve uygulamayı kaldırınca silinir. Reklam ya da ölçüm verileriyle ilgili bir isteğin varsa e-postayla yazman yeterli. Ayrıntılar Gizlilik sayfasında.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'gizlilik',
+    label: 'Gizlilik',
+    eyebrow: 'Gizlilik politikası',
+    heading: 'Gizlilik politikası',
+    lead: 'Pofito Studio’nun sitesi ve uygulamaları hangi verileri, neden ve kimlerle işler? Kısa cevap: hesap yok, verilerin telefonunda; reklam ve ölçüm ancak gerektiği kadar.',
+    description: 'Pofito Studio gizlilik politikası: site ve Android uygulamaları hangi verileri işler, reklam, ölçüm ve hakların.',
+    updated: '8 Aralık 2026',
+    updatedIso: '2026-12-08',
+    sections: [
+      {
+        heading: 'Kısaca',
+        list: [
+          'Hiçbir uygulamamızda hesap, giriş ya da kayıt yok. Adını, e-postanı ya da telefon numaranı istemiyoruz.',
+          'İlerlemen, ayarların ve kayıtların telefonunda saklanır; uygulamayı kaldırınca silinir.',
+          'Bazı uygulamalarda reklam (Google AdMob) ve kullanım ölçümü (GameAnalytics) var. Ölçüm, seni tanımlamayan rastgele bir kimlikle yapılır.',
+          'Verini satmıyoruz.',
+        ],
+      },
+      {
+        heading: 'Bu site (pofitostudio.com)',
+        list: [
+          'Çerez ve ziyaretçi ölçümü kullanmıyoruz.',
+          'Barındırma sunucusu, her sitede olduğu gibi, istek kayıtları tutar: IP adresi, tarayıcı bilgisi, istenen sayfa ve zaman. Bu kayıtlar yalnız güvenlik ve hata çözümü içindir.',
+          'Yazı tipleri Google Fonts’tan yüklenir; bu sırada tarayıcın Google’ın sunucularına bağlanır.',
+          'YouTube videoları ancak “Oynat”a dokununca, çerezsiz youtube-nocookie.com adresinden yüklenir. Öncesinde YouTube’a hiçbir istek gitmez.',
+          'pofitostudio.com/bocukroll/ altındaki tarayıcı oyunu için Böcük Roll’un politikası geçerlidir.',
+        ],
+      },
+      {
+        heading: 'Uygulamalar hangi verileri işler?',
+        list: [
+          'Pofito: İngilizce Oyunlar: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play üzerinden alınır.',
+          'Sumshot ve Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
+          'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
+          'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',
+          'Yol Durumu: reklam ve ölçüm yok. Telefon arabanın ses sistemine bağlanınca konumu bir kez okur ve telefonda karşılaştırır. Rota sorgusu için başlangıç ve varış noktaları, ara duraklar ve adres aramaları sunucumuz üzerinden Google Haritalar hizmetlerine iletilir; sunucumuz bunları saklamaz. Kayıtlı yerler, yolculuklar ve ses sisteminin Bluetooth adı telefonda kalır.',
+        ],
+      },
+      {
+        heading: 'Reklam ve izin',
+        body: [
+          'Reklam gösteren uygulamalarımız Google AdMob kullanır. Avrupa Ekonomik Alanı, Birleşik Krallık ve ABD’nin bazı eyaletlerinde uygulama ilk açılışta Google’ın izin formunu gösterir; kişiselleştirilmiş reklamı kabul etmek zorunda değilsin. Reklam içeriği uygulamaya göre yaş sınırıyla kısıtlanır.',
+          'AdMob’un hangi verileri işlediğini Google’ın kendi politikasında okuyabilirsin. Reklam kimliğini telefonunun Ayarlar > Google > Reklamlar bölümünden sıfırlayabilir ya da silebilirsin.',
+        ],
+      },
+      {
+        heading: 'Hizmet aldığımız şirketler',
+        list: [
+          'Google (AdMob reklamları, Google Play satın almaları, Google Haritalar hizmetleri, Google Fonts)',
+          'GameAnalytics (anonim kullanım ölçümü)',
+          'Cloudflare (Böcük Roll çevrim içi oyun sunucusu, Yol Durumu sunucusu, uygulamaların gizlilik sayfaları)',
+        ],
+        links: [
+          {label: 'Google gizlilik politikası', href: 'https://policies.google.com/privacy'},
+          {label: 'GameAnalytics gizlilik politikası', href: 'https://gameanalytics.com/privacy'},
+        ],
+      },
+      {
+        heading: 'Çocuklar',
+        body: [
+          'Pofito: İngilizce Oyunlar çocuklar için yapıldı: reklam ve ölçüm içermez, çocuktan kişisel bilgi istemez, satın alma ebeveyn kapısının arkasındadır. Diğer uygulamalarımız 13 yaşından küçükler için tasarlanmadı.',
+        ],
+      },
+      {
+        heading: 'Hakların',
+        body: [
+          '6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve bulunduğun yere göre GDPR kapsamında verilerine erişmeyi, düzeltilmesini ya da silinmesini isteyebilirsin. Hesap tutmadığımız için çoğu veri zaten yalnız telefonunda; uygulamayı kaldırmak onu siler. Ölçüm ya da reklam verileriyle ilgili istekler için ' + brand.email + ' adresine yaz.',
+        ],
+      },
+      {
+        heading: 'Uygulamaya özel politikalar',
+        body: ['Her uygulamanın Google Play’de bağlantısı verilen ayrıntılı politikası da geçerlidir:'],
+        links: [
+          {label: 'Pofito: İngilizce Oyunlar', href: 'https://pofito.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'Böcük Roll', href: 'https://bocuk-roll-relay.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/gizlilik'},
+          {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/gizlilik'},
+        ],
+      },
+      {
+        heading: 'Değişiklikler ve iletişim',
+        body: [
+          'Bu politikayı değiştirirsek tarihini yukarıda güncelleriz. Sorun için: ' + brand.email,
+        ],
+      },
+    ],
+  },
+];
+
+export const infoTitle = (page: Info) => `${page.label} · ${brand.name}`;

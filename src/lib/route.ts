@@ -1,4 +1,4 @@
-import {apps, type App} from '../content';
+import {apps, info, type App, type Info} from '../content';
 
 /** Uygulama sayfasının adresi. Sondaki eğik çizgi: sunucuda <slug>/index.html olarak durur. */
 export const appPath = (app: App) => `/${app.slug}/`;
@@ -7,6 +7,12 @@ export const appPath = (app: App) => `/${app.slug}/`;
 export function currentApp(): App | null {
   const slug = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
   return apps.find((a) => a.slug === slug) ?? null;
+}
+
+/** Açık adres Hakkımızda, İletişim ya da Gizlilik sayfasıysa o sayfa. */
+export function currentInfo(): Info | null {
+  const slug = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+  return info.find((i) => i.slug === slug) ?? null;
 }
 
 /**

@@ -1,5 +1,5 @@
 import {useState, type MouseEvent} from 'react';
-import {brand, footer, hero, nav} from '../content';
+import {brand, footer, hero, info, nav} from '../content';
 import {scrollToHash} from '../lib/scroll';
 
 function go(e: MouseEvent<HTMLAnchorElement>, then?: () => void) {
@@ -64,6 +64,13 @@ export function Footer() {
           <Mark className="size-6" />
           {brand.caps}
         </span>
+        <nav aria-label="Stüdyo" className="flex flex-wrap gap-x-6 gap-y-2">
+          {info.map((p) => (
+            <a key={p.slug} href={`/${p.slug}/`} className="transition-colors duration-200 hover:text-white">
+              {p.label}
+            </a>
+          ))}
+        </nav>
         <span>
           © {new Date().getFullYear()} · {footer.note}
         </span>
