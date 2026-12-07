@@ -336,7 +336,7 @@ export const download = {
 export const reel = {
   eyebrow: 'Kareler',
   heading: 'İçeriden görüntüler.',
-  body: 'Oyunlardan ve uygulamalardan gerçek ekranlar. Kaydırdıkça şerit yana akar.',
+  body: 'Oyunlardan ve uygulamalardan gerçek ekranlar. Beğendiğin kareye dokun, o uygulamanın sayfası açılsın.',
 };
 
 export const next = {

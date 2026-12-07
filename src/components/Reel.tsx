@@ -1,17 +1,19 @@
 import {useEffect, useRef} from 'react';
 import {apps, reel} from '../content';
 import {clamp, pinProgress, range} from '../lib/math';
+import {appPath} from '../lib/route';
 import {onFrame} from '../lib/scroll';
 
 /**
  * Uygulamalardan kareler şeridi. Bölüm sabitlenir, şerit kaydırmayla yana
  * akar; ortaya en yakın kare öne çıkar, diğerleri geri çekilir ve her
- * görsel kendi çerçevesinin içinde hafifçe kayar.
+ * görsel kendi çerçevesinin içinde hafifçe kayar. Her kare kendi
+ * uygulamasının sayfasına götürür.
  */
 
 const SECTION_VH = 360;
 
-const frames = apps.flatMap((app) => app.stills.map((s) => ({...s, app: app.name})));
+const frames = apps.flatMap((app) => app.stills.map((s) => ({...s, app: app.name, href: appPath(app)})));
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export function Reel() {
@@ -89,8 +91,9 @@ export function Reel() {
               }}
               className={`shrink-0 origin-bottom ${entry.wide ? 'w-[87.5vw] sm:w-[55vw] md:w-[clamp(20rem,30vw,28.75rem)]' : 'w-[70vw] sm:w-[44vw] md:w-[clamp(16rem,24vw,23rem)]'}`}
             >
+              <a href={entry.href} aria-label={`${entry.title}: ${entry.app} sayfasına git`} className="group block rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moon">
               <figure>
-                <div className={`relative overflow-hidden rounded-[6px] bg-void-2 ${entry.wide ? 'aspect-[5/4]' : 'aspect-[3/4]'}`}>
+                <div className={`relative overflow-hidden rounded-[6px] bg-void-2 ring-1 ring-transparent transition-shadow duration-300 group-hover:ring-moon/70 ${entry.wide ? 'aspect-[5/4]' : 'aspect-[3/4]'}`}>
                   <img
                     ref={(el) => {
                       if (el) imgRefs.current[i] = el;
@@ -106,15 +109,19 @@ export function Reel() {
                   <span className="absolute top-3 left-3 rounded-[3px] bg-void/75 px-2 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-white uppercase backdrop-blur">
                     {entry.app}
                   </span>
+                  <span aria-hidden="true" className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full bg-moon text-void opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100">
+                    →
+                  </span>
                 </div>
                 <figcaption className="mt-4 flex gap-4">
                   <span className="font-mono text-label text-moon tabular-nums">{pad(i + 1)}</span>
                   <span>
-                    <span className="block font-display text-[0.9375rem] font-medium tracking-[-0.01em] text-white">{entry.title}</span>
+                    <span className="block font-display text-[0.9375rem] font-medium tracking-[-0.01em] text-white transition-colors duration-200 group-hover:text-moon">{entry.title}</span>
                     <span className="mt-1.5 block text-[0.875rem] leading-relaxed text-mist/65">{entry.body}</span>
                   </span>
                 </figcaption>
               </figure>
+              </a>
             </li>
           ))}
         </ol>
