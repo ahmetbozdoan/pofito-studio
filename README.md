@@ -86,9 +86,9 @@ Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarpar
 - Her gün yeni bir günlük bulmaca
 - Süre sınırı yok; ipucu ve geri al var
 
-<a href="https://www.youtube.com/watch?v=DF4ybZHfBsw"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
+<a href="https://www.youtube.com/watch?v=fvJ77z0NsKE"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
 
-▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=DF4ybZHfBsw)
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=fvJ77z0NsKE)
 
 | Dokun, uçsun | Kayalara çarpma | Günlük bulmaca |
 |---|---|---|

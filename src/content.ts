@@ -165,7 +165,7 @@ export const apps: App[] = [
     facts: ['40 el yapımı bölüm, 4 dünya', 'Kayalar, buzlu karolar ve dünya finalleri', 'Her gün yeni bir günlük bulmaca', 'Süre sınırı yok; ipucu ve geri al var'],
     icon: '/media/sumshot/icon.webp',
     poster: '/media/sumshot/poster.jpg',
-    video: 'DF4ybZHfBsw',
+    video: 'fvJ77z0NsKE',
     videoTitle: 'Sumshot tanıtım videosu',
     clip: {src: '/media/sumshot/dongu', date: '2026-12-07', tall: true},
     actions: [],
