@@ -10,6 +10,7 @@ import {useReducedMotion} from './hooks/useReducedMotion';
 import {followLocationHash, startScroll} from './lib/scroll';
 
 import type {App as AppInfo, Info} from './content';
+import type {PageRef} from './i18n';
 
 /**
  * Ana sayfa (page = null), /<slug>/ ile açılan bir uygulamanın sayfası ya da bilgi sayfası (info).
@@ -26,9 +27,10 @@ export default function App({page, info = null}: {page: AppInfo | null; info?: I
     };
   }, [reduced]);
 
+  const ref: PageRef = info ? {kind: 'info', key: info.key} : page ? {kind: 'app', slug: page.slug} : {kind: 'home'};
   return (
     <>
-      <Header home={!page && !info} />
+      <Header home={!page && !info} page={ref} />
       <main>
         {info ? (
           <InfoPage info={info} />

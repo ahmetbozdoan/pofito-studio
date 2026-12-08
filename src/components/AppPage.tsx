@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {apps, brand, download, shelf, type App} from '../content';
+import {brand, type App} from '../content';
+import {homePath, useContent, useLang} from '../i18n';
 import {useReveals} from '../hooks/useReveals';
 import {Download} from './Download';
 import {AppCard} from './Rack';
@@ -22,6 +23,7 @@ function Preview({app}: {app: App}) {
 /** Kapak; YouTube videosu varsa tıklanınca oynatıcı yüklenir (öncesinde YouTube'a hiçbir istek gitmez). */
 function Video({app}: {app: App}) {
   const [playing, setPlaying] = useState(false);
+  const {shelf, ui} = useContent();
   return (
     <div className="relative aspect-video overflow-hidden rounded-[28px] bg-void-2 ring-1 ring-white/10">
       {!app.video ? (
@@ -35,7 +37,7 @@ function Video({app}: {app: App}) {
           className="absolute inset-0 size-full border-0"
         />
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} aria-label={`${app.videoTitle}: oynat`} className="group absolute inset-0 size-full cursor-pointer">
+        <button type="button" onClick={() => setPlaying(true)} aria-label={`${app.videoTitle}: ${ui.play}`} className="group absolute inset-0 size-full cursor-pointer">
           <Preview app={app} />
           <span className="absolute inset-0 bg-gradient-to-t from-void/55 via-transparent to-transparent" />
           <span className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-void/80 py-2 pr-5 pl-2 font-mono text-label text-white uppercase backdrop-blur transition-colors duration-200 group-hover:bg-moon group-hover:text-void md:bottom-6 md:left-6">
@@ -55,10 +57,12 @@ function Video({app}: {app: App}) {
 /** Bir uygulamanın kendi sayfası: kapak/fragman, tanıtım, cihaza göre indirme, kareler, diğer uygulamalar. */
 export function AppPage({app}: {app: App}) {
   const ref = useReveals<HTMLElement>();
+  const lang = useLang();
+  const {apps, download, shelf, ui, meta} = useContent();
   const others = apps.filter((a) => a.id !== app.id);
   return (
     <section ref={ref} id="top" aria-labelledby={`${app.id}-title`} className="relative bg-void px-4 pt-28 pb-28 sm:px-6 md:px-[6vw] md:pt-36 md:pb-40">
-      <a href="/#uygulamalar" className="font-mono text-label text-mist/60 uppercase transition-colors duration-200 hover:text-white">
+      <a href={`${homePath(lang)}#uygulamalar`} className="font-mono text-label text-mist/60 uppercase transition-colors duration-200 hover:text-white">
         <span aria-hidden="true">←</span> {download.back}
       </a>
 
@@ -113,12 +117,13 @@ export function AppPage({app}: {app: App}) {
         <h2 id={`${app.id}-kisaca`} className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium tracking-[-0.01em] text-white">
           {download.facts}
         </h2>
-        <dl className="mt-6 grid gap-px overflow-hidden rounded-[20px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-6 grid gap-px overflow-hidden rounded-[20px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-5">
           {[
             [download.factRows.maker, brand.name],
             [download.factRows.kind, app.category.label],
-            [download.factRows.platform, 'Android (Google Play)'],
+            [download.factRows.platform, meta.platform],
             [download.factRows.status, shelf.status[app.play.status]],
+            [download.factRows.language, ui.languages(app.languages)],
           ].map(([k, v]) => (
             <div key={k} className="bg-void-2 px-5 py-4">
               <dt className="font-mono text-label text-mist/55 uppercase">{k}</dt>

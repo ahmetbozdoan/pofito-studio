@@ -1,16 +1,17 @@
-import {apps, brand, info as pages, shelf, type Info} from '../content';
-import {appPath} from '../lib/route';
+import {brand, type Info} from '../content';
+import {appPath, homePath, infoPath, useContent, useLang} from '../i18n';
 
 /** E-posta kutusu: adres hem bağlantı hem düz yazı (kopyalanabilsin diye). */
 function Mail() {
+  const {ui} = useContent();
   return (
     <div className="mt-10 rounded-[24px] bg-void-2 p-6 ring-1 ring-white/10 md:p-8">
-      <p className="font-mono text-label text-moon uppercase">E-posta</p>
+      <p className="font-mono text-label text-moon uppercase">{ui.email}</p>
       <a href={`mailto:${brand.email}`} className="mt-3 block font-display text-[clamp(1.125rem,2.4vw,1.75rem)] font-medium break-all text-white underline decoration-white/25 underline-offset-[6px] transition-colors duration-200 hover:decoration-moon">
         {brand.email}
       </a>
       <a href={`mailto:${brand.email}`} className="mt-6 inline-block rounded-full bg-moon px-6 py-3.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
-        E-posta yaz
+        {ui.writeEmail}
       </a>
     </div>
   );
@@ -18,11 +19,13 @@ function Mail() {
 
 /** Stüdyonun uygulamaları, Hakkımızda sayfasında kısa liste. */
 function AppList() {
+  const lang = useLang();
+  const {apps, shelf} = useContent();
   return (
     <ul className="mt-6 grid gap-px overflow-hidden rounded-[20px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
       {apps.map((a) => (
         <li key={a.id} className="bg-void-2">
-          <a href={appPath(a)} className="flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:bg-white/5">
+          <a href={appPath(a, lang)} className="flex items-center gap-4 px-5 py-4 transition-colors duration-200 hover:bg-white/5">
             <img src={a.icon} alt="" width={256} height={256} loading="lazy" decoding="async" className="size-10 rounded-[10px] ring-1 ring-white/10" />
             <span>
               <span className="block text-[0.9375rem] text-white">{a.name}</span>
@@ -39,6 +42,8 @@ function AppList() {
 
 /** Hakkımızda, İletişim, Gizlilik: düz yazı sayfası. Yazılar content.ts içinde. */
 export function InfoPage({info}: {info: Info}) {
+  const lang = useLang();
+  const {info: pages, ui} = useContent();
   return (
     <section id="top" aria-labelledby="info-title" className="relative bg-void px-4 pt-28 pb-28 sm:px-6 md:px-[6vw] md:pt-36 md:pb-40">
       <div className="mx-auto max-w-[44rem]">
@@ -47,7 +52,7 @@ export function InfoPage({info}: {info: Info}) {
           {info.heading}
         </h1>
         <p className="mt-5 text-lead text-cream">{info.lead}</p>
-        {info.updated && <p className="mt-4 font-mono text-label text-mist/65 uppercase">Son güncelleme: {info.updated}</p>}
+        {info.updated && <p className="mt-4 font-mono text-label text-mist/65 uppercase">{ui.updated}: {info.updated}</p>}
         {info.mail && <Mail />}
 
         {info.sections.map((s) => (
@@ -83,16 +88,16 @@ export function InfoPage({info}: {info: Info}) {
           </section>
         ))}
 
-        <nav aria-label="Stüdyo sayfaları" className="mt-16 flex flex-wrap gap-3 border-t border-white/10 pt-8">
+        <nav aria-label={ui.studioPages} className="mt-16 flex flex-wrap gap-3 border-t border-white/10 pt-8">
           {pages
             .filter((p) => p.slug !== info.slug)
             .map((p) => (
-              <a key={p.slug} href={`/${p.slug}/`} className="rounded-full px-6 py-3.5 font-mono text-label text-white uppercase ring-1 ring-white/25 transition-colors duration-200 hover:bg-white hover:text-void">
+              <a key={p.slug} href={infoPath(p, lang)} className="rounded-full px-6 py-3.5 font-mono text-label text-white uppercase ring-1 ring-white/25 transition-colors duration-200 hover:bg-white hover:text-void">
                 {p.label}
               </a>
             ))}
-          <a href="/" className="rounded-full px-6 py-3.5 font-mono text-label text-white uppercase ring-1 ring-white/25 transition-colors duration-200 hover:bg-white hover:text-void">
-            Ana sayfa
+          <a href={homePath(lang)} className="rounded-full px-6 py-3.5 font-mono text-label text-white uppercase ring-1 ring-white/25 transition-colors duration-200 hover:bg-white hover:text-void">
+            {ui.home}
           </a>
         </nav>
       </div>

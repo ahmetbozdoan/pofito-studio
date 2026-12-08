@@ -1,5 +1,5 @@
 /**
- * Sayfadaki bütün sözler ve bağlantılar burada.
+ * Sayfadaki bütün sözler ve bağlantılar burada (Türkçe; İngilizce ve Almanca src/i18n altında).
  *
  * YENİ UYGULAMA EKLEMEK: `apps` dizisine bir kayıt ekle, görsellerini
  * `public/media/<id>/` altına koy (icon.webp, poster.jpg, kare-*.webp).
@@ -43,15 +43,16 @@ export const hero = {
 export type Still = {image: string; title: string; body: string; wide?: boolean};
 
 /** Ana sayfadaki "Kim için?" seçicisinin seçenekleri. */
-export const audiences = [
+export type AudienceId = 'hepsi' | 'cocuk' | 'sinav' | 'surucu' | 'oyun' | 'bulmaca';
+export type Audience = Exclude<AudienceId, 'hepsi'>;
+export const audiences: {id: AudienceId; label: string}[] = [
   {id: 'hepsi', label: 'Hepsi'},
   {id: 'cocuk', label: 'Çocuğum için'},
   {id: 'sinav', label: 'Sınava hazırlanıyorum'},
   {id: 'surucu', label: 'Her gün araba kullanıyorum'},
   {id: 'oyun', label: 'Oyun oynamak istiyorum'},
   {id: 'bulmaca', label: 'Bulmaca çözmeyi seviyorum'},
-] as const;
-export type Audience = Exclude<(typeof audiences)[number]['id'], 'hepsi'>;
+];
 
 export type App = {
   id: string;
@@ -87,11 +88,14 @@ export type App = {
   /** Sıralı adımlar (ör. kapalı teste katılım). Düğmelerin altında kutu olarak görünür. */
   join?: {title: string; body: string; steps: {label: string; hint: string; href: string}[]};
   stills: Still[];
+  /** Uygulamanın arayüz dilleri (ISO kodları); sayfadaki "Dil" satırı. */
+  languages: string[];
 };
 
 export const apps: App[] = [
   {
     id: 'pofito',
+    languages: ['tr'],
     category: {schema: 'EducationalApplication', label: 'Çocuklar için eğitici oyun (3-7 yaş)'},
     slug: 'pofito',
     for: ['cocuk', 'oyun'],
@@ -125,6 +129,7 @@ export const apps: App[] = [
   },
   {
     id: 'bocukroll',
+    languages: ['tr', 'en', 'de', 'es'],
     category: {schema: 'GameApplication', label: 'Aksiyon ve yarış oyunu'},
     slug: 'bocuk-roll',
     for: ['oyun'],
@@ -160,6 +165,7 @@ export const apps: App[] = [
   },
   {
     id: 'sumshot',
+    languages: ['tr', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'ja', 'ko', 'id'],
     category: {schema: 'GameApplication', label: 'Sayı bulmaca oyunu'},
     slug: 'sumshot',
     for: ['oyun', 'bulmaca'],
@@ -193,6 +199,7 @@ export const apps: App[] = [
   },
   {
     id: 'wordfling',
+    languages: ['tr'],
     category: {schema: 'GameApplication', label: 'Kelime bulmaca oyunu'},
     slug: 'wordfling',
     for: ['oyun', 'bulmaca'],
@@ -226,6 +233,7 @@ export const apps: App[] = [
   },
   {
     id: 'yks',
+    languages: ['tr'],
     category: {schema: 'EducationalApplication', label: 'YKS (TYT/AYT) çalışma takibi'},
     slug: 'yks-takip',
     for: ['sinav'],
@@ -251,6 +259,7 @@ export const apps: App[] = [
   },
   {
     id: 'kpss',
+    languages: ['tr'],
     category: {schema: 'EducationalApplication', label: 'KPSS ve AGS çalışma takibi'},
     slug: 'kpss-ags-takip',
     for: ['sinav'],
@@ -285,6 +294,7 @@ export const apps: App[] = [
   },
   {
     id: 'yol',
+    languages: ['tr'],
     category: {schema: 'TravelApplication', label: 'Sesli trafik uyarısı'},
     slug: 'yol-durumu',
     for: ['surucu'],
@@ -340,7 +350,7 @@ export const download = {
   others: 'Diğer uygulamalar',
   back: 'Bütün uygulamalar',
   facts: 'Kısaca',
-  factRows: {maker: 'Geliştirici', kind: 'Tür', platform: 'Platform', status: 'Durum'},
+  factRows: {maker: 'Geliştirici', kind: 'Tür', platform: 'Platform', status: 'Durum', language: 'Dil'},
 };
 
 export const reel = {
@@ -375,7 +385,10 @@ export function pageTitle(app: App) {
    ------------------------------------------------------------------ */
 export type InfoSection = {heading: string; body?: string[]; list?: string[]; apps?: boolean; links?: {label: string; href: string}[]};
 export type Info = {
-  slug: 'hakkimizda' | 'iletisim' | 'gizlilik';
+  /** Dillerde ortak anahtar: aynı sayfanın çevirilerini eşler. */
+  key: 'about' | 'contact' | 'privacy';
+  /** Adres: /<slug>/ (Türkçe) ya da /<dil>/<slug>/. */
+  slug: string;
   /** Alt bar ve sayfa arası bağlantılarda görünen kısa ad. */
   label: string;
   eyebrow: string;
@@ -393,6 +406,7 @@ export type Info = {
 
 export const info: Info[] = [
   {
+    key: 'about',
     slug: 'hakkimizda',
     label: 'Hakkımızda',
     eyebrow: 'Hakkımızda',
@@ -430,6 +444,7 @@ export const info: Info[] = [
     ],
   },
   {
+    key: 'contact',
     slug: 'iletisim',
     label: 'İletişim',
     eyebrow: 'İletişim',
@@ -461,6 +476,7 @@ export const info: Info[] = [
     ],
   },
   {
+    key: 'privacy',
     slug: 'gizlilik',
     label: 'Gizlilik',
     eyebrow: 'Gizlilik politikası',
@@ -554,3 +570,42 @@ export const info: Info[] = [
 ];
 
 export const infoTitle = (page: Info) => `${page.label} · ${brand.name}`;
+
+/** Bileşenlerdeki küçük yazılar: menü, erişilebilirlik etiketleri, dil adları. */
+export const ui = {
+  toTop: 'başa dön',
+  homeLabel: 'ana sayfa',
+  mainMenu: 'Ana menü',
+  menu: 'Menü',
+  close: 'Kapat',
+  studioNav: 'Stüdyo',
+  studioPages: 'Stüdyo sayfaları',
+  home: 'Ana sayfa',
+  updated: 'Son güncelleme',
+  email: 'E-posta',
+  writeEmail: 'E-posta yaz',
+  moonrise: 'ay doğuşu',
+  heroSr: 'Studio: Android oyunları ve uygulamaları',
+  moon: 'Ay',
+  mascotAlt: 'El sallayan Pofito, stüdyonun maskotu',
+  play: 'oynat',
+  qrAlt: (name: string) => `${name} sayfasının QR kodu`,
+  goTo: (title: string, app: string) => `${title}: ${app} sayfasına git`,
+  langSwitch: 'Dil',
+  langNames: {tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', es: 'İspanyolca', fr: 'Fransızca', it: 'İtalyanca', pt: 'Portekizce', ru: 'Rusça', ja: 'Japonca', ko: 'Korece', id: 'Endonezce'} as Record<string, string>,
+  languages: (codes: string[]) => (codes.length > 4 ? `${codes.length} dil (Türkçe, İngilizce, Almanca…)` : codes.map((c) => ui.langNames[c]).join(', ')),
+};
+
+/** Ana sayfanın başlığı ve paylaşım metinleri; yapısal veri ve llms.txt açıklaması. */
+export const meta = {
+  title: 'Pofito Studio: Android oyunları ve uygulamaları',
+  description: 'Pofito Studio’nun Android oyun ve uygulamaları: Pofito İngilizce, Böcük Roll, Sumshot, Wordfling, YKS, KPSS, Yol Durumu.',
+  ogDescription: 'Küçük stüdyo, sevilen uygulamalar: Böcük Roll, Pofito İngilizce oyunları, Sumshot ve Wordfling bulmacaları, YKS ve KPSS takip çizelgeleri, Yol Durumu.',
+  org: 'Pofito Studio, Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
+  appList: 'Pofito Studio uygulamaları',
+  platform: 'Android (Google Play)',
+};
+
+/** Bir dilin bütün sözleri. Türkçe paket buradaki değerlerdir; diğerleri src/i18n altında. */
+export const tr = {nav, hero, audiences, apps, shelf, download, reel, next, footer, info, ui, meta};
+export type Content = typeof tr;

@@ -1,4 +1,5 @@
-import {download, type App} from '../content';
+import {type App} from '../content';
+import {useContent, useLang} from '../i18n';
 import {device} from '../lib/device';
 
 /** Kapalı testteki uygulamanın sıralı katılım adımları (önce grup, sonra Testçi ol). */
@@ -29,13 +30,14 @@ function JoinSteps({app}: {app: App}) {
 }
 
 /** Google Play rozeti biçiminde ana indirme düğmesi. */
-export function PlayButton({url, label = download.play}: {url: string; label?: string}) {
+export function PlayButton({url, label}: {url: string; label?: string}) {
+  const {download} = useContent();
   return (
     <a href={url} target="_blank" rel="noopener" className="inline-flex items-center gap-3 rounded-full bg-moon py-3.5 pr-6 pl-4 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">
         <path d="M4 3.2v17.6c0 .5.5.8.9.6l15.4-8.8c.4-.3.4-.9 0-1.2L4.9 2.6c-.4-.2-.9.1-.9.6z" fill="currentColor" />
       </svg>
-      {label}
+      {label ?? download.play}
       <span aria-hidden="true">↗</span>
     </a>
   );
@@ -47,6 +49,8 @@ export function PlayButton({url, label = download.play}: {url: string; label?: s
  */
 export function Download({app}: {app: App}) {
   const play = app.play;
+  const lang = useLang();
+  const {download, ui} = useContent();
   if (play.status === 'soon') {
     return (
       <div id="indir" className="scroll-mt-28 rounded-[28px] bg-void-2 p-6 ring-1 ring-white/10 md:p-7">
@@ -63,7 +67,7 @@ export function Download({app}: {app: App}) {
       {device === 'desktop' && (
         <>
           <div className="flex items-center gap-5 rounded-[28px] bg-void-2 p-5 ring-1 ring-white/10 md:p-6">
-            <img src={`/qr/${app.slug}.svg`} alt={`${app.name} sayfasının QR kodu`} width={132} height={132} className="size-[7.5rem] shrink-0 rounded-[14px] bg-white p-2 md:size-[8.25rem]" />
+            <img src={`/qr/${lang === 'tr' ? '' : `${lang}-`}${app.slug}.svg`} alt={ui.qrAlt(app.name)} width={132} height={132} className="size-[7.5rem] shrink-0 rounded-[14px] bg-white p-2 md:size-[8.25rem]" />
             <div>
               <p className="font-display text-[1.0625rem] font-medium tracking-[-0.01em] text-white">{download.qrTitle}</p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-mist/70">{download.qrBody}</p>

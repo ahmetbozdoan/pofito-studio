@@ -1,7 +1,6 @@
-import {useEffect, useRef} from 'react';
-import {apps, reel} from '../content';
+import {useEffect, useMemo, useRef} from 'react';
+import {appPath, useContent, useLang} from '../i18n';
 import {clamp, pinProgress, range} from '../lib/math';
-import {appPath} from '../lib/route';
 import {onFrame} from '../lib/scroll';
 
 /**
@@ -13,10 +12,12 @@ import {onFrame} from '../lib/scroll';
 
 const SECTION_VH = 360;
 
-const frames = apps.flatMap((app) => app.stills.map((s) => ({...s, app: app.name, href: appPath(app)})));
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export function Reel() {
+  const lang = useLang();
+  const {apps, reel, ui} = useContent();
+  const frames = useMemo(() => apps.flatMap((app) => app.stills.map((s) => ({...s, app: app.name, href: appPath(app, lang)}))), [apps, lang]);
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
   const cardRefs = useRef<HTMLLIElement[]>([]);
@@ -91,7 +92,7 @@ export function Reel() {
               }}
               className={`shrink-0 origin-bottom ${entry.wide ? 'w-[87.5vw] sm:w-[55vw] md:w-[clamp(20rem,30vw,28.75rem)]' : 'w-[70vw] sm:w-[44vw] md:w-[clamp(16rem,24vw,23rem)]'}`}
             >
-              <a href={entry.href} aria-label={`${entry.title}: ${entry.app} sayfasına git`} className="group block rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moon">
+              <a href={entry.href} aria-label={ui.goTo(entry.title, entry.app)} className="group block rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moon">
               <figure>
                 <div className={`relative overflow-hidden rounded-[6px] bg-void-2 ring-1 ring-transparent transition-shadow duration-300 group-hover:ring-moon/70 ${entry.wide ? 'aspect-[5/4]' : 'aspect-[3/4]'}`}>
                   <img

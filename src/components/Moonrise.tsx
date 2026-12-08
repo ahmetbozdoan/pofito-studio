@@ -1,5 +1,6 @@
 import {useEffect, useRef} from 'react';
-import {apps, brand, hero} from '../content';
+import {brand} from '../content';
+import {useContent} from '../i18n';
 import {useReducedMotion} from '../hooks/useReducedMotion';
 import {clamp, easeOutCubic, lerp, pinProgress, range} from '../lib/math';
 import {onFrame} from '../lib/scroll';
@@ -31,6 +32,7 @@ const FIT = 'absolute inset-0 size-full object-cover object-center';
 type Mote = {x: number; y: number; r: number; s: number; a: number};
 
 export function Moonrise() {
+  const {apps, hero, shelf, ui} = useContent();
   const rootRef = useRef<HTMLElement>(null);
   const layerRefs = useRef<Partial<Record<LayerName, HTMLDivElement>>>({});
   const veilRef = useRef<HTMLDivElement>(null);
@@ -164,7 +166,7 @@ export function Moonrise() {
   );
 
   return (
-    <section id="top" ref={rootRef} aria-label={`${brand.name}: ay doğuşu`} className="relative" style={{height: `${STAGE_VH}svh`}}>
+    <section id="top" ref={rootRef} aria-label={`${brand.name}: ${ui.moonrise}`} className="relative" style={{height: `${STAGE_VH}svh`}}>
       <div className="sticky top-0 h-screen-s overflow-hidden bg-void">
         {ORDER.slice(0, 3).map((n) => layer(n))}
 
@@ -173,7 +175,7 @@ export function Moonrise() {
           <h1 className="font-display text-hero font-semibold text-cream [text-shadow:0_4px_40px_rgb(12_10_23/0.6)]" style={{marginRight: '-0.24em'}}>
             {hero.title}
             {/* Ekranda yalnız POFITO görünür; arama motorları ve ekran okuyucular tam başlığı okur. */}
-            <span className="sr-only"> Studio: Android oyunları ve uygulamaları</span>
+            <span className="sr-only"> {ui.heroSr}</span>
           </h1>
           <p className="mt-3 font-mono text-label tracking-[0.16em] text-mist/85 uppercase md:mt-4">{hero.kicker}</p>
         </div>
@@ -193,7 +195,7 @@ export function Moonrise() {
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center">
             <img src={brand.mark} alt="" width={320} height={320} className="mx-auto size-20 md:size-24" />
             <p className="mt-5 font-mono text-label text-mist/80 uppercase">
-              {brand.caps} · {apps.length} uygulama
+              {brand.caps} · {shelf.count(apps.length)}
             </p>
             <p className="mt-3 font-display text-[0.8125rem] tracking-[0.3em] text-cream/95 uppercase md:tracking-[0.5em]" style={{marginRight: '-0.3em'}}>
               {hero.veil}
@@ -216,7 +218,7 @@ export function Moonrise() {
           </div>
           <div className="absolute top-16 right-3 space-y-1 text-right md:top-20 md:right-4">
             <p>
-              Ay{' '}
+              {ui.moon}{' '}
               <span ref={elevRef} className="text-moon tabular-nums">
                 0.0°
               </span>

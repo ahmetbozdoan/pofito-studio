@@ -5,16 +5,20 @@ import {join} from 'node:path';
 import QRCode from 'qrcode';
 import {createServer, defineConfig, type Plugin} from 'vite';
 import {createHash} from 'node:crypto';
-import {apps, brand, info, infoTitle, links, pageTitle, type App, type Info} from './src/content';
+import {brand, infoTitle, links, pageTitle, tr, type App, type Content, type Info} from './src/content';
+import {bundles, LANGS, LOCALE, pathFor, type Lang, type PageRef} from './src/i18n';
 
 const SITE = 'https://pofitostudio.com';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** Bir sayfanın bütün dillerdeki adresleri: canonical, hreflang ve sitemap için. */
+const alternates = (ref: PageRef) => LANGS.map((l) => ({lang: l, url: `${SITE}${pathFor(ref, l)}`}));
+
 /**
- * Her uygulamaya kendi adresi: dist/<slug>/index.html. Sayfa aynı uygulamadır; yalnız başlık,
- * açıklama ve paylaşım görseli uygulamaya göre yazılır (arama ve bağlantı önizlemeleri için).
- * Ayrıca bilgisayardan gelenler için public/qr/<slug>.svg: uygulama sayfasının #indir bölümü.
+ * Her dil ve her sayfa için önceden çizilmiş HTML: Türkçe kökte (dist/<slug>/), İngilizce ve
+ * Almanca kendi klasöründe (dist/en/<slug>/). Başlık, açıklama, paylaşım metni ve dil etiketleri
+ * sayfaya göre yazılır. Ayrıca bilgisayardan gelenler için QR kodlar: public/qr/[<dil>-]<slug>.svg.
  */
 function appPages(): Plugin {
   let outDir = 'dist';
@@ -25,60 +29,72 @@ function appPages(): Plugin {
     },
     async buildStart() {
       mkdirSync('public/qr', {recursive: true});
-      for (const app of apps) {
-        const svg = await QRCode.toString(`${SITE}/${app.slug}/#indir`, {type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: {dark: '#0c0a17', light: '#ffffff'}});
-        writeFileSync(`public/qr/${app.slug}.svg`, svg);
+      for (const lang of LANGS) {
+        for (const app of tr.apps) {
+          const svg = await QRCode.toString(`${SITE}${pathFor({kind: 'app', slug: app.slug}, lang)}#indir`, {type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: {dark: '#0c0a17', light: '#ffffff'}});
+          writeFileSync(`public/qr/${lang === 'tr' ? '' : `${lang}-`}${app.slug}.svg`, svg);
+        }
       }
     },
     async closeBundle() {
       // Sayfaların gövdesini sunucuda çiz: içerik JavaScript'siz de (arama ve yapay zekâ tarayıcıları) okunur.
       const vite = await createServer({configFile: false, appType: 'custom', logLevel: 'error', server: {middlewareMode: true}, esbuild: {jsx: 'automatic'}});
-      const {render} = (await vite.ssrLoadModule('/src/prerender.tsx')) as {render: (slug: string | null) => string};
+      const {render} = (await vite.ssrLoadModule('/src/prerender.tsx')) as {render: (path: string) => string};
       const base = withCsp(readFileSync(join(outDir, 'index.html'), 'utf8'));
+      const sitemap: string[] = [];
+
+      /** Sayfanın başı: dil, başlık, açıklama, paylaşım metni, canonical ve hreflang. */
+      const head = (lang: Lang, ref: PageRef, o: {title: string; description: string; ogDescription: string; image?: string; stage: boolean}) => {
+        const path = pathFor(ref, lang);
+        const url = `${SITE}${path}`;
+        const alt = alternates(ref);
+        const links = [
+          `<link rel="canonical" href="${url}" />`,
+          ...alt.map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${a.url}" />`),
+          `<link rel="alternate" hreflang="x-default" href="${alt[0].url}" />`,
+        ].join('\n    ');
+        sitemap.push(`  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n${[...alt.map((a) => [a.lang, a.url]), ['x-default', alt[0].url]].map(([l, u]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${u}" />`).join('\n')}\n  </url>`);
+        let html = base
+          .replace('<html lang="tr">', `<html lang="${lang}">`)
+          .replace(/<title>[^<]*<\/title>/, `<title>${esc(o.title)}</title>\n    ${links}`)
+          .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(o.description)}`)
+          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(o.title)}`)
+          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(o.ogDescription)}`)
+          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
+          .replace('<meta property="og:type"', `<meta property="og:locale" content="${LOCALE[lang]}" />\n    ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}" />`).join('\n    ')}\n    <meta property="og:type"`);
+        if (o.image) html = html.replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}${o.image}`);
+        // Ay doğuşu yalnız ana sayfada: diğer sayfalarda sahne görsellerini önceden yükleme.
+        if (!o.stage) html = html.replace(/\s*<link rel="preload" as="image" href="\/layers\/[^>]*>/g, '');
+        return {html, path};
+      };
       const inject = (html: string, body: string, ld: object) =>
         html
           .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
           .replace('</head>', `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n  </head>`);
+      const write = ({html, path}: {html: string; path: string}, ld: object) => {
+        mkdirSync(join(outDir, path), {recursive: true});
+        writeFileSync(join(outDir, path, 'index.html'), inject(html, render(path), ld));
+      };
+      const today = new Date().toISOString().slice(0, 10);
 
-      writeFileSync(
-        join(outDir, 'index.html'),
-        inject(base.replace(/<title>[^<]*<\/title>/, (t) => `${t}\n    <link rel="canonical" href="${SITE}/" />`), render(null), homeLd()),
-      );
-      for (const app of apps) {
-        const url = `${SITE}/${app.slug}/`;
-        const title = pageTitle(app);
-        const html = base
-          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n    <link rel="canonical" href="${url}" />`)
-          .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(clip(`${app.tagline} ${app.body}`))}`)
-          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
-          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(app.tagline)}`)
-          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
-          .replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}${app.poster}`)
-          // Uygulama sayfasında ay doğuşu yok: sahne görsellerini önceden yükleme.
-          .replace(/\s*<link rel="preload" as="image" href="\/layers\/[^>]*>/g, '');
-        mkdirSync(join(outDir, app.slug), {recursive: true});
-        writeFileSync(join(outDir, app.slug, 'index.html'), inject(html, render(app.slug), appLd(app)));
-      }
-      for (const page of info) {
-        const url = `${SITE}/${page.slug}/`;
-        const title = infoTitle(page);
-        const html = base
-          .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n    <link rel="canonical" href="${url}" />`)
-          .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(page.description)}`)
-          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
-          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(page.description)}`)
-          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
-          .replace(/\s*<link rel="preload" as="image" href="\/layers\/[^>]*>/g, '');
-        mkdirSync(join(outDir, page.slug), {recursive: true});
-        writeFileSync(join(outDir, page.slug, 'index.html'), inject(html, render(page.slug), infoLd(page)));
+      for (const lang of LANGS) {
+        const c = bundles[lang];
+        write(head(lang, {kind: 'home'}, {title: c.meta.title, description: c.meta.description, ogDescription: c.meta.ogDescription, stage: true}), homeLd(c, lang));
+        for (const app of c.apps) {
+          write(
+            head(lang, {kind: 'app', slug: app.slug}, {title: pageTitle(app), description: clip(`${app.tagline} ${app.body}`), ogDescription: app.tagline, image: app.poster, stage: false}),
+            appLd(c, lang, app),
+          );
+        }
+        for (const page of c.info) {
+          write(head(lang, {kind: 'info', key: page.key}, {title: infoTitle(page), description: page.description, ogDescription: page.description, stage: false}), infoLd(c, lang, page));
+        }
       }
       await vite.close();
 
-      const today = new Date().toISOString().slice(0, 10);
-      const urls = [`${SITE}/`, ...apps.map((a) => `${SITE}/${a.slug}/`), ...info.map((p) => `${SITE}/${p.slug}/`)];
       writeFileSync(
         join(outDir, 'sitemap.xml'),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.join('\n')}\n</urlset>\n`,
       );
       writeFileSync(join(outDir, 'llms.txt'), llmsTxt());
       writeFileSync(join(outDir, '404.html'), notFound(base));
@@ -122,22 +138,22 @@ function clip(text: string, max = 125) {
 }
 
 const ORG = `${SITE}/#org`;
-const organization = {
+const organization = (c: Content) => ({
   '@type': 'Organization',
   '@id': ORG,
   name: brand.name,
   url: `${SITE}/`,
   logo: {'@type': 'ImageObject', url: `${SITE}/brand/icon-512.png`, width: 512, height: 512},
-  description: 'Pofito Studio, Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
+  description: c.meta.org,
   email: brand.email,
   contactPoint: {'@type': 'ContactPoint', contactType: 'customer support', email: brand.email, availableLanguage: ['tr', 'en'], url: `${SITE}/iletisim/`},
   knowsAbout: ['Mobil oyun geliştirme', 'Bulmaca oyunları', 'Çocuklar için eğitici oyunlar', 'Sınav hazırlık uygulamaları'],
   sameAs: [links.youtube, links.play],
-};
-const website = {'@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: brand.name, inLanguage: 'tr', publisher: {'@id': ORG}};
+});
+const website = {'@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: brand.name, inLanguage: LANGS, publisher: {'@id': ORG}};
 
-function appNode(app: App) {
-  const url = `${SITE}/${app.slug}/`;
+function appNode(app: App, lang: Lang) {
+  const url = `${SITE}${pathFor({kind: 'app', slug: app.slug}, lang)}`;
   return {
     // Tek tür: VideoGame de SoftwareApplication alt türü; iki tür birden verilince bazı denetleyiciler çelişki sayıyor.
     '@type': app.category.schema === 'GameApplication' ? 'VideoGame' : 'MobileApplication',
@@ -147,7 +163,7 @@ function appNode(app: App) {
     description: app.body,
     applicationCategory: app.category.schema,
     operatingSystem: 'Android',
-    inLanguage: 'tr',
+    inLanguage: app.languages,
     image: `${SITE}${app.icon}`,
     screenshot: app.stills.map((s) => `${SITE}${s.image}`),
     featureList: app.facts,
@@ -160,56 +176,51 @@ function appNode(app: App) {
   };
 }
 
-function homeLd() {
+const crumbs = (c: Content, lang: Lang, url: string, name: string) => ({
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: [
+    {'@type': 'ListItem', position: 1, name: brand.name, item: `${SITE}${pathFor({kind: 'home'}, lang)}`},
+    {'@type': 'ListItem', position: 2, name, item: url},
+  ],
+});
+
+function homeLd(c: Content, lang: Lang) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      organization,
+      organization(c),
       website,
-      {'@type': 'ItemList', name: 'Pofito Studio uygulamaları', itemListElement: apps.map((a, i) => ({'@type': 'ListItem', position: i + 1, url: `${SITE}/${a.slug}/`, name: a.name}))},
+      {'@type': 'ItemList', name: c.meta.appList, itemListElement: c.apps.map((a, i) => ({'@type': 'ListItem', position: i + 1, url: `${SITE}${pathFor({kind: 'app', slug: a.slug}, lang)}`, name: a.name}))},
     ],
   };
 }
 
-function appLd(app: App) {
-  const url = `${SITE}/${app.slug}/`;
+function appLd(c: Content, lang: Lang, app: App) {
+  const url = `${SITE}${pathFor({kind: 'app', slug: app.slug}, lang)}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      organization,
+      organization(c),
       website,
-      appNode(app),
-      {'@type': 'WebPage', '@id': url, url, name: pageTitle(app), inLanguage: 'tr', isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': `${url}#app`}, breadcrumb: {'@id': `${url}#breadcrumb`}},
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${url}#breadcrumb`,
-        itemListElement: [
-          {'@type': 'ListItem', position: 1, name: brand.name, item: `${SITE}/`},
-          {'@type': 'ListItem', position: 2, name: app.name, item: url},
-        ],
-      },
+      appNode(app, lang),
+      {'@type': 'WebPage', '@id': url, url, name: pageTitle(app), inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': `${url}#app`}, breadcrumb: {'@id': `${url}#breadcrumb`}},
+      crumbs(c, lang, url, app.name),
     ],
   };
 }
 
 /** Bilgi sayfaları: Hakkımızda AboutPage, İletişim ContactPage, Gizlilik düz WebPage. */
-function infoLd(page: Info) {
-  const url = `${SITE}/${page.slug}/`;
-  const type = page.slug === 'hakkimizda' ? 'AboutPage' : page.slug === 'iletisim' ? 'ContactPage' : 'WebPage';
+function infoLd(c: Content, lang: Lang, page: Info) {
+  const url = `${SITE}${pathFor({kind: 'info', key: page.key}, lang)}`;
+  const type = page.key === 'about' ? 'AboutPage' : page.key === 'contact' ? 'ContactPage' : 'WebPage';
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      organization,
+      organization(c),
       website,
-      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: 'tr', isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updated ? {dateModified: page.updatedIso} : {})},
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${url}#breadcrumb`,
-        itemListElement: [
-          {'@type': 'ListItem', position: 1, name: brand.name, item: `${SITE}/`},
-          {'@type': 'ListItem', position: 2, name: page.label, item: url},
-        ],
-      },
+      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updatedIso ? {dateModified: page.updatedIso} : {})},
+      crumbs(c, lang, url, page.label),
     ],
   };
 }
@@ -225,7 +236,7 @@ function notFound(base: string) {
     .replace(/\s*<script type="module"[^>]*><\/script>/g, '')
     .replace(/\s*<link rel="modulepreload"[^>]*>/g, '')
     .replace(/\s*<link rel="preload" as="image"[^>]*>/g, '');
-  const list = apps.map((a) => `<li><a href="/${a.slug}/">${esc(a.name)}</a> <span>${esc(a.category.label)}</span></li>`).join('\n        ');
+  const list = tr.apps.map((a) => `<li><a href="/${a.slug}/">${esc(a.name)}</a> <span>${esc(a.category.label)}</span></li>`).join('\n        ');
   return `${head}
     <style>
       body{margin:0;min-height:100vh;background:#0c0a17;color:#d8d2e6;font-family:Manrope,system-ui,sans-serif;display:grid;place-items:center}
@@ -256,27 +267,33 @@ function notFound(base: string) {
 
 /** Yapay zekâ yanıt motorları için düz metin özet (llmstxt.org biçimi). */
 function llmsTxt() {
+  const en = bundles.en;
   const status = {live: 'Google Play’de yayında', testing: 'Google Play’de kapalı testte', soon: 'yakında Google Play’de'} as const;
   return `# ${brand.name}
 
 > ${brand.name}, Türkiye'de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo. Site: ${SITE}/
 
 ## Uygulamalar ve oyunlar
-${apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${status[a.play.status]}. ${a.tagline} ${a.facts.join('; ')}.`).join('\n')}
+${tr.apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${status[a.play.status]}. ${a.tagline} ${a.facts.join('; ')}.`).join('\n')}
 
 ## Kısa bilgiler
 - Geliştirici: ${brand.name}
 - Platform: Android (Google Play)
-- Uygulama sayısı: ${apps.length}
-- Dil: Türkçe (Pofito: İngilizce Oyunlar çocuklara İngilizce kelimeler öğretir)
+- Uygulama sayısı: ${tr.apps.length}
+- Site dilleri: Türkçe (${SITE}/), İngilizce (${SITE}/en/), Almanca (${SITE}/de/)
+- Uygulama dilleri: çoğu yalnız Türkçe; Sumshot 11 dilde, Böcük Roll 4 dilde (Türkçe, İngilizce, Almanca, İspanyolca)
 
 ## Stüdyo
-${info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).join('\n')}
+${tr.info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).join('\n')}
 
 ## Bağlantılar
 - E-posta: ${brand.email}
 - Google Play geliştirici sayfası: ${links.play}
 - YouTube kanalı: ${links.youtube}
+
+## English
+${en.apps.map((a) => `- [${a.name}](${SITE}/en/${a.slug}/): ${a.category.label}. ${a.tagline}`).join('\n')}
+${en.info.map((p) => `- [${p.label}](${SITE}/en/${p.slug}/): ${p.description}`).join('\n')}
 `;
 }
 
