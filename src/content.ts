@@ -70,6 +70,8 @@ export type App = {
   name: string;
   kind: string;
   tagline: string;
+  /** Kartta görünen somut kısa açıklama (ne işe yarar). */
+  summary: string;
   body: string;
   facts: string[];
   icon: string;
@@ -103,6 +105,7 @@ export const apps: App[] = [
     name: 'Pofito: İngilizce Oyunlar',
     kind: 'Oyun · ANDROID',
     tagline: 'Oynarken İngilizce kulağına yerleşir.',
+    summary: 'Okul öncesi çocuklar için İngilizce kelime oyunları: dokun, sürükle, balon patlat; her kelimeyi net bir sesle duy.',
     body: 'Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. Çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar.',
     facts: ['3-7 yaş için 29 küçük oyun', 'Renkler, sayılar, hayvanlar, duygular ve daha fazlası', 'Sınav, puan, ceza yok; yanlışa dostça bir “bir daha dene”', 'Reklam yok, internetsiz çalışır'],
     icon: '/media/pofito/icon.webp',
@@ -137,6 +140,7 @@ export const apps: App[] = [
     name: 'Böcük Roll',
     kind: 'Oyun · ANDROID ve tarayıcı',
     tagline: 'Bütün mahalle terlikle peşinde.',
+    summary: 'Hamam böceği olup yokuştan kaç ya da terlikle kovala. Oda koduyla arkadaşlarınla aynı yarışta; telefonda ya da tarayıcıda.',
     body: 'Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizikle çalışan, bol kahkahalı bir kovalamaca: düşmek, yuvarlanmak, takla atmak işin en eğlenceli kısmı.',
     facts: ['İki taraf: böcük ol ya da terlikle kovala', '3 yokuş: mahalle, karlı yayla, sahil', '6 haneli oda koduyla arkadaşlarınla aynı yarış', 'Dolapta 20 aksesuar, 4 dil'],
     icon: '/media/bocuk/icon.webp',
@@ -173,6 +177,7 @@ export const apps: App[] = [
     name: 'Sumshot: Sayı Bulmaca Oyunu',
     kind: 'Oyun · ANDROID',
     tagline: 'Dokun, uçsun, birleşsin.',
+    summary: 'Karoya dokun, okunun yönüne uçsun; aynı sayıya çarparsa birleşir. 150 el yapımı bölüm, 2048 sevenler için.',
     body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.',
     facts: ['150 el yapımı bölüm, 6 dünya', 'Kayalar ve buzlu karolar; can sistemi yok', 'Her gün yeni bir günün bulmacası', 'Geri al, İpucu ve Çekiç; internetsiz oynanır'],
     icon: '/media/sumshot/icon.webp',
@@ -207,6 +212,7 @@ export const apps: App[] = [
     name: 'Wordfling: Uçan Harf Bulmacası',
     kind: 'Oyun · ANDROID',
     tagline: 'Harfleri uçur, kelimeyi tamamla.',
+    summary: 'Harfe dokun, okunun yönüne uçsun; doğru sırayla atıp kelimeyi tamamla. Türkçe kelime bulmacası.',
     body: 'Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir, değilse rafta bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.',
     facts: ['120 el yapımı bölüm, 12 dünya', 'Her dünyada yeni bir kural: kaya, buz, kilitli harf', 'Her gün yeni bir kelime', 'İnternetsiz oynanır'],
     icon: '/media/wordfling/icon.webp',
@@ -241,6 +247,7 @@ export const apps: App[] = [
     name: 'TileRiff: Sayı Birleştirme',
     kind: 'Oyun · ANDROID',
     tagline: 'Tek dokunuş, zincirleme birleşme.',
+    summary: 'Karolar rafa iner, eşit sayılar zincirleme birleşir: 32 16 8 4 rafına bir 4 gelirse 64. 200 bölüm, reklamsız.',
     body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın. 2048 sevenler için zincirleme birleşme.',
     facts: ['200 el yapımı bölüm, yükselen zorluk', '2048 gibi sayı birleştirme, rastgele karo yok', 'Her gün yeni bir günün bulmacası', 'Buzlu karolar, kilit ve anahtar', 'Can sistemi yok, reklam yok, internetsiz oynanır'],
     icon: '/media/tileriff/icon.webp',
@@ -275,6 +282,7 @@ export const apps: App[] = [
     name: 'YKS Konu Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Defter tutmayı bırak.',
+    summary: 'TYT ve AYT konularını ders ders işaretle, çözdüğün soruları say; nerede kaldığını tek ekranda gör.',
     body: 'TYT ve AYT konularını ders ders takip et, çözdüğün soruları kaydet, nerede kaldığını tek bakışta gör. Çalışma düzenin telefonunda dursun.',
     facts: ['TYT ve AYT dersleri, konu konu ilerleme', 'Çözdüğün soruları ve tekrarları kaydet', 'Haftalık, aylık ve yıllık istatistik'],
     icon: '/media/yks/icon.webp',
@@ -301,6 +309,7 @@ export const apps: App[] = [
     name: 'KPSS & AGS Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
+    summary: 'Güncel KPSS ve AGS konularını tek listede takip et: çalıştım, soru çözdüm, tekrar yaptım.',
     body: 'Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çözdüm, tekrar yaptım. Hangi konu bitti, hangisi yarım kaldı, tek bakışta gör.',
     facts: ['Genel Yetenek ve Genel Kültür konuları hazır', 'A grubu alan bilgisi ve AGS dersleri tek dokunuşla', 'Soru sayını kaydet, ilerlemeni hafta hafta gör'],
     icon: '/media/kpss/icon.webp',
@@ -336,6 +345,7 @@ export const apps: App[] = [
     name: 'Yol Durumu: Trafik Uyarısı',
     kind: 'Uygulama · ANDROID',
     tagline: 'Yol açık mı? Binince öğren.',
+    summary: 'Arabaya binince her gün kullandığın yolun trafiğine bakar ve sesle söyler. Ekrana bakman gerekmez.',
     body: 'Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle söyler: “Yol açık.” ya da “Trafik var.” Uygulamayı açman, ekrana bakman gerekmez.',
     facts: ['Her gün gittiğin yolu sen seçersin', 'Sabah ve akşam yolculukları için ayrı saatler', 'Seni takip etmez; hesap yok, reklam yok'],
     icon: '/media/yol/icon.webp',

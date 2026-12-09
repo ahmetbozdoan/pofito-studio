@@ -6,6 +6,7 @@ export type AppText = {
   category: string;
   kind: string;
   tagline: string;
+  summary: string;
   body: string;
   facts: string[];
   videoTitle: string;
@@ -27,6 +28,7 @@ export function localizeApps(texts: Record<string, AppText>): App[] {
       category: {...app.category, label: t.category},
       kind: t.kind,
       tagline: t.tagline,
+      summary: t.summary,
       body: t.body,
       facts: t.facts,
       videoTitle: t.videoTitle,
