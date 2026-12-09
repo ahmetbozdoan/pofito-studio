@@ -215,13 +215,16 @@ function appLd(c: Content, lang: Lang, app: App) {
 /** Bilgi sayfaları: Hakkımızda AboutPage, İletişim ContactPage, Gizlilik düz WebPage. */
 function infoLd(c: Content, lang: Lang, page: Info) {
   const url = `${SITE}${pathFor({kind: 'info', key: page.key}, lang)}`;
-  const type = page.key === 'about' ? 'AboutPage' : page.key === 'contact' ? 'ContactPage' : 'WebPage';
+  const type = page.key === 'about' ? 'AboutPage' : page.key === 'contact' ? 'ContactPage' : page.key === 'like2048' ? 'CollectionPage' : 'WebPage';
+  const faq = page.sections.flatMap((s) => s.faq ?? []);
+  const listed = page.sections.flatMap((s) => (Array.isArray(s.apps) ? s.apps : []));
   return {
     '@context': 'https://schema.org',
     '@graph': [
       organization(c),
       website,
-      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updatedIso ? {dateModified: page.updatedIso} : {})},
+      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updatedIso ? {dateModified: page.updatedIso} : {}), ...(listed.length ? {mentions: listed.map((id) => ({'@id': `${SITE}${pathFor({kind: 'app', slug: c.apps.find((a) => a.id === id)!.slug}, lang)}#app`}))} : {})},
+      ...(faq.length ? [{'@type': 'FAQPage', '@id': `${url}#faq`, url, inLanguage: lang, mainEntity: faq.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))}] : []),
       crumbs(c, lang, url, page.label),
     ],
   };

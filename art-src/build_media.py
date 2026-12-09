@@ -172,10 +172,12 @@ def trio_poster(shots, bg, glow_rgb):
 
 SUM = PUZ / "2048" / "build" / "store"
 Image.open(SUM / "icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sumshot/icon.webp"), "WEBP", quality=90)
-sum_shots = [Image.open(SUM / f"tr/{n}.png").convert("RGB") for n in ["01_s1", "04_s4", "07_s7"]]
-trio_poster([sum_shots[1], sum_shots[0], sum_shots[2]], (22, 24, 58), (70, 60, 150)).save(out("media/sumshot/poster.jpg"), quality=86)
-for i, s in enumerate(sum_shots, start=1):
-    cover(s, 840, 1120, 0.0).save(out(f"media/sumshot/kare-{i}.webp"), "WEBP", quality=84)
+# 0.3.0 arayüzü (Aralık 2026): mağaza ekranları eski kaldığı için oyundan çekilen temiz kareler (Türkçe arayüz).
+SUM2 = SRC / "video-out" / "sumshot2"
+sum_shots = {n: Image.open(SUM2 / f"kare-{n}.png").convert("RGB") for n in (1, 2, 3, 4)}
+trio_poster([sum_shots[2], sum_shots[1], sum_shots[4]], (236, 230, 218), (200, 186, 160)).save(out("media/sumshot/poster.jpg"), quality=86)
+for i in (1, 2, 3):
+    cover(sum_shots[i], 840, 1120, 0.0).save(out(f"media/sumshot/kare-{i}.webp"), "WEBP", quality=84)
 
 WF = PUZ / "kelime-firlat" / "godot" / "art"
 Image.open(WF / "store_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/wordfling/icon.webp"), "WEBP", quality=90)

@@ -79,21 +79,21 @@ Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizi
 
 **Oyun · Android** · *Dokun, uçsun, birleşsin.*
 
-Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa bir can gider. Doğru sırayı bul, hedef sayıyı yap.
+Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.
 
-- 40 el yapımı bölüm, 4 dünya
-- Kayalar, buzlu karolar ve dünya finalleri
-- Her gün yeni bir günlük bulmaca
-- Süre sınırı yok; ipucu ve geri al var
+- 150 el yapımı bölüm, 6 dünya
+- Kayalar ve buzlu karolar; can sistemi yok
+- Her gün yeni bir günün bulmacası
+- Geri al, İpucu ve Çekiç; internetsiz oynanır
 
-<a href="https://www.youtube.com/watch?v=fvJ77z0NsKE"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
+<a href="https://www.youtube.com/watch?v=68Tn6k5hLcU"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
 
-▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=fvJ77z0NsKE)
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=68Tn6k5hLcU)
 
-| Dokun, uçsun | Kayalara çarpma | Günlük bulmaca |
+| Dokun, uçsun | Kayalar ve buz | 150 bölüm, 6 dünya |
 |---|---|---|
-| <img src="public/media/sumshot/kare-1.webp" width="200" alt="Dokun, uçsun"> | <img src="public/media/sumshot/kare-2.webp" width="200" alt="Kayalara çarpma"> | <img src="public/media/sumshot/kare-3.webp" width="200" alt="Günlük bulmaca"> |
-| Karo okun yönüne uçar, aynı sayıyla birleşir. | Kaya kımıldamaz; yolu başka karoyla aç. | Her gün yeni bir tahta, serini koru. |
+| <img src="public/media/sumshot/kare-1.webp" width="200" alt="Dokun, uçsun"> | <img src="public/media/sumshot/kare-2.webp" width="200" alt="Kayalar ve buz"> | <img src="public/media/sumshot/kare-3.webp" width="200" alt="150 bölüm, 6 dünya"> |
+| Karo okun yönüne uçar, aynı sayıyla birleşir. | Kaya kımıldamaz, buz yanında birleşme olunca erir. | Haritada ilerle; zor bölümler ve dünya finalleri seni bekliyor. |
 
 **Google Play sürümü kapalı testte.** Telefonuna indirmek için:
 
@@ -228,6 +228,8 @@ Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle s�
 2. [Testçi ol ve indir](https://play.google.com/apps/testing/app.yoldurumu): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
 
 ---
+
+2048 sevenlere yönelik tanıtım sayfası: [pofitostudio.com/2048-gibi-oyunlar/](https://pofitostudio.com/2048-gibi-oyunlar/) (İngilizce: [/en/games-like-2048/](https://pofitostudio.com/en/games-like-2048/)). Sumshot ve TileRiff'i 2048 ile karşılaştırır; SSS bölümü FAQPage yapısal verisiyle işaretlidir.
 
 ## Site
 

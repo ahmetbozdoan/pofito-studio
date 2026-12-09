@@ -173,14 +173,14 @@ export const apps: App[] = [
     name: 'Sumshot: Sayı Bulmaca Oyunu',
     kind: 'Oyun · ANDROID',
     tagline: 'Dokun, uçsun, birleşsin.',
-    body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa bir can gider. Doğru sırayı bul, hedef sayıyı yap.',
-    facts: ['40 el yapımı bölüm, 4 dünya', 'Kayalar, buzlu karolar ve dünya finalleri', 'Her gün yeni bir günlük bulmaca', 'Süre sınırı yok; ipucu ve geri al var'],
+    body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.',
+    facts: ['150 el yapımı bölüm, 6 dünya', 'Kayalar ve buzlu karolar; can sistemi yok', 'Her gün yeni bir günün bulmacası', 'Geri al, İpucu ve Çekiç; internetsiz oynanır'],
     icon: '/media/sumshot/icon.webp',
     poster: '/media/sumshot/poster.jpg',
-    video: 'fvJ77z0NsKE',
-    videoDate: '2026-12-07',
+    video: '68Tn6k5hLcU',
+    videoDate: '2026-12-10',
     videoTitle: 'Sumshot tanıtım videosu',
-    clip: {src: '/media/sumshot/dongu', date: '2026-12-07', tall: true},
+    clip: {src: '/media/sumshot/dongu', date: '2026-12-10', tall: true},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
     join: {
@@ -193,8 +193,8 @@ export const apps: App[] = [
     },
     stills: [
       {image: '/media/sumshot/kare-1.webp', title: 'Dokun, uçsun', body: 'Karo okun yönüne uçar, aynı sayıyla birleşir.'},
-      {image: '/media/sumshot/kare-2.webp', title: 'Kayalara çarpma', body: 'Kaya kımıldamaz; yolu başka karoyla aç.'},
-      {image: '/media/sumshot/kare-3.webp', title: 'Günlük bulmaca', body: 'Her gün yeni bir tahta, serini koru.'},
+      {image: '/media/sumshot/kare-2.webp', title: 'Kayalar ve buz', body: 'Kaya kımıldamaz, buz yanında birleşme olunca erir.'},
+      {image: '/media/sumshot/kare-3.webp', title: '150 bölüm, 6 dünya', body: 'Haritada ilerle; zor bölümler ve dünya finalleri seni bekliyor.'},
     ],
   },
   {
@@ -241,7 +241,7 @@ export const apps: App[] = [
     name: 'TileRiff: Sayı Birleştirme',
     kind: 'Oyun · ANDROID',
     tagline: 'Tek dokunuş, zincirleme birleşme.',
-    body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın.',
+    body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın. 2048 sevenler için zincirleme birleşme.',
     facts: ['200 el yapımı bölüm, yükselen zorluk', 'Her gün yeni bir günün bulmacası', 'Buzlu karolar, kilit ve anahtar', 'Can sistemi yok, reklam yok, internetsiz oynanır'],
     icon: '/media/tileriff/icon.webp',
     poster: '/media/tileriff/poster.jpg',
@@ -417,14 +417,17 @@ export function pageTitle(app: App) {
 /* ------------------------------------------------------------------
    Hakkımızda, İletişim, Gizlilik
    ------------------------------------------------------------------ */
-export type InfoSection = {heading: string; body?: string[]; list?: string[]; apps?: boolean; links?: {label: string; href: string}[]};
+/** apps: true bütün uygulamaları, kimlik listesi yalnız o uygulamaları gösterir. faq: soru-cevaplar (FAQPage yapısal verisi). */
+export type InfoSection = {heading: string; body?: string[]; list?: string[]; apps?: boolean | string[]; links?: {label: string; href: string}[]; faq?: {q: string; a: string}[]};
 export type Info = {
   /** Dillerde ortak anahtar: aynı sayfanın çevirilerini eşler. */
-  key: 'about' | 'contact' | 'privacy';
+  key: 'about' | 'contact' | 'privacy' | 'like2048';
   /** Adres: /<slug>/ (Türkçe) ya da /<dil>/<slug>/. */
   slug: string;
   /** Alt bar ve sayfa arası bağlantılarda görünen kısa ad. */
   label: string;
+  /** Sekme başlığı (yoksa label). */
+  title?: string;
   eyebrow: string;
   heading: string;
   lead: string;
@@ -473,6 +476,60 @@ export const info: Info[] = [
         heading: 'Maskotumuz Pofito',
         body: [
           'Stüdyoya adını veren Pofito, sitede ve Pofito: İngilizce Oyunlar’da karşına çıkan maskotumuz. Sitedeki sahne ve maskot çizimleri yapay zekâ yardımıyla üretildi.',
+        ],
+      },
+    ],
+  },
+  {
+    key: 'like2048',
+    slug: '2048-gibi-oyunlar',
+    label: '2048 gibi oyunlar',
+    title: '2048 Gibi Oyunlar: Sayı Birleştirme Bulmacaları',
+    eyebrow: '2048 sevenlere',
+    heading: '2048’i sevdiysen bunları da seveceksin.',
+    lead: 'Sumshot ve TileRiff, 2048’deki “aynı sayıları birleştir, büyüt” keyfini yeni bir kuralla buluşturan iki ücretsiz Android sayı bulmacası.',
+    description: '2048 gibi oyun mu arıyorsun? Sumshot ve TileRiff: sayı birleştirme sevenler için ücretsiz Android bulmacaları.',
+    sections: [
+      {
+        heading: 'Neden 2048 sevenlere göre?',
+        body: [
+          '2048’de iki aynı sayı birleşir ve ikiye katlanır: 2, 4, 8, 16… ta ki büyük sayıya ulaşana kadar. Sumshot ve TileRiff aynı sayı dizisiyle oynanır, aynı “bir hamle daha” hissini verir.',
+          'Fark şurada: tahtayı kaydırmak yerine tek bir karoya dokunursun ve karo okunun yönünde uçar. Rastgele yeni karo düşmez; her bölüm el yapımıdır ve çözülebilir. Kazanan şans değil, doğru sırayı bulan olur.',
+        ],
+      },
+      {
+        heading: 'Sumshot: dokun, uçsun, birleşsin',
+        body: [
+          'Her karonun üstünde bir ok var. Dokununca karo o yöne uçar; aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker. Doğru sırayla atıp hedef sayıyı yaparsın. 2048’in birleştirme mantığı, ok bulmacasının planlamasıyla bir arada.',
+        ],
+        list: ['150 el yapımı bölüm, 6 dünya', 'Kayalar ve buzlu karolar yolu kapatır', 'Can yok: yanlış atış ceza değil, geri seker', 'Her gün yeni bir günün bulmacası, 11 dil'],
+      },
+      {
+        heading: 'TileRiff: rafta zincirleme birleşme',
+        body: [
+          'TileRiff’te karo tahtadan uçup rafın sağ ucuna iner. En sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64 olur. 2048’de en çok sevilen an, art arda gelen birleşmeler, burada tek dokunuşa sığar.',
+        ],
+        list: ['200 el yapımı bölüm, yükselen zorluk', 'Rafı dolmadan planla: merdiveni kur', 'Buzlu karolar, kilit ve anahtar', 'Reklamsız, internetsiz; Türkçe ve İngilizce'],
+      },
+      {
+        heading: '2048’den farkları',
+        list: [
+          'Rastgele karo yok: her bölüm aynı başlar, çözümü vardır.',
+          'Kısa bölümler: bir bölüm birkaç dakikada biter, molada oynanır.',
+          'Zorluk yavaş yavaş artar; öğretici bölümler yeni kuralı tek tek tanıtır.',
+          'Takılınca Geri al ve ipucu var; “oyun bitti” ekranı seni baştan başlatmaz.',
+          'İnternet gerekmez.',
+        ],
+      },
+      {heading: 'Oyunlar', apps: ['sumshot', 'tileriff']},
+      {
+        heading: 'Sık sorulan sorular',
+        faq: [
+          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz Android oyunları; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. Şu an Google Play’de kapalı testteler, oyun sayfalarındaki iki adımla indirilebilirler.'},
+          {q: 'Sumshot ile 2048 arasındaki fark ne?', a: '2048’de tahtayı kaydırırsın ve her hamlede rastgele yeni karo gelir. Sumshot’ta tek bir karoya dokunursun, karo okunun yönünde uçar ve aynı sayıya çarparsa birleşir. Bölümler el yapımıdır, hedef sayıyı doğru sırayla yaparsın.'},
+          {q: 'TileRiff 2048’den nasıl ayrılıyor?', a: 'TileRiff’te birleşme tahtada değil, raftadır. Karoları sırayla rafa gönderirsin; en sağdaki iki sayı eşitse birleşir ve zincir devam eder. Amaç raf dolmadan tahtayı temizlemektir.'},
+          {q: 'İnternetsiz oynanır mı?', a: 'Evet, iki oyun da internet olmadan oynanır.'},
+          {q: 'iPhone’da var mı?', a: 'Şimdilik yalnız Android’de, Google Play üzerinden.'},
         ],
       },
     ],
@@ -543,7 +600,8 @@ export const info: Info[] = [
         heading: 'Uygulamalar hangi verileri işler?',
         list: [
           'Pofito: İngilizce Oyunlar: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play üzerinden alınır.',
-          'Sumshot ve Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
+          'Sumshot: yalnız oyuncu isteyince açılan ödüllü Google AdMob reklamları (alt şerit yok), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, güçlendirici, reklam ve satın alma olayları). Altın paketleri Google Play üzerinden satılır.',
+          'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
           'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
           'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',
@@ -605,7 +663,7 @@ export const info: Info[] = [
   },
 ];
 
-export const infoTitle = (page: Info) => `${page.label} · ${brand.name}`;
+export const infoTitle = (page: Info) => `${page.title ?? page.label} · ${brand.name}`;
 
 /** Bileşenlerdeki küçük yazılar: menü, erişilebilirlik etiketleri, dil adları. */
 export const ui = {

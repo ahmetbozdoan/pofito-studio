@@ -18,9 +18,10 @@ function Mail() {
 }
 
 /** Stüdyonun uygulamaları, Hakkımızda sayfasında kısa liste. */
-function AppList() {
+function AppList({only}: {only?: string[]}) {
   const lang = useLang();
-  const {apps, shelf} = useContent();
+  const {apps: all, shelf} = useContent();
+  const apps = only ? all.filter((a) => only.includes(a.id)) : all;
   return (
     <ul className="mt-6 grid gap-px overflow-hidden rounded-[20px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
       {apps.map((a) => (
@@ -84,7 +85,17 @@ export function InfoPage({info}: {info: Info}) {
                 ))}
               </ul>
             )}
-            {s.apps && <AppList />}
+            {s.faq && (
+              <dl className="mt-4 space-y-6">
+                {s.faq.map((f) => (
+                  <div key={f.q}>
+                    <dt className="font-display text-[1.0625rem] font-medium text-white">{f.q}</dt>
+                    <dd className="mt-2 text-body text-mist/80">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {s.apps && <AppList only={Array.isArray(s.apps) ? s.apps : undefined} />}
           </section>
         ))}
 

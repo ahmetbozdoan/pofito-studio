@@ -4,6 +4,7 @@ Kanal: https://www.youtube.com/@PofitoStudio
 
 - Böcük Roll fragmanı: https://www.youtube.com/watch?v=C4r57BJzDXc (herkese açık, 25 Kas 2026)
 - YKS Konu Takip tanıtımı: https://www.youtube.com/watch?v=uwNremHrxBc (herkese açık, 25 Kas 2026)
+- Sumshot tanıtımı (İngilizce, 0.3.0 arayüzü): https://www.youtube.com/watch?v=68Tn6k5hLcU (herkese açık, 10 Ara 2026; eski fvJ77z0NsKE eski arayüzü gösterir)
 - TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
 
 Kanal telefonla doğrulanınca: açıklamadaki linkler tıklanabilir olur, iki videoya da özel kapak yüklenmeli.
@@ -158,3 +159,10 @@ More games from Pofito Studio: https://pofitostudio.com/en/
 ```
 TileRiff, merge number puzzle, number puzzle, merge game, 2048, chain merge, arrow puzzle, tile puzzle, brain game, logic puzzle, offline puzzle, android puzzle game, Pofito Studio
 ```
+
+## Sumshot tanıtımı (İngilizce, 0.3.0)
+
+- Dosya: `art-src/video-out/sumshot2/tanitim-yatay.mp4` (21 sn, gerçek oynanış)
+- Başlık: `Sumshot: Number Merge Puzzle like 2048 | Tap, fly, merge`
+- Açıklamada 2048 sevenlere çağrı ve https://pofitostudio.com/en/games-like-2048/ bağlantısı var.
+- Etiketler: `Sumshot, 2048, games like 2048, 2048 puzzle, number merge puzzle, merge game, number puzzle, arrow puzzle, tile puzzle, brain game, logic puzzle, offline puzzle, android puzzle game, Pofito Studio`
