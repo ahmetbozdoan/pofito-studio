@@ -185,6 +185,16 @@ trio_poster([wf_shots[4], wf_shots[1], wf_shots[6]], (40, 22, 48), (150, 80, 70)
 for i, n in enumerate((1, 3, 5), start=1):
     cover(wf_shots[n], 840, 1120, 0.0).save(out(f"media/wordfling/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- TileRiff (puzzle-games/cascado) -------------------------------------------------------
+# Açık krem zemin oyunun kendi rengi; kareler başlıklı mağaza ekranları (1 süper zincir, 2 raf, 4 günün bulmacası).
+TR = PUZ / "cascado"
+TRS = TR / "design" / "production" / "store"
+Image.open(TR / "godot/assets/icon/play_store_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/tileriff/icon.webp"), "WEBP", quality=90)
+tr_shots = {n: Image.open(TRS / f"phone_tr_{n}.png").convert("RGB") for n in (1, 2, 3, 4, 5)}
+trio_poster([tr_shots[2], tr_shots[1], tr_shots[3]], (236, 228, 214), (210, 186, 140)).save(out("media/tileriff/poster.jpg"), quality=86)
+for i, n in enumerate((1, 2, 4), start=1):
+    cover(tr_shots[n], 840, 1120, 0.0).save(out(f"media/tileriff/kare-{i}.webp"), "WEBP", quality=84)
+
 for p in sorted(PUB.rglob("*")):
     if p.is_file() and "layers" not in p.parts:
         print(p.relative_to(PUB), p.stat().st_size // 1024, "KB")

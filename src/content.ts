@@ -232,6 +232,40 @@ export const apps: App[] = [
     ],
   },
   {
+    id: 'tileriff',
+    languages: ['tr', 'en'],
+    category: {schema: 'GameApplication', label: 'Sayı birleştirme bulmacası'},
+    slug: 'tileriff',
+    for: ['oyun', 'bulmaca'],
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
+    name: 'TileRiff: Sayı Birleştirme',
+    kind: 'Oyun · ANDROID',
+    tagline: 'Tek dokunuş, zincirleme birleşme.',
+    body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın.',
+    facts: ['200 el yapımı bölüm, yükselen zorluk', 'Her gün yeni bir günün bulmacası', 'Buzlu karolar, kilit ve anahtar', 'Can sistemi yok, reklam yok, internetsiz oynanır'],
+    icon: '/media/tileriff/icon.webp',
+    poster: '/media/tileriff/poster.jpg',
+    video: 'UNNiRTmdMYE',
+    videoDate: '2026-12-09',
+    videoTitle: 'TileRiff tanıtım videosu',
+    clip: {src: '/media/tileriff/dongu', date: '2026-12-09', tall: true},
+    actions: [],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
+      ],
+    },
+    stills: [
+      {image: '/media/tileriff/kare-1.webp', title: 'Tek dokunuşla süper zincir', body: 'Rafta eşit sayılar art arda birleşir: 4, 8, 16… 64.'},
+      {image: '/media/tileriff/kare-2.webp', title: 'Rafı dolmadan planla', body: 'Raf beş karo alır; sırayı doğru kur, merdiveni bozma.'},
+      {image: '/media/tileriff/kare-3.webp', title: 'Her gün yeni bulmaca', body: 'Günün bulmacasını bitir, altını kap.'},
+    ],
+  },
+  {
     id: 'yks',
     languages: ['tr'],
     category: {schema: 'EducationalApplication', label: 'YKS (TYT/AYT) çalışma takibi'},
@@ -432,7 +466,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda yedi uygulama var. Hepsi Android’de, Google Play üzerinden indirilir.'],
+        body: ['Şu an rafımızda sekiz uygulama var. Hepsi Android’de, Google Play üzerinden indirilir.'],
         apps: true,
       },
       {
@@ -510,6 +544,7 @@ export const info: Info[] = [
         list: [
           'Pofito: İngilizce Oyunlar: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play üzerinden alınır.',
           'Sumshot ve Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
+          'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
           'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',
           'Yol Durumu: reklam ve ölçüm yok. Telefon arabanın ses sistemine bağlanınca konumu bir kez okur ve telefonda karşılaştırır. Rota sorgusu için başlangıç ve varış noktaları, ara duraklar ve adres aramaları sunucumuz üzerinden Google Haritalar hizmetlerine iletilir; sunucumuz bunları saklamaz. Kayıtlı yerler, yolculuklar ve ses sisteminin Bluetooth adı telefonda kalır.',
@@ -554,6 +589,7 @@ export const info: Info[] = [
           {label: 'Böcük Roll', href: 'https://bocuk-roll-relay.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
           {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/gizlilik'},
           {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/gizlilik'},
@@ -599,8 +635,8 @@ export const ui = {
 /** Ana sayfanın başlığı ve paylaşım metinleri; yapısal veri ve llms.txt açıklaması. */
 export const meta = {
   title: 'Pofito Studio: Android oyunları ve uygulamaları',
-  description: 'Pofito Studio’nun Android oyun ve uygulamaları: Pofito İngilizce, Böcük Roll, Sumshot, Wordfling, YKS, KPSS, Yol Durumu.',
-  ogDescription: 'Küçük stüdyo, sevilen uygulamalar: Böcük Roll, Pofito İngilizce oyunları, Sumshot ve Wordfling bulmacaları, YKS ve KPSS takip çizelgeleri, Yol Durumu.',
+  description: 'Pofito Studio’nun Android oyun ve uygulamaları: Pofito İngilizce, Böcük Roll, Sumshot, Wordfling, TileRiff, YKS, KPSS, Yol Durumu.',
+  ogDescription: 'Küçük stüdyo, sevilen uygulamalar: Böcük Roll, Pofito İngilizce oyunları, Sumshot, Wordfling ve TileRiff bulmacaları, YKS ve KPSS takip çizelgeleri, Yol Durumu.',
   org: 'Pofito Studio, Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
   appList: 'Pofito Studio uygulamaları',
   platform: 'Android (Google Play)',

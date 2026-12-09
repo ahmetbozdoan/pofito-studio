@@ -131,6 +131,33 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 
 ---
 
+### <img src="public/media/tileriff/icon.webp" width="32" align="top" alt=""> TileRiff: Sayı Birleştirme
+
+**Oyun · Android** · *Tek dokunuş, zincirleme birleşme.*
+
+Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın.
+
+- 200 el yapımı bölüm, yükselen zorluk
+- Her gün yeni bir günün bulmacası
+- Buzlu karolar, kilit ve anahtar
+- Can sistemi yok, reklam yok, internetsiz oynanır
+
+**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
+
+1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
+2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.pofito.tileriff): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+
+<a href="https://www.youtube.com/watch?v=UNNiRTmdMYE"><img src="public/media/tileriff/poster.jpg" width="640" alt="TileRiff tanıtım videosu (YouTube)"></a>
+
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=UNNiRTmdMYE)
+
+| Tek dokunuşla süper zincir | Rafı dolmadan planla | Her gün yeni bulmaca |
+|---|---|---|
+| <img src="public/media/tileriff/kare-1.webp" width="200" alt="Tek dokunuşla süper zincir"> | <img src="public/media/tileriff/kare-2.webp" width="200" alt="Rafı dolmadan planla"> | <img src="public/media/tileriff/kare-3.webp" width="200" alt="Her gün yeni bulmaca"> |
+| Rafta eşit sayılar art arda birleşir: 4, 8, 16… 64. | Raf beş karo alır; sırayı doğru kur, merdiveni bozma. | Günün bulmacasını bitir, altını kap. |
+
+---
+
 ### <img src="public/media/yks/icon.webp" width="32" align="top" alt=""> YKS Konu Takip Çizelgesi
 
 **Uygulama · Android** · *Defter tutmayı bırak.*

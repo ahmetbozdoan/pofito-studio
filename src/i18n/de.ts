@@ -101,6 +101,22 @@ export const de: Content = {
         ['Eisbuchstaben, Felsen', 'In jeder Welt eine neue Regel; 12 Welten, 120 Level.'],
       ],
     },
+    tileriff: {
+      name: 'TileRiff: Merge Number Puzzle',
+      category: 'Zahlen-Merge-Rätsel',
+      kind: 'Spiel · ANDROID',
+      tagline: 'Ein Tipp, eine Kettenreaktion.',
+      body: 'Tippe auf ein Plättchen, und es fliegt in Pfeilrichtung. Ist der Weg frei, verlässt es das Brett und landet rechts im Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter: Aus 32 16 8 4 und noch einer 4 wird in einem Zug 64. Räume das Brett, bevor das Regal voll ist. Das Spiel ist auf Türkisch und Englisch.',
+      facts: ['200 handgemachte Level, steigende Schwierigkeit', 'Jeden Tag ein neues Tagesrätsel', 'Eisplättchen, Schlösser und Schlüssel', 'Keine Leben, keine Werbung, offline spielbar'],
+      videoTitle: 'TileRiff Trailer',
+      note,
+      join: join('Das Spiel'),
+      stills: [
+        ['Superkette mit einem Tipp', 'Gleiche Zahlen im Regal verschmelzen nacheinander: 4, 8, 16 … 64.'],
+        ['Planen, bevor das Regal voll ist', 'Das Regal fasst fünf Plättchen; finde die richtige Reihenfolge.'],
+        ['Jeden Tag ein neues Rätsel', 'Löse das Tagesrätsel und hol dir die Münzen.'],
+      ],
+    },
     yks: {
       category: 'Lerntracker für die YKS (TYT/AYT)',
       kind: 'App · ANDROID',
@@ -218,7 +234,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen sieben Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch.'],
+          body: ['Zurzeit stehen acht Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch.'],
           apps: true,
         },
         {
@@ -286,6 +302,7 @@ export const de: Content = {
           list: [
             'Pofito: İngilizce Oyunlar: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play abgeschlossen, hinter einer Elternsperre.',
             'Sumshot und Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
+            'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
             'Böcük Roll: Belohnungswerbung nur auf Wunsch der Spielenden; diese Anfragen sind als an Kinder gerichtet gekennzeichnet, nicht personalisiert und nutzen keine Werbe-ID. GameAnalytics-Messung wird verwendet. Im Online-Spiel werden Spitzname, Outfit und Spielzüge an die anderen Spielenden im Raum übertragen; der Server speichert sie nicht, einen Chat gibt es nicht.',
             'YKS Konu Takip Çizelgesi und KPSS & AGS Takip Çizelgesi: Werbung über Google AdMob und Messung mit GameAnalytics (zufällige Kennung, Gerät und Android-Version, Bildschirm- und Nutzungsereignisse, App-Fehler). Lerneinträge bleiben auf dem Handy; tägliche Erinnerungen werden auf dem Handy geplant. Sicherungen sind nur Dateien, die du selbst teilst.',
             'Yol Durumu: keine Werbung, keine Analyse. Wenn sich das Handy mit dem Autoradio verbindet, liest die App einmal den Standort und vergleicht ihn auf dem Handy. Für die Routenabfrage werden Start- und Zielpunkt, Zwischenstopps und Adresssuchen über unseren Server an Dienste von Google Maps weitergegeben; unser Server speichert sie nicht. Gespeicherte Orte, Fahrten und der Bluetooth-Name des Autoradios bleiben auf dem Handy.',
@@ -328,6 +345,7 @@ export const de: Content = {
             {label: 'Böcük Roll', href: 'https://bocuk-roll-relay.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
+            {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
             {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/privacy'},
@@ -365,8 +383,8 @@ export const de: Content = {
   },
   meta: {
     title: 'Pofito Studio: Android-Spiele und -Apps',
-    description: 'Android-Spiele und -Apps von Pofito Studio: Pofito, Böcük Roll, Sumshot, Wordfling, YKS- und KPSS-Tracker, Yol Durumu.',
-    ogDescription: 'Ein kleines Studio, beliebte Apps: Böcük Roll, Pofito-Englischspiele für Kinder, die Rätsel Sumshot und Wordfling, YKS- und KPSS-Tracker, Yol Durumu.',
+    description: 'Android-Spiele und -Apps von Pofito Studio: Pofito, Böcük Roll, Sumshot, Wordfling, TileRiff, YKS- und KPSS-Tracker, Yol Durumu.',
+    ogDescription: 'Ein kleines Studio, beliebte Apps: Böcük Roll, Pofito-Englischspiele für Kinder, die Rätsel Sumshot, Wordfling und TileRiff, YKS- und KPSS-Tracker, Yol Durumu.',
     org: 'Pofito Studio ist ein kleines Studio in der Türkei, das Spiele und Apps für Android entwickelt.',
     appList: 'Apps von Pofito Studio',
     platform: 'Android (Google Play)',

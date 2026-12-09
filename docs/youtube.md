@@ -4,6 +4,7 @@ Kanal: https://www.youtube.com/@PofitoStudio
 
 - Böcük Roll fragmanı: https://www.youtube.com/watch?v=C4r57BJzDXc (herkese açık, 25 Kas 2026)
 - YKS Konu Takip tanıtımı: https://www.youtube.com/watch?v=uwNremHrxBc (herkese açık, 25 Kas 2026)
+- TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
 
 Kanal telefonla doğrulanınca: açıklamadaki linkler tıklanabilir olur, iki videoya da özel kapak yüklenmeli.
 
@@ -118,4 +119,42 @@ Pofito Studio'nun diğer uygulamaları: https://pofitostudio.com/
 
 ```
 YKS 2027, YKS konu takip, YKS konu takip uygulaması, TYT AYT konu takibi, YKS çalışma programı, YKS hazırlık, TYT konuları, AYT konuları, ders çalışma uygulaması, YKS uygulama, konu takip çizelgesi, soru takip uygulaması
+```
+
+## TileRiff tanıtımı (İngilizce)
+
+- Dosya: `art-src/video-out/tileriff/tanitim-yatay.mp4` (gerçek oynanış, İngilizce arayüz)
+- Kategori: Oyun · Kitle: çocuklar için yapılmadı
+
+**Başlık**
+
+```
+TileRiff: Merge Number Puzzle | One tap, a chain reaction
+```
+
+**Açıklama**
+
+```
+Tap a tile and it flies the way its arrow points. If the path is clear, it lands on the right end of your shelf. Two matching numbers merge, and the chain keeps going: 32 16 8 4 plus one more 4 becomes 64 in a single move! Clear the board before the shelf fills up.
+
+📲 TileRiff is in closed testing on Google Play. Get it in two steps:
+1) Join the test group: https://groups.google.com/g/bocuk-roll-test
+2) Tap "Become a tester" with the same Google account and install: https://play.google.com/apps/testing/com.pofito.tileriff
+
+What's inside?
+🔢 200 handcrafted levels with rising challenge
+📅 A new daily puzzle every day
+🧊 Icy tiles, locks and keys
+♾️ No lives, no ads, plays offline
+🌍 English and Turkish
+
+More games from Pofito Studio: https://pofitostudio.com/en/
+
+#TileRiff #PuzzleGame #MergeGame
+```
+
+**Etiketler**
+
+```
+TileRiff, merge number puzzle, number puzzle, merge game, 2048, chain merge, arrow puzzle, tile puzzle, brain game, logic puzzle, offline puzzle, android puzzle game, Pofito Studio
 ```

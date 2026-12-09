@@ -283,7 +283,7 @@ ${tr.apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${
 - Platform: Android (Google Play)
 - Uygulama sayısı: ${tr.apps.length}
 - Site dilleri: Türkçe (${SITE}/), İngilizce (${SITE}/en/), Almanca (${SITE}/de/)
-- Uygulama dilleri: çoğu yalnız Türkçe; Sumshot 11 dilde, Böcük Roll 4 dilde (Türkçe, İngilizce, Almanca, İspanyolca)
+- Uygulama dilleri: çoğu yalnız Türkçe; Sumshot 11 dilde, Böcük Roll 4 dilde (Türkçe, İngilizce, Almanca, İspanyolca), TileRiff 2 dilde (Türkçe, İngilizce)
 
 ## Stüdyo
 ${tr.info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).join('\n')}
