@@ -107,7 +107,7 @@ export const en: Content = {
       kind: 'Game · ANDROID',
       tagline: 'One tap, a chain reaction.',
       body: 'Tap a tile and it flies the way its arrow points. If the path is clear it leaves the board and lands on the right end of the shelf; if the two right-most numbers match they merge, and the chain keeps going: a shelf of 32 16 8 4 plus one more 4 becomes 64 in a single move. Clear the board before the shelf fills up. Chain merges for 2048 fans.',
-      facts: ['200 handcrafted levels, rising challenge', 'A new daily puzzle every day', 'Icy tiles, locks and keys', 'No lives, no ads, plays offline'],
+      facts: ['200 handcrafted levels, rising challenge', 'Number merging like 2048, no random tiles', 'A new daily puzzle every day', 'Icy tiles, locks and keys', 'No lives, no ads, plays offline'],
       videoTitle: 'TileRiff trailer',
       note,
       join: gameJoin('game'),

@@ -107,7 +107,7 @@ export const de: Content = {
       kind: 'Spiel · ANDROID',
       tagline: 'Ein Tipp, eine Kettenreaktion.',
       body: 'Tippe auf ein Plättchen, und es fliegt in Pfeilrichtung. Ist der Weg frei, verlässt es das Brett und landet rechts im Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter: Aus 32 16 8 4 und noch einer 4 wird in einem Zug 64. Räume das Brett, bevor das Regal voll ist. Kettenreaktionen für 2048-Fans. Das Spiel ist auf Türkisch und Englisch.',
-      facts: ['200 handgemachte Level, steigende Schwierigkeit', 'Jeden Tag ein neues Tagesrätsel', 'Eisplättchen, Schlösser und Schlüssel', 'Keine Leben, keine Werbung, offline spielbar'],
+      facts: ['200 handgemachte Level, steigende Schwierigkeit', 'Zahlen verschmelzen wie in 2048, ohne Zufallsplättchen', 'Jeden Tag ein neues Tagesrätsel', 'Eisplättchen, Schlösser und Schlüssel', 'Keine Leben, keine Werbung, offline spielbar'],
       videoTitle: 'TileRiff Trailer',
       note,
       join: join('Das Spiel'),

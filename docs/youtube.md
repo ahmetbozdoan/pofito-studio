@@ -130,13 +130,13 @@ YKS 2027, YKS konu takip, YKS konu takip uygulaması, TYT AYT konu takibi, YKS �
 **Başlık**
 
 ```
-TileRiff: Merge Number Puzzle | One tap, a chain reaction
+TileRiff: Merge Number Puzzle like 2048 | One tap, a chain reaction
 ```
 
 **Açıklama**
 
 ```
-Tap a tile and it flies the way its arrow points. If the path is clear, it lands on the right end of your shelf. Two matching numbers merge, and the chain keeps going: 32 16 8 4 plus one more 4 becomes 64 in a single move! Clear the board before the shelf fills up.
+Love 2048? TileRiff takes the best moment of 2048, back-to-back merges, and fits it into a single tap. Tap a tile and it flies the way its arrow points. If the path is clear, it lands on the right end of your shelf. Two matching numbers merge, and the chain keeps going: 32 16 8 4 plus one more 4 becomes 64 in a single move! Clear the board before the shelf fills up.
 
 📲 TileRiff is in closed testing on Google Play. Get it in two steps:
 1) Join the test group: https://groups.google.com/g/bocuk-roll-test
@@ -144,20 +144,21 @@ Tap a tile and it flies the way its arrow points. If the path is clear, it lands
 
 What's inside?
 🔢 200 handcrafted levels with rising challenge
+🧩 Number merging like 2048, but no random tiles: every level has a solution
 📅 A new daily puzzle every day
 🧊 Icy tiles, locks and keys
 ♾️ No lives, no ads, plays offline
 🌍 English and Turkish
 
-More games from Pofito Studio: https://pofitostudio.com/en/
+More games like 2048: https://pofitostudio.com/en/games-like-2048/
 
-#TileRiff #PuzzleGame #MergeGame
+#TileRiff #2048 #PuzzleGame
 ```
 
 **Etiketler**
 
 ```
-TileRiff, merge number puzzle, number puzzle, merge game, 2048, chain merge, arrow puzzle, tile puzzle, brain game, logic puzzle, offline puzzle, android puzzle game, Pofito Studio
+TileRiff, merge number puzzle, number puzzle, merge game, 2048, chain merge, arrow puzzle, tile puzzle, brain game, logic puzzle, offline puzzle, android puzzle game, Pofito Studio, games like 2048, 2048 puzzle, 2048 game
 ```
 
 ## Sumshot tanıtımı (İngilizce, 0.3.0)

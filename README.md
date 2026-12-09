@@ -138,6 +138,7 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın.
 
 - 200 el yapımı bölüm, yükselen zorluk
+- 2048 gibi sayı birleştirme, rastgele karo yok
 - Her gün yeni bir günün bulmacası
 - Buzlu karolar, kilit ve anahtar
 - Can sistemi yok, reklam yok, internetsiz oynanır

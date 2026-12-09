@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {brand, type App} from '../content';
-import {homePath, useContent, useLang} from '../i18n';
+import {homePath, infoPath, useContent, useLang} from '../i18n';
 import {useReveals} from '../hooks/useReveals';
 import {Download} from './Download';
 import {AppCard} from './Rack';
@@ -58,7 +58,9 @@ function Video({app}: {app: App}) {
 export function AppPage({app}: {app: App}) {
   const ref = useReveals<HTMLElement>();
   const lang = useLang();
-  const {apps, download, shelf, ui, meta} = useContent();
+  const {apps, download, shelf, ui, meta, info} = useContent();
+  /** Uygulamayı listeleyen tanıtım sayfası (2048 gibi oyunlar): sayfadan geri bağlantı. */
+  const related = info.find((p) => p.sections.some((s) => Array.isArray(s.apps) && s.apps.includes(app.id)));
   const others = apps.filter((a) => a.id !== app.id);
   return (
     <section ref={ref} id="top" aria-labelledby={`${app.id}-title`} className="relative bg-void px-4 pt-28 pb-28 sm:px-6 md:px-[6vw] md:pt-36 md:pb-40">
@@ -91,6 +93,11 @@ export function AppPage({app}: {app: App}) {
               </li>
             ))}
           </ul>
+          {related && (
+            <a href={infoPath(related, lang)} className="mt-5 inline-flex font-mono text-label text-moon uppercase underline-offset-4 hover:underline">
+              {related.eyebrow}: {related.label} →
+            </a>
+          )}
           <div className="mt-8">
             <Download app={app} />
           </div>
