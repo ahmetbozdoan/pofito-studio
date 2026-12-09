@@ -148,6 +148,7 @@ export const apps: App[] = [
     video: 'C4r57BJzDXc',
     videoDate: '2026-11-25',
     videoTitle: 'Böcük Roll oynanış fragmanı',
+    clip: {src: '/media/bocuk/dongu', date: '2026-12-10'},
     actions: [
       {label: 'Tarayıcıda oyna', href: '/bocukroll/'},
       {label: 'Fragmanı YouTube’da aç', href: 'https://www.youtube.com/watch?v=C4r57BJzDXc', external: true},
