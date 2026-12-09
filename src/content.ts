@@ -291,6 +291,7 @@ export const apps: App[] = [
     video: 'uwNremHrxBc',
     videoDate: '2026-11-25',
     videoTitle: 'YKS Konu Takip Çizelgesi tanıtım videosu',
+    clip: {src: '/media/yks/dongu', date: '2026-12-10'},
     actions: [
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=uwNremHrxBc', external: true},
     ],
@@ -318,6 +319,7 @@ export const apps: App[] = [
     video: '8wU_IGJkuOg',
     videoDate: '2026-11-26',
     videoTitle: 'KPSS & AGS Takip Çizelgesi tanıtım videosu',
+    clip: {src: '/media/kpss/dongu', date: '2026-12-10'},
     actions: [
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=8wU_IGJkuOg', external: true},
     ],
