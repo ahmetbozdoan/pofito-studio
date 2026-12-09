@@ -9,6 +9,8 @@ import {brand, infoTitle, links, pageTitle, tr, type App, type Content, type Inf
 import {bundles, LANGS, LOCALE, pathFor, type Lang, type PageRef} from './src/i18n';
 
 const SITE = 'https://pofitostudio.com';
+/** Yapısal verideki uploadDate: Google saat ve zaman dilimi ister; gün Türkiye saatiyle öğlen sayılır. */
+const isoDate = (day: string) => (day.includes('T') ? day : `${day}T12:00:00+03:00`);
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -171,8 +173,8 @@ function appNode(app: App, lang: Lang) {
     author: {'@id': ORG},
     ...(app.play.status === 'live' ? {installUrl: app.play.url, sameAs: [app.play.url]} : {}),
     ...(app.play.status !== 'soon' ? {offers: {'@type': 'Offer', price: '0', priceCurrency: 'TRY', availability: 'https://schema.org/InStock'}} : {}),
-    ...(!app.video && app.clip ? {video: {'@type': 'VideoObject', name: app.videoTitle, description: app.tagline, contentUrl: `${SITE}${app.clip.src}.mp4`, thumbnailUrl: `${SITE}${app.clip.src}.jpg`, uploadDate: app.clip.date}} : {}),
-    ...(app.video ? {video: {'@type': 'VideoObject', name: app.videoTitle, embedUrl: `https://www.youtube.com/embed/${app.video}`, contentUrl: `https://www.youtube.com/watch?v=${app.video}`, thumbnailUrl: `${SITE}${app.poster}`, description: app.tagline, ...(app.videoDate ? {uploadDate: app.videoDate} : {})}} : {}),
+    ...(!app.video && app.clip ? {video: {'@type': 'VideoObject', name: app.videoTitle, description: app.tagline, contentUrl: `${SITE}${app.clip.src}.mp4`, thumbnailUrl: `${SITE}${app.clip.src}.jpg`, uploadDate: isoDate(app.clip.date)}} : {}),
+    ...(app.video ? {video: {'@type': 'VideoObject', name: app.videoTitle, embedUrl: `https://www.youtube.com/embed/${app.video}`, contentUrl: `https://www.youtube.com/watch?v=${app.video}`, thumbnailUrl: `${SITE}${app.poster}`, description: app.tagline, ...(app.videoDate ? {uploadDate: isoDate(app.videoDate)} : {})}} : {}),
   };
 }
 
