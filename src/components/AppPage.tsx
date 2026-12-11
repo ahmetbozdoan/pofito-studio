@@ -140,6 +140,31 @@ export function AppPage({app}: {app: App}) {
         </dl>
       </section>
 
+      {app.sections && (
+        <div className="mt-16 grid gap-x-12 gap-y-12 md:mt-20 lg:grid-cols-2">
+          {app.sections.map((s) => (
+            <section key={s.heading} data-reveal className="border-t border-white/10 pt-8">
+              <h2 className="font-display text-[clamp(1.25rem,2vw,1.625rem)] font-medium tracking-[-0.01em] text-white">{s.heading}</h2>
+              {s.body?.map((p) => (
+                <p key={p} className="mt-4 max-w-[40rem] text-body text-mist/80">
+                  {p}
+                </p>
+              ))}
+              {s.list && (
+                <ul className="mt-4 max-w-[40rem] space-y-2.5">
+                  {s.list.map((l) => (
+                    <li key={l} className="flex gap-3 text-body text-mist/80">
+                      <span aria-hidden="true" className="mt-[0.7em] size-1 shrink-0 rounded-full bg-moon" />
+                      <span>{l}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      )}
+
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 md:gap-6">
         {app.stills.map((s) => (
           <li key={s.image} data-reveal>
@@ -155,6 +180,22 @@ export function AppPage({app}: {app: App}) {
           </li>
         ))}
       </ul>
+
+      {app.faq && (
+        <section aria-labelledby={`${app.id}-sss`} className="mt-24 md:mt-32">
+          <h2 id={`${app.id}-sss`} className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium tracking-[-0.01em] text-white">
+            {download.faq}
+          </h2>
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-[20px] bg-white/10 ring-1 ring-white/10 md:grid-cols-2">
+            {app.faq.map((f) => (
+              <div key={f.q} className="bg-void-2 px-6 py-5">
+                <dt className="font-display text-[1.0625rem] font-medium text-white">{f.q}</dt>
+                <dd className="mt-2 text-body text-mist/80">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <div className="mt-24 md:mt-32">
         <h2 className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium tracking-[-0.01em] text-white">{download.others}</h2>

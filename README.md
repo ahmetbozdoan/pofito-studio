@@ -25,12 +25,15 @@ Bu depo, Pofito Studio'nun tanıtım sitesinin kaynak kodudur. Sayfa kaydırdık
 
 **Oyun · Android** · *Oynarken İngilizce kulağına yerleşir.*
 
-Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. Çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar.
+Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. 3-8 yaş çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar. Okuma gerekmez: yönergeler sesli.
 
-- 3-7 yaş için 29 küçük oyun
-- Renkler, sayılar, hayvanlar, duygular ve daha fazlası
+- 3-8 yaş için 41 küçük oyun; okuma gerekmez, yönergeler sesli
+- Renkler, sayılar, şekiller, hayvanlar, duygular, günlük işler ve daha fazlası
+- Ebeveyn alanı: öğrendiği kelimeler (son 7/14/28 gün), "Evde birlikte deneyin" (her gün 3 kelime), günlük oyun süresi
 - Sınav, puan, ceza yok; yanlışa dostça bir "bir daha dene"
-- Reklam yok, internetsiz çalışır
+- Reklam yok, veri toplanmaz, internetsiz çalışır
+
+Ebeveynler için rehber sayfası: [Çocuğuma İngilizce nasıl öğretirim?](https://pofitostudio.com/cocuklar-icin-ingilizce/) (İngilizce `/en/english-for-kids/`, Almanca `/de/englisch-fuer-kinder/`).
 
 <a href="https://www.youtube.com/watch?v=e4tOIWOCTlo"><img src="public/media/pofito/poster.jpg" width="640" alt="Pofito: İngilizce Oyunlar tanıtım videosu (YouTube)"></a>
 

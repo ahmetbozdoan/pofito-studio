@@ -92,22 +92,43 @@ export type App = {
   stills: Still[];
   /** Uygulamanın arayüz dilleri (ISO kodları); sayfadaki "Dil" satırı. */
   languages: string[];
+  /** Sekme başlığı (yoksa ad, kısaysa türüyle). */
+  title?: string;
+  /** Önerilen yaş aralığı (schema.org audience). */
+  ages?: [min: number, max: number];
+  /** Ne öğrettiği (schema.org teaches). */
+  teaches?: string;
+  /** Sayfada künyeden sonra gelen açıklama bölümleri. */
+  sections?: AppSection[];
+  /** Soru-cevaplar: sayfada görünür, FAQPage yapısal verisi olur. */
+  faq?: Faq[];
 };
+export type Faq = {q: string; a: string};
+export type AppSection = {heading: string; body?: string[]; list?: string[]};
 
 export const apps: App[] = [
   {
     id: 'pofito',
-    languages: ['tr'],
-    category: {schema: 'EducationalApplication', label: 'Çocuklar için eğitici oyun (3-7 yaş)'},
+    languages: ['tr', 'en'],
+    category: {schema: 'EducationalApplication', label: 'Çocuklar için İngilizce oyunu (3-8 yaş)'},
+    ages: [3, 8],
+    title: 'Pofito: Çocuklar İçin İngilizce Oyunlar (3-8 Yaş)',
+    teaches: 'İngilizce kelimeler: renkler, sayılar, şekiller, hayvanlar, meyveler, duygular, günlük işler',
     slug: 'pofito',
     for: ['cocuk', 'oyun'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofitostudio.playtime'},
     name: 'Pofito: İngilizce Oyunlar',
     kind: 'Oyun · ANDROID',
     tagline: 'Oynarken İngilizce kulağına yerleşir.',
-    summary: 'Okul öncesi çocuklar için İngilizce kelime oyunları: dokun, sürükle, balon patlat; her kelimeyi net bir sesle duy.',
-    body: 'Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. Çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar.',
-    facts: ['3-7 yaş için 29 küçük oyun', 'Renkler, sayılar, hayvanlar, duygular ve daha fazlası', 'Sınav, puan, ceza yok; yanlışa dostça bir “bir daha dene”', 'Reklam yok, internetsiz çalışır'],
+    summary: '3-8 yaş için 41 sesli İngilizce oyun; okuma gerekmez. Ebeveyn alanında öğrendiği kelimeler ve evde birlikte denenecek 3 kelime.',
+    body: 'Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. 3-8 yaş çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeleri duyar. Okuma bilmek gerekmez: yönergeler sesli verilir.',
+    facts: [
+      '3-8 yaş için 41 küçük oyun; okuma gerekmez, yönergeler sesli',
+      'Renkler, sayılar, şekiller, hayvanlar, duygular, günlük işler ve daha fazlası',
+      'Ebeveyn alanı: öğrendiği kelimeler, “Evde birlikte deneyin”, günlük oyun süresi',
+      'Sınav, puan, ceza yok; yanlışa dostça bir “bir daha dene”',
+      'Reklam yok, veri toplanmaz, internetsiz çalışır',
+    ],
     icon: '/media/pofito/icon.webp',
     poster: '/media/pofito/poster.jpg',
     video: 'e4tOIWOCTlo',
@@ -128,6 +149,60 @@ export const apps: App[] = [
       {image: '/media/pofito/kare-1.webp', title: 'Büyük Yarış', body: 'Doğru kartı seç, koşu sürsün.', wide: true},
       {image: '/media/pofito/kare-2.webp', title: 'Bahçe', body: 'Ek, sula, büyüt; her şeyin İngilizcesini duy.', wide: true},
       {image: '/media/pofito/kare-3.webp', title: 'Bubu nasıl hissediyor?', body: 'Mutlu, üzgün, şaşkın: duyguları sesle ve yüzle tanı.', wide: true},
+      {image: '/media/pofito/kare-4.webp', title: 'Ebeveyn alanı: Öğrendikleri', body: 'Son 7 günün özeti, evde denenecek 3 kelime ve konu konu kelime kartları.', wide: true},
+      {image: '/media/pofito/kare-5.webp', title: 'Günlük oyun süresi', body: '15-60 dakikalık sınır; süre dolunca Pofito uyur, oyun ertesi güne kadar durur.', wide: true},
+      {image: '/media/pofito/kare-6.webp', title: 'Ana menü', body: 'Çocuğa göre öneriler, favoriler ve konulara göre sıralanmış oyunlar.', wide: true},
+    ],
+    sections: [
+      {
+        heading: 'Pofito İngilizceyi nasıl öğretir?',
+        body: [
+          'Pofito, 3-8 yaş çocuklara İngilizceyi önce kulaktan tanıtır. Her oyunda önce serbest oyun vardır: çocuk dokunur, sürükler ve kelimeyi net bir sesle duyar. Bir kelime en az 3 kez duyulmadan sorulmaz; ardından nazik bir soru modu gelir. Yanlış cevapta ceza yoktur, “bir daha dene” vardır.',
+          'Çocuk ekranlarında okunacak yazı yoktur; yönergeler sesli verilir. Bu yüzden okuma bilmeyen bir çocuk da yardımsız oynayabilir.',
+        ],
+      },
+      {
+        heading: 'Ebeveyn alanı: çocuğunuz ne duydu, neyi tanıyor?',
+        body: [
+          'Ana menüdeki dişli, ebeveyn panelini açar: çocuğun yaşı, Öğrendikleri, Oyun süresi, Ses ve Pofito Plus. Bir ayara girmek için büyüklere küçük bir işlem sorusu sorulur (ebeveyn kapısı). Çocuk bu alana girmeye çalışırsa telefonun diline göre sesli bir uyarı duyar: “Burası büyükler için, bir büyüğünden yardım iste.”',
+        ],
+        list: [
+          'Öğrendikleri: son 7, 14 ya da 28 günün özeti ya da kurulumdan beri “Tümü”.',
+          'İki sayı: ilk kez duyduğu kelimeler ve tanımaya başladığı kelimeler.',
+          '“Tanıyor” ölçütü dürüst: kelimeyi iki ayrı oturumda ilk denemede bilmek. Puan, sınav ve başka çocuklarla kıyas yok.',
+          'Kelime kartları konu konu (meyveler, renkler, şekiller…): her kelimede kaç kez duyduğu ve durumu (yeni, alışıyor, tanıyor). Karta dokununca kelime sesli okunur.',
+          'Günlük oyun süresi: kapalı, 15, 30, 45 ya da 60 dakika. Süre dolunca Pofito uyur, oyun ertesi güne kadar durur.',
+        ],
+      },
+      {
+        heading: 'Evde birlikte deneyin: her gün 3 kelime',
+        body: [
+          'Ebeveyn alanında her gün farklı konulardan 3 kelime ve her biri için evde yapılacak somut bir öneri çıkar. Kelimeye dokununca doğru söylenişi dinlenir; öneriyi gün içinde uygularsınız. Kelimeyi ekrandan kalkıp gerçek eşyalarla tekrar etmek, çocuğun onu oyunun dışında da tanımasına yardım eder. Örnekler:',
+        ],
+        list: [
+          'Apple: Mutfakta görünce gösterip söyleyin: “Look, apple!”',
+          'Red: Oyuncaklar arasında bu renkte birini bulun: “Red!”',
+          'Star: Evde bu şekle benzeyen bir şey arayın: “Star!”',
+        ],
+      },
+      {
+        heading: 'Fiyat ve gizlilik',
+        list: [
+          '5 başlangıç oyunu her zaman ücretsiz ve sınırsız; diğer oyunlardan her gün 3 ücretsiz oyun hakkı.',
+          'Pofito Plus aylık ya da yıllık abonelik, 7 gün ücretsiz deneme; 41 oyunun hepsini açar.',
+          'Satın alma yalnız ebeveyn kapısının arkasında, Google Play üzerinden yapılır; abonelik Google Play’den istendiği an iptal edilir.',
+          'Reklam yok; hesap, sohbet ve izleme yok. Çocuk hakkında veri toplanmaz; ilerleme yalnız telefonda saklanır.',
+        ],
+      },
+    ],
+    faq: [
+      {q: 'Pofito kaç yaş için?', a: 'Pofito: İngilizce Oyunlar 3-8 yaş çocuklar için. İlk açılışta çocuğun yaşı sorulur (8 yaş ve üstü için de bir seçenek var); yaş daha sonra ebeveyn alanından değiştirilebilir.'},
+      {q: 'Okuma bilmeyen çocuk oynayabilir mi?', a: 'Evet. Çocuk ekranlarında okunacak yazı yoktur; yönergeler sesli verilir, kelimeler resimle ve net bir sesle gelir. Yazı yalnız ebeveyn alanındadır.'},
+      {q: 'Reklam var mı, çocuğumun verisini topluyor mu?', a: 'Reklam yoktur. Hesap açılmaz, sohbet ve izleme yoktur; çocuk hakkında veri toplanmaz. İlerleme ve ayarlar yalnız telefonda saklanır, uygulama internetsiz çalışır.'},
+      {q: 'Ücretsiz mi?', a: '5 başlangıç oyunu her zaman ücretsizdir ve diğer oyunlardan her gün 3 ücretsiz oyun hakkı vardır. İsteğe bağlı Pofito Plus aboneliği (7 gün ücretsiz deneme) 41 oyunun hepsini açar.'},
+      {q: 'Çocuğumun ne öğrendiğini görebilir miyim?', a: 'Evet. Ebeveyn alanındaki Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Bir kelime, iki ayrı oturumda ilk denemede bilindiğinde “tanıyor” sayılır.'},
+      {q: 'Evde nasıl destek olabilirim?', a: 'Ebeveyn alanındaki “Evde birlikte deneyin” bölümü her gün 3 kelime ve her biri için tek cümlelik bir ev önerisi verir, örneğin mutfakta elmayı gösterip “Look, apple!” demek. Kelimenin doğru söylenişi oradan dinlenebilir.'},
+      {q: 'iPhone’da var mı?', a: 'Şimdilik yalnız Android’de. Google Play’de kapalı testte; bu sayfadaki iki adımla indirilebilir.'},
     ],
   },
   {
@@ -398,6 +473,7 @@ export const download = {
   back: 'Bütün uygulamalar',
   facts: 'Kısaca',
   factRows: {maker: 'Geliştirici', kind: 'Tür', platform: 'Platform', status: 'Durum', language: 'Dil'},
+  faq: 'Sık sorulan sorular',
 };
 
 export const reel = {
@@ -416,6 +492,21 @@ export const next = {
   ],
 };
 
+/** Ana sayfadaki soru-cevap bölümü: ebeveynlerin sık sorduğu sorulara doğrudan cevap (FAQPage). */
+export const ask = {
+  eyebrow: 'Ebeveynler soruyor',
+  heading: 'Çocuğum için İngilizce oyun arıyorum.',
+  body: 'Pofito: İngilizce Oyunlar 3-8 yaş için yapıldı. En çok sorulanların kısa cevapları:',
+  items: [
+    {q: 'Çocuğuma İngilizceyi nasıl öğretirim?', a: '3-8 yaşta İngilizce kulaktan ve oyunla başlar: günde 10-15 dakikalık oyun ve gün içinde birkaç kelime tekrarı yeterli bir başlangıçtır. Pofito’nun ebeveyn alanı her gün evde birlikte denenecek 3 kelime önerir.'},
+    {q: '3-8 yaş için reklamsız bir İngilizce oyunu var mı?', a: 'Pofito: İngilizce Oyunlar 41 küçük oyundan oluşur; reklam yoktur, çocuk hakkında veri toplanmaz ve internetsiz çalışır. Android’de, Google Play’de kapalı testte.'},
+    {q: 'Okuma bilmeyen çocuk oynayabilir mi?', a: 'Evet. Çocuk ekranlarında yazı yoktur; yönergeler sesli verilir ve her kelime resimle, net bir sesle gelir.'},
+    {q: 'Çocuğumun ne öğrendiğini görebilir miyim?', a: 'Ebeveyn alanındaki Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Puan, sınav ve kıyas yoktur.'},
+  ],
+  guide: 'Ebeveyn rehberini oku',
+  app: 'Pofito sayfasına git',
+};
+
 export const footer = {
   note: 'Sahne ve maskot çizimleri yapay zekâ ile üretildi',
   top: 'Başa dön ↑',
@@ -423,6 +514,7 @@ export const footer = {
 
 /** Sayfa başlığı: kısa adlara (30 karakterden az) uygulamanın türü eklenir. Derleme ve tarayıcı aynısını kullanır. */
 export function pageTitle(app: App) {
+  if (app.title) return `${app.title} · Pofito Studio`;
   const short = `${app.name} · Pofito Studio`;
   return short.length < 30 ? `${app.name}: ${app.category.label} · Pofito Studio` : short;
 }
@@ -434,7 +526,7 @@ export function pageTitle(app: App) {
 export type InfoSection = {heading: string; body?: string[]; list?: string[]; apps?: boolean | string[]; links?: {label: string; href: string}[]; faq?: {q: string; a: string}[]};
 export type Info = {
   /** Dillerde ortak anahtar: aynı sayfanın çevirilerini eşler. */
-  key: 'about' | 'contact' | 'privacy' | 'like2048';
+  key: 'about' | 'contact' | 'privacy' | 'like2048' | 'kidsEnglish';
   /** Adres: /<slug>/ (Türkçe) ya da /<dil>/<slug>/. */
   slug: string;
   /** Alt bar ve sayfa arası bağlantılarda görünen kısa ad. */
@@ -543,6 +635,89 @@ export const info: Info[] = [
           {q: 'TileRiff 2048’den nasıl ayrılıyor?', a: 'TileRiff’te birleşme tahtada değil, raftadır. Karoları sırayla rafa gönderirsin; en sağdaki iki sayı eşitse birleşir ve zincir devam eder. Amaç raf dolmadan tahtayı temizlemektir.'},
           {q: 'İnternetsiz oynanır mı?', a: 'Evet, iki oyun da internet olmadan oynanır.'},
           {q: 'iPhone’da var mı?', a: 'Şimdilik yalnız Android’de, Google Play üzerinden.'},
+        ],
+      },
+    ],
+  },
+  {
+    key: 'kidsEnglish',
+    slug: 'cocuklar-icin-ingilizce',
+    label: 'Çocuğa İngilizce',
+    title: 'Çocuğuma İngilizce Nasıl Öğretirim? 3-8 Yaş Rehberi',
+    eyebrow: 'Ebeveyn rehberi',
+    heading: 'Çocuğuma İngilizceyi nasıl sevdiririm?',
+    lead: '3-8 yaşta İngilizce ders gibi değil, oyun ve günlük konuşma içinde başlar. Bu sayfa evde her gün ne yapabileceğinizi ve çocuk için İngilizce uygulaması seçerken nelere bakacağınızı kısa cevaplarla anlatıyor.',
+    description: 'Çocuğa İngilizce nasıl öğretilir? 3-8 yaş için evde günlük öneriler ve reklamsız, okuma gerektirmeyen İngilizce oyunlar.',
+    updated: '11 Aralık 2026',
+    updatedIso: '2026-12-11',
+    sections: [
+      {
+        heading: '3-8 yaşta İngilizce nasıl başlar?',
+        body: [
+          '3-8 yaşta İngilizce en iyi kulaktan başlar. Çocuk önce sesleri ve sık kullanılan kelimeleri tanır: renkler, sayılar, hayvanlar, meyveler, duygular. Okuma ve yazma daha sonra gelir; bu yaşta hedef, kelimeyi duyunca neyi anlattığını bilmektir.',
+          'Kısa ve sık tekrar, uzun ve seyrek dersten daha iyi işler. Günde 10-15 dakikalık oyun ve gün içine serpiştirilmiş birkaç İngilizce kelime iyi bir başlangıçtır. Bir kelimeyi farklı yerlerde birkaç kez duymak, onu akılda tutar.',
+        ],
+      },
+      {
+        heading: 'Okuma bilmeyen çocuk İngilizceyi nasıl öğrenir?',
+        body: [
+          'Okuma bilmeyen çocuk İngilizceyi duyarak, görerek ve dokunarak öğrenir. Kelime bir resimle ve net bir sesle birlikte gelmeli; çocuk resme dokunup sesi yeniden dinleyebilmeli. Yönergeleri yazılı olan uygulamalar bu yaşta çocuğu sürekli bir yetişkine bağlar; yönergeleri sesli olan oyunlar ise tek başına oynanır.',
+        ],
+      },
+      {
+        heading: 'Evde her gün ne yapabilirim?',
+        body: ['İngilizce bilmeniz gerekmez. Kelimeyi doğru söylenişiyle bir kez dinleyip gün içinde tekrar etmeniz yeter. Birkaç kolay fikir:'],
+        list: [
+          'Gördüğünüzü İngilizce söyleyin: kahvaltıda “Look, apple!”, parkta “A big dog!”.',
+          'Renk avı: “Find something red!” deyip evde o renkte bir eşya arayın.',
+          'Sayarak yapın: merdiven çıkarken ya da oyuncak toplarken “one, two, three…”.',
+          'Duyguları adlandırın: “Are you happy? Are you sleepy?”',
+          'Hareketle oynayın: “jump”, “clap”, “spin” deyin, birlikte yapın.',
+          'Düzeltmeyin, tekrar edin: çocuk yanlış söylerse doğrusunu sevinçle siz söyleyin.',
+        ],
+      },
+      {
+        heading: 'Pofito’da “Evde birlikte deneyin”',
+        body: [
+          'Pofito: İngilizce Oyunlar’ın ebeveyn alanı bu tekrarı her gün hazırlar. “Evde birlikte deneyin” bölümünde farklı konulardan 3 kelime ve her biri için tek cümlelik bir ev önerisi çıkar; kelimeye dokununca doğru söylenişi dinlenir. Örneğin “Apple: Mutfakta görünce gösterip söyleyin: Look, apple!” ya da “Star: Evde bu şekle benzeyen bir şey arayın.”',
+          'Aynı alandaki Öğrendikleri sayfası, son 7, 14 ya da 28 günde çocuğun ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Bir kelime, iki ayrı oturumda ilk denemede bilindiğinde “tanıyor” sayılır; puan ve kıyas yoktur.',
+        ],
+      },
+      {
+        heading: 'Ekran süresi ne kadar olmalı?',
+        body: [
+          'Dünya Sağlık Örgütü, 2-4 yaş çocuklar için oturarak geçen ekran süresinin günde 1 saati geçmemesini öneriyor; daha azı daha iyi. İngilizce uygulamasını kısa oturumlarla, mümkünse yanında oturarak kullanmak ve kelimeleri sonra ekrandan uzakta tekrar etmek en verimli yol.',
+          'Pofito’da ebeveyn alanından günlük oyun süresi seçilir: kapalı, 15, 30, 45 ya da 60 dakika. Süre dolunca Pofito uyur ve oyun ertesi güne kadar durur.',
+        ],
+      },
+      {
+        heading: 'Çocuk için İngilizce uygulaması seçerken nelere bakmalı?',
+        list: [
+          'Reklam olmamalı: reklam, çocuğu oyundan koparır ve istenmeyen dokunuşlara yol açar.',
+          'Veri toplamamalı, hesap ve sohbet istememeli.',
+          'Okuma gerektirmemeli: yönergeler sesli olmalı.',
+          'Telaffuz net olmalı ve kelime her seferinde aynı sesle gelmeli.',
+          'Puan, ceza, süre baskısı olmamalı; yanlış cevap nazikçe yönlendirilmeli.',
+          'Satın alma ve ayarlar ebeveyn kapısının arkasında olmalı.',
+          'Ebeveyne ne öğrenildiğini dürüstçe göstermeli ve oyun süresine sınır koydurmalı.',
+        ],
+      },
+      {
+        heading: 'Pofito: İngilizce Oyunlar',
+        body: [
+          'Pofito: İngilizce Oyunlar, Pofito Studio’nun 3-8 yaş için yaptığı Android uygulamasıdır: 41 küçük oyun, keçe oyuncak dünyası, sesli yönergeler. Reklam yoktur, çocuk hakkında veri toplanmaz, internetsiz çalışır. 5 başlangıç oyunu her zaman ücretsizdir; Pofito Plus aboneliği (7 gün ücretsiz deneme) hepsini açar. Şu an Google Play’de kapalı testte.',
+        ],
+        apps: ['pofito'],
+      },
+      {
+        heading: 'Sık sorulan sorular',
+        faq: [
+          {q: 'Çocuğuma İngilizce öğretmeye kaç yaşında başlamalıyım?', a: 'Kesin bir yaş yok; 3 yaş civarında kulaktan tanışma başlayabilir. Bu yaşta amaç ders değil, oyun ve günlük konuşma içinde sesleri ve sık kelimeleri duymaktır.'},
+          {q: 'İngilizce bilmiyorum, çocuğuma yardım edebilir miyim?', a: 'Evet. Kelimeleri birlikte dinleyip gün içinde tekrar etmeniz yeter. Pofito’nun ebeveyn alanında her kelimenin doğru söylenişi dinlenir; “Evde birlikte deneyin” önerileri tek cümlelik ve kolaydır.'},
+          {q: '3-8 yaş için reklamsız İngilizce oyun var mı?', a: 'Pofito: İngilizce Oyunlar, 3-8 yaş için 41 küçük oyundan oluşan, reklamsız ve internetsiz çalışan bir Android uygulaması. Çocuk hakkında veri toplanmaz; şu an Google Play’de kapalı testte.'},
+          {q: 'Okuma bilmeyen çocuk için hangi İngilizce uygulaması uygun?', a: 'Yönergeleri sesli olan ve kelimeyi resimle birlikte söyleyen uygulamalar. Pofito’da çocuk ekranlarında okunacak yazı yoktur; yazı yalnız ebeveyn alanındadır.'},
+          {q: 'Çocuğumun İngilizce ilerlemesini nasıl takip ederim?', a: 'Uygulamanın size ne öğrenildiğini göstermesi gerekir. Pofito’nun Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyulan ve tanınmaya başlanan kelimeleri, konu konu kelime kartlarıyla gösterir.'},
+          {q: 'Günde ne kadar süre yeterli?', a: 'Bu yaşta günde 10-15 dakikalık kısa bir oyun ve gün içinde birkaç kelime tekrarı iyi bir başlangıçtır. Düzenli ve kısa, uzun ve seyrekten iyidir.'},
         ],
       },
     ],
@@ -705,8 +880,8 @@ export const ui = {
 
 /** Ana sayfanın başlığı ve paylaşım metinleri; yapısal veri ve llms.txt açıklaması. */
 export const meta = {
-  title: 'Pofito Studio: Android oyunları ve uygulamaları',
-  description: 'Pofito Studio’nun Android oyun ve uygulamaları: Pofito İngilizce, Böcük Roll, Sumshot, Wordfling, TileRiff, YKS, KPSS, Yol Durumu.',
+  title: 'Pofito Studio: Çocuklar için İngilizce oyunlar ve bulmacalar',
+  description: 'Pofito Studio: 3-8 yaş için reklamsız İngilizce oyunlar, Böcük Roll, Sumshot ve TileRiff bulmacaları, YKS, KPSS, Yol Durumu.',
   ogDescription: 'Küçük stüdyo, sevilen uygulamalar: Böcük Roll, Pofito İngilizce oyunları, Sumshot, Wordfling ve TileRiff bulmacaları, YKS ve KPSS takip çizelgeleri, Yol Durumu.',
   org: 'Pofito Studio, Türkiye’de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo.',
   appList: 'Pofito Studio uygulamaları',
@@ -714,5 +889,5 @@ export const meta = {
 };
 
 /** Bir dilin bütün sözleri. Türkçe paket buradaki değerlerdir; diğerleri src/i18n altında. */
-export const tr = {nav, hero, audiences, apps, shelf, download, reel, next, footer, info, ui, meta};
+export const tr = {nav, hero, audiences, apps, shelf, download, reel, ask, next, footer, info, ui, meta};
 export type Content = typeof tr;

@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {AppPage} from './components/AppPage';
+import {Ask} from './components/Ask';
 import {InfoPage} from './components/InfoPage';
 import {Footer, Header} from './components/Chrome';
 import {Moonrise} from './components/Moonrise';
@@ -41,6 +42,7 @@ export default function App({page, info = null}: {page: AppInfo | null; info?: I
             <Moonrise />
             <Rack />
             <Reel />
+            <Ask />
           </>
         )}
         {!info && <Next />}

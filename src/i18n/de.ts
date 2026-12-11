@@ -40,19 +40,82 @@ export const de: Content = {
   ],
   apps: localizeApps({
     pofito: {
-      category: 'Lernspiel für Kinder (3-7 Jahre)',
+      name: 'Pofito: English Games for Kids',
+      title: 'Pofito: Englisch-Spiele für Kinder (3-8 Jahre)',
+      category: 'Englisch-Lernspiel für Kinder (3-8 Jahre)',
       kind: 'Spiel · ANDROID',
       tagline: 'Englisch lernen, ganz nebenbei beim Spielen.',
-      summary: 'Englisch-Wortspiele für Vorschulkinder: tippen, ziehen, Ballons platzen lassen und jedes Wort deutlich hören.',
-      body: 'Pofito, unser weicher Filzfreund, und seine Freunde Mimi, Bubu und Lala machen aus den ersten englischen Wörtern ein Spiel. Kinder tippen, ziehen, lassen Ballons platzen und bauen Türme und hören dabei klare englische Wörter. Menüs und Anleitungen sind auf Türkisch: Das Spiel ist für türkischsprachige Kinder gemacht, die Englisch lernen.',
-      facts: ['29 kleine Spiele für 3- bis 7-Jährige', 'Farben, Zahlen, Tiere, Gefühle und mehr', 'Keine Tests, Punkte oder Strafen; nach einem Fehler ein freundliches „Versuch’s nochmal“', 'Keine Werbung, funktioniert offline'],
-      videoTitle: 'Pofito: İngilizce Oyunlar Trailer',
+      summary: '41 gesprochene Englisch-Spiele für 3- bis 8-Jährige, ohne Lesen. Im Elternbereich: gelernte Wörter und 3 Wörter für zu Hause.',
+      body: 'Pofito, unser weicher Filzfreund, und seine Freunde Mimi, Bubu und Lala machen aus den ersten englischen Wörtern ein Spiel. Kinder von 3 bis 8 Jahren tippen, ziehen, lassen Ballons platzen und bauen Türme und hören dabei klare englische Wörter. Lesen ist nicht nötig: Anleitungen werden gesprochen. Der Elternbereich ist auf Englisch oder Türkisch.',
+      facts: [
+        '41 kleine Spiele für 3- bis 8-Jährige; ohne Lesen, gesprochene Anleitungen',
+        'Farben, Zahlen, Formen, Tiere, Gefühle, Alltag und mehr',
+        'Elternbereich: gelernte Wörter, „Zu Hause gemeinsam üben“, tägliche Spielzeit',
+        'Keine Tests, Punkte oder Strafen; nach einem Fehler ein freundliches „Versuch’s nochmal“',
+        'Keine Werbung, keine Datensammlung, funktioniert offline',
+      ],
+      teaches: 'Englischer Wortschatz: Farben, Zahlen, Formen, Tiere, Obst, Gefühle, Alltag',
+      videoTitle: 'Pofito: English Games for Kids Trailer',
       note,
       join: join('Das Spiel'),
       stills: [
         ['Das große Rennen', 'Wähle die richtige Karte, und das Rennen geht weiter.'],
         ['Garten', 'Säen, gießen, wachsen lassen und alles auf Englisch hören.'],
         ['Wie fühlt sich Bubu?', 'Fröhlich, traurig, überrascht: Gefühle an Stimme und Gesicht erkennen.'],
+        ['Elternbereich: Gelernt', 'Zusammenfassung der letzten 7 Tage, 3 Wörter für zu Hause und Wortkarten nach Themen.'],
+        ['Tägliche Spielzeit', 'Ein Limit von 15 bis 60 Minuten; danach schläft Pofito bis morgen.'],
+        ['Hauptmenü', 'Vorschläge für dein Kind, Favoriten und Spiele nach Themen.'],
+      ],
+      sections: [
+        {
+          heading: 'Wie bringt Pofito Englisch bei?',
+          body: [
+            'Pofito führt Kinder von 3 bis 8 Jahren zuerst über das Hören an Englisch heran. Jedes Spiel beginnt mit freiem Spiel: Das Kind tippt, zieht und hört das Wort mit klarer Stimme. Ein Wort wird erst abgefragt, wenn es mindestens 3-mal gehört wurde; dann folgt ein sanfter Fragemodus. Eine falsche Antwort wird nicht bestraft, es heißt einfach „Versuch’s nochmal“.',
+            'Auf den Kinderbildschirmen gibt es keinen Text zum Lesen; Anleitungen werden gesprochen. Auch ein Kind, das noch nicht lesen kann, spielt ohne Hilfe.',
+          ],
+        },
+        {
+          heading: 'Elternbereich: Was hat dein Kind gehört, was erkennt es?',
+          body: [
+            'Das Zahnrad im Hauptmenü öffnet das Elternfenster: Alter des Kindes, Gelernt, Spielzeit, Ton und Pofito Plus. Für eine Einstellung lösen Erwachsene eine kleine Rechenaufgabe (Elternsperre). Versucht ein Kind hineinzukommen, hört es in der Sprache des Handys: „Dieser Bereich ist für Erwachsene, frag einen Erwachsenen um Hilfe.“',
+          ],
+          list: [
+            'Gelernt: Zusammenfassung der letzten 7, 14 oder 28 Tage oder „Alle“ seit der Installation.',
+            'Zwei Zahlen: zum ersten Mal gehörte Wörter und Wörter, die dein Kind zu erkennen beginnt.',
+            'Ehrliches „erkennt“: ein Wort in zwei getrennten Sitzungen beim ersten Versuch wissen. Keine Punkte, Tests oder Vergleiche mit anderen Kindern.',
+            'Wortkarten nach Themen (Obst, Farben, Formen…): wie oft jedes Wort gehört wurde und sein Stand (neu, gewöhnt sich, erkennt). Antippen spielt das Wort ab.',
+            'Tägliche Spielzeit: aus, 15, 30, 45 oder 60 Minuten. Ist die Zeit um, schläft Pofito und das Spiel pausiert bis zum nächsten Tag.',
+          ],
+        },
+        {
+          heading: 'Zu Hause gemeinsam üben: 3 Wörter am Tag',
+          body: [
+            'Der Elternbereich schlägt jeden Tag 3 Wörter aus verschiedenen Themen vor, jedes mit einer konkreten Idee für zu Hause. Tippe ein Wort an, um die Aussprache zu hören, und nutze die Idee im Laufe des Tages. Wörter mit echten Dingen fern vom Bildschirm zu wiederholen hilft dem Kind, sie auch außerhalb des Spiels zu erkennen. Beispiele:',
+          ],
+          list: [
+            'Apple: In der Küche darauf zeigen und sagen: „Look, apple!“',
+            'Red: Ein Spielzeug in dieser Farbe finden: „Red!“',
+            'Star: Zu Hause etwas in dieser Form suchen: „Star!“',
+          ],
+        },
+        {
+          heading: 'Preis und Datenschutz',
+          list: [
+            '5 Startspiele sind immer kostenlos und unbegrenzt; dazu jeden Tag 3 kostenlose Spiele aus den übrigen.',
+            'Pofito Plus, ein Monats- oder Jahresabo mit 7 Tagen Gratistest, schaltet alle 41 Spiele frei.',
+            'Käufe nur hinter der Elternsperre, über Google Play; jederzeit in Google Play kündbar.',
+            'Keine Werbung, kein Konto, kein Chat, kein Tracking. Über dein Kind wird nichts gesammelt; der Fortschritt bleibt auf dem Handy.',
+          ],
+        },
+      ],
+      faq: [
+        {q: 'Für welches Alter ist Pofito?', a: 'Pofito: English Games for Kids ist für Kinder von 3 bis 8 Jahren. Beim ersten Start wird das Alter gefragt (auch 8+ ist wählbar); es lässt sich später im Elternbereich ändern.'},
+        {q: 'Kann ein Kind spielen, das noch nicht lesen kann?', a: 'Ja. Auf den Kinderbildschirmen gibt es keinen Text; Anleitungen werden gesprochen, und jedes Wort kommt mit Bild und klarer Stimme. Text gibt es nur im Elternbereich.'},
+        {q: 'Gibt es Werbung? Werden Daten meines Kindes gesammelt?', a: 'Es gibt keine Werbung. Kein Konto, kein Chat, kein Tracking; über dein Kind wird nichts gesammelt. Fortschritt und Einstellungen bleiben auf dem Handy, die App funktioniert offline.'},
+        {q: 'Ist es kostenlos?', a: '5 Startspiele sind immer kostenlos, dazu 3 kostenlose Spiele pro Tag aus den übrigen. Das optionale Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle 41 Spiele frei.'},
+        {q: 'Kann ich sehen, was mein Kind gelernt hat?', a: 'Ja. Die Seite Gelernt im Elternbereich zeigt die Wörter, die dein Kind in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört hat und zu erkennen beginnt. Ein Wort gilt als erkannt, wenn es in zwei getrennten Sitzungen beim ersten Versuch gewusst wird.'},
+        {q: 'Gibt es die App auf Deutsch?', a: 'Die Spiele sind auf Englisch, Anleitungen werden gesprochen; der Elternbereich ist auf Englisch oder Türkisch, je nach Sprache des Handys. Eine deutsche Oberfläche gibt es noch nicht.'},
+        {q: 'Gibt es Pofito fürs iPhone?', a: 'Noch nicht; nur für Android. Die App ist bei Google Play im geschlossenen Test und lässt sich mit zwei Schritten auf dieser Seite installieren.'},
       ],
     },
     bocukroll: {
@@ -195,11 +258,25 @@ export const de: Content = {
     back: 'Alle Apps',
     facts: 'Auf einen Blick',
     factRows: {maker: 'Entwickler', kind: 'Art', platform: 'Plattform', status: 'Status', language: 'Sprache'},
+    faq: 'Häufige Fragen',
   },
   reel: {
     eyebrow: 'Einblicke',
     heading: 'Ein Blick hinein.',
     body: 'Echte Bildschirme aus den Spielen und Apps. Tippe auf ein Bild, das dir gefällt, um die Seite der App zu öffnen.',
+  },
+  ask: {
+    eyebrow: 'Eltern fragen',
+    heading: 'Ich suche ein Englisch-Spiel für mein Kind.',
+    body: 'Pofito: English Games for Kids ist für 3- bis 8-Jährige gemacht. Kurze Antworten auf die häufigsten Fragen:',
+    items: [
+      {q: 'Wie bringe ich meinem Kind Englisch bei?', a: 'Mit 3 bis 8 Jahren beginnt Englisch über das Hören und im Spiel: 10 bis 15 Minuten Spiel am Tag und ein paar Wörter im Alltag sind ein guter Anfang. Der Elternbereich von Pofito schlägt jeden Tag 3 Wörter zum gemeinsamen Üben vor.'},
+      {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids hat 41 kleine Spiele, keine Werbung, sammelt nichts über dein Kind und funktioniert offline. Für Android, im geschlossenen Test bei Google Play.'},
+      {q: 'Kann ein Kind spielen, das noch nicht lesen kann?', a: 'Ja. Auf den Kinderbildschirmen gibt es keinen Text; Anleitungen werden gesprochen, jedes Wort kommt mit Bild und klarer Stimme.'},
+      {q: 'Kann ich sehen, was mein Kind gelernt hat?', a: 'Die Seite Gelernt im Elternbereich zeigt die Wörter, die in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört und zu erkennen begonnen wurden. Keine Punkte, Tests oder Vergleiche.'},
+    ],
+    guide: 'Elternratgeber lesen',
+    app: 'Zu Pofito',
   },
   next: {
     eyebrow: 'Demnächst',
@@ -237,7 +314,7 @@ export const de: Content = {
             'Weniger, aber fertig: Eine App erscheint erst, wenn sie von Anfang bis Ende benutzbar ist.',
             'Erst testen: Neue Spiele laufen bei Google Play im geschlossenen Test und werden mit dem Feedback verbessert.',
             'Respekt vor deinen Daten: Keine unserer Apps verlangt ein Konto; dein Fortschritt wird auf deinem Handy gespeichert.',
-            'Besondere Sorgfalt für Kinder: Pofito: İngilizce Oyunlar hat keine Werbung und funktioniert offline.',
+            'Besondere Sorgfalt für Kinder: Pofito: English Games for Kids hat keine Werbung und funktioniert offline.',
           ],
         },
         {
@@ -247,7 +324,7 @@ export const de: Content = {
         },
         {
           heading: 'Unser Maskottchen Pofito',
-          body: ['Pofito, nach dem das Studio benannt ist, ist das Maskottchen, das dir auf dieser Website und in Pofito: İngilizce Oyunlar begegnet. Die Szenen- und Maskottchen-Grafiken dieser Website wurden mit Hilfe von KI erstellt.'],
+          body: ['Pofito, nach dem das Studio benannt ist, ist das Maskottchen, das dir auf dieser Website und in Pofito: English Games for Kids begegnet. Die Szenen- und Maskottchen-Grafiken dieser Website wurden mit Hilfe von KI erstellt.'],
         },
       ],
     },
@@ -297,6 +374,89 @@ export const de: Content = {
             {q: 'Wie unterscheidet sich TileRiff von 2048?', a: 'In TileRiff wird im Regal verschmolzen, nicht auf dem Brett. Du schickst Plättchen nacheinander ins Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter.'},
             {q: 'Kann ich offline spielen?', a: 'Ja, beide Spiele funktionieren ohne Internet.'},
             {q: 'Gibt es sie für das iPhone?', a: 'Noch nicht; sie sind nur für Android über Google Play erhältlich.'},
+          ],
+        },
+      ],
+    },
+    {
+      key: 'kidsEnglish',
+      slug: 'englisch-fuer-kinder',
+      label: 'Englisch für Kinder',
+      title: 'Englisch für Kinder von 3 bis 8: ein Ratgeber für Eltern',
+      eyebrow: 'Elternratgeber',
+      heading: 'Wie bringe ich meinem Kind Englisch näher?',
+      lead: 'Mit 3 bis 8 Jahren beginnt Englisch mit Spiel und Alltagssprache, nicht mit Unterricht. Diese Seite beantwortet kurz, was du jeden Tag zu Hause tun kannst und worauf du bei einer Englisch-App für Kinder achten solltest.',
+      description: 'Englisch für Kinder von 3 bis 8: Ideen für jeden Tag zu Hause und werbefreie Englisch-Spiele ohne Lesen.',
+      updated: '11. Dezember 2026',
+      updatedIso: '2026-12-11',
+      sections: [
+        {
+          heading: 'Wie beginnt Englisch mit 3 bis 8 Jahren?',
+          body: [
+            'Mit 3 bis 8 Jahren beginnt Englisch am besten über das Hören. Kinder erkennen zuerst Laute und häufige Wörter: Farben, Zahlen, Tiere, Obst, Gefühle. Lesen und Schreiben kommen später; in diesem Alter ist das Ziel, beim Hören eines Wortes zu wissen, was es bedeutet.',
+            'Kurz und oft wirkt besser als lang und selten. 10 bis 15 Minuten Spiel am Tag und ein paar englische Wörter über den Tag verteilt sind ein guter Anfang. Ein Wort, das an verschiedenen Orten mehrmals gehört wird, bleibt hängen.',
+          ],
+        },
+        {
+          heading: 'Wie lernt ein Kind Englisch, das noch nicht lesen kann?',
+          body: [
+            'Ein Kind, das noch nicht liest, lernt Englisch durch Hören, Sehen und Berühren. Jedes Wort sollte mit Bild und klarer Stimme kommen, und das Kind sollte das Bild antippen können, um es erneut zu hören. Apps mit geschriebenen Anleitungen machen ein kleines Kind von Erwachsenen abhängig; Spiele mit gesprochenen Anleitungen lassen sich allein spielen.',
+          ],
+        },
+        {
+          heading: 'Was kann ich jeden Tag zu Hause tun?',
+          body: ['Du musst selbst kein Englisch können. Hör das Wort einmal an und wiederhole es im Laufe des Tages. Ein paar einfache Ideen:'],
+          list: [
+            'Benenne, was du siehst: „Look, apple!“ beim Frühstück, „A big dog!“ im Park.',
+            'Farbensuche: „Find something red!“ sagen und gemeinsam suchen.',
+            'Zählen nebenbei: „one, two, three…“ auf der Treppe oder beim Aufräumen.',
+            'Gefühle benennen: „Are you happy? Are you sleepy?“',
+            'Mit Bewegung spielen: „jump“, „clap“, „spin“ sagen und gemeinsam machen.',
+            'Nicht korrigieren, wiederholen: Sagt das Kind etwas falsch, sag es selbst fröhlich richtig.',
+          ],
+        },
+        {
+          heading: '„Zu Hause gemeinsam üben“ in Pofito',
+          body: [
+            'Der Elternbereich von Pofito: English Games for Kids bereitet diese Übung jeden Tag vor: 3 Wörter aus verschiedenen Themen, jedes mit einer einzeiligen Idee für zu Hause, und die Aussprache zum Anhören. Zum Beispiel: „Apple: In der Küche darauf zeigen und sagen: Look, apple!“',
+            'Die Seite Gelernt im selben Bereich zeigt die Wörter, die dein Kind in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört hat und zu erkennen beginnt. Ein Wort gilt als erkannt, wenn es in zwei getrennten Sitzungen beim ersten Versuch gewusst wird; Punkte und Vergleiche gibt es nicht.',
+          ],
+        },
+        {
+          heading: 'Wie viel Bildschirmzeit ist richtig?',
+          body: [
+            'Die Weltgesundheitsorganisation empfiehlt für Kinder von 2 bis 4 Jahren höchstens 1 Stunde sitzende Bildschirmzeit am Tag; weniger ist besser. Eine Englisch-App in kurzen Einheiten, am besten gemeinsam, und die Wörter danach fern vom Bildschirm wiederholen: So wirkt es am besten.',
+            'In Pofito legt der Elternbereich die tägliche Spielzeit fest: aus, 15, 30, 45 oder 60 Minuten. Ist die Zeit um, schläft Pofito und das Spiel pausiert bis zum nächsten Tag.',
+          ],
+        },
+        {
+          heading: 'Worauf achten bei einer Englisch-App für Kinder?',
+          list: [
+            'Keine Werbung: Sie reißt Kinder aus dem Spiel und führt zu versehentlichem Tippen.',
+            'Keine Datensammlung, kein Konto, kein Chat.',
+            'Kein Lesen nötig: Anleitungen sollten gesprochen sein.',
+            'Klare Aussprache, jedes Wort jedes Mal gleich gesprochen.',
+            'Keine Punkte, Strafen oder Zeitdruck; falsche Antworten sanft lenken.',
+            'Käufe und Einstellungen hinter einer Elternsperre.',
+            'Ehrlicher Fortschritt für Eltern und ein Limit für die Spielzeit.',
+          ],
+        },
+        {
+          heading: 'Pofito: English Games for Kids',
+          body: [
+            'Pofito: English Games for Kids ist die Android-App von Pofito Studio für 3- bis 8-Jährige: 41 kleine Spiele in einer Filz-Spielzeugwelt mit gesprochenen Anleitungen. Keine Werbung, keine Datensammlung über dein Kind, funktioniert offline. 5 Startspiele sind immer kostenlos; das Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle frei. Die App ist derzeit bei Google Play im geschlossenen Test.',
+          ],
+          apps: ['pofito'],
+        },
+        {
+          heading: 'Häufige Fragen',
+          faq: [
+            {q: 'Ab welchem Alter sollte mein Kind Englisch lernen?', a: 'Es gibt kein festes Alter; das Kennenlernen über das Hören kann um 3 Jahre beginnen. In diesem Alter geht es nicht um Unterricht, sondern darum, Laute und häufige Wörter im Spiel und im Alltag zu hören.'},
+            {q: 'Ich spreche kein Englisch. Kann ich trotzdem helfen?', a: 'Ja. Hört die Wörter gemeinsam an und wiederholt sie im Laufe des Tages. Im Elternbereich von Pofito lässt sich die Aussprache jedes Wortes anhören, und die Ideen für zu Hause sind je eine Zeile.'},
+            {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids ist eine Android-App mit 41 kleinen Spielen für 3- bis 8-Jährige, ohne Werbung, offline nutzbar und ohne Datensammlung über das Kind; derzeit im geschlossenen Test bei Google Play.'},
+            {q: 'Welche Englisch-App passt zu einem Kind, das noch nicht liest?', a: 'Eine mit gesprochenen Anleitungen, die jedes Wort mit Bild sagt. In Pofito gibt es auf den Kinderbildschirmen keinen Text; Text steht nur im Elternbereich.'},
+            {q: 'Wie verfolge ich den Englisch-Fortschritt meines Kindes?', a: 'Die App sollte zeigen, was gelernt wurde. Die Seite Gelernt in Pofito listet die Wörter, die in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört und zu erkennen begonnen wurden, mit Wortkarten nach Themen.'},
+            {q: 'Wie viel Zeit am Tag reicht?', a: 'In diesem Alter sind 10 bis 15 Minuten Spiel am Tag und ein paar wiederholte Wörter im Alltag ein guter Anfang. Kurz und regelmäßig ist besser als lang und selten.'},
           ],
         },
       ],
@@ -358,7 +518,7 @@ export const de: Content = {
         {
           heading: 'Welche Daten verarbeiten die Apps?',
           list: [
-            'Pofito: İngilizce Oyunlar: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play abgeschlossen, hinter einer Elternsperre.',
+            'Pofito: English Games for Kids: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play abgeschlossen, hinter einer Elternsperre.',
             'Sumshot: Belohnungswerbung über Google AdMob nur auf Wunsch der Spielenden (kein Banner), Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Booster-, Werbe- und Kaufereignisse). Münzpakete werden über Google Play verkauft.',
             'Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
             'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
@@ -388,7 +548,7 @@ export const de: Content = {
         },
         {
           heading: 'Kinder',
-          body: ['Pofito: İngilizce Oyunlar ist für Kinder gemacht: keine Werbung, keine Analyse, keine Abfrage persönlicher Daten von Kindern, und Käufe liegen hinter einer Elternsperre. Unsere anderen Apps sind nicht für Kinder unter 13 Jahren gedacht.'],
+          body: ['Pofito: English Games for Kids ist für Kinder gemacht: keine Werbung, keine Analyse, keine Abfrage persönlicher Daten von Kindern, und Käufe liegen hinter einer Elternsperre. Unsere anderen Apps sind nicht für Kinder unter 13 Jahren gedacht.'],
         },
         {
           heading: 'Deine Rechte',
@@ -400,7 +560,7 @@ export const de: Content = {
           heading: 'Datenschutzerklärungen der einzelnen Apps',
           body: ['Zusätzlich gilt die ausführliche Erklärung jeder App, die bei Google Play verlinkt ist:'],
           links: [
-            {label: 'Pofito: İngilizce Oyunlar', href: 'https://pofito.ahmetbozdoan.workers.dev/privacy'},
+            {label: 'Pofito: English Games for Kids', href: 'https://pofito.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Böcük Roll', href: 'https://bocuk-roll-relay.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
@@ -441,8 +601,8 @@ export const de: Content = {
     languages: (codes: string[]) => (codes.length > 4 ? `${codes.length} Sprachen (Türkisch, Englisch, Deutsch…)` : codes.map((c) => langNames[c]).join(', ')),
   },
   meta: {
-    title: 'Pofito Studio: Android-Spiele und -Apps',
-    description: 'Android-Spiele und -Apps von Pofito Studio: Pofito, Böcük Roll, Sumshot, Wordfling, TileRiff, YKS- und KPSS-Tracker, Yol Durumu.',
+    title: 'Pofito Studio: Englisch-Spiele für Kinder und Rätsel',
+    description: 'Pofito Studio: werbefreie Englisch-Spiele für Kinder von 3 bis 8, Böcük Roll, Sumshot und TileRiff, Prüfungs-Tracker, Yol Durumu.',
     ogDescription: 'Ein kleines Studio, beliebte Apps: Böcük Roll, Pofito-Englischspiele für Kinder, die Rätsel Sumshot, Wordfling und TileRiff, YKS- und KPSS-Tracker, Yol Durumu.',
     org: 'Pofito Studio ist ein kleines Studio in der Türkei, das Spiele und Apps für Android entwickelt.',
     appList: 'Apps von Pofito Studio',

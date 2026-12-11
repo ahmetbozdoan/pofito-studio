@@ -149,7 +149,7 @@ const organization = (c: Content) => ({
   description: c.meta.org,
   email: brand.email,
   contactPoint: {'@type': 'ContactPoint', contactType: 'customer support', email: brand.email, availableLanguage: ['tr', 'en'], url: `${SITE}/iletisim/`},
-  knowsAbout: ['Mobil oyun geliştirme', 'Bulmaca oyunları', 'Çocuklar için eğitici oyunlar', 'Sınav hazırlık uygulamaları'],
+  knowsAbout: ['Çocuklar için İngilizce öğrenme oyunları', 'Okul öncesi İngilizce', 'Mobil oyun geliştirme', 'Bulmaca oyunları', 'Çocuklar için eğitici oyunlar', 'Sınav hazırlık uygulamaları'],
   sameAs: [links.youtube, links.play],
 });
 const website = {'@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: brand.name, inLanguage: LANGS, publisher: {'@id': ORG}};
@@ -168,7 +168,9 @@ function appNode(app: App, lang: Lang) {
     inLanguage: app.languages,
     image: `${SITE}${app.icon}`,
     screenshot: app.stills.map((s) => `${SITE}${s.image}`),
-    featureList: app.facts,
+    featureList: [...app.facts, ...(app.sections ?? []).flatMap((x) => x.list ?? [])],
+    ...(app.ages ? {audience: {'@type': 'PeopleAudience', suggestedMinAge: app.ages[0], suggestedMaxAge: app.ages[1]}, isFamilyFriendly: true, typicalAgeRange: `${app.ages[0]}-${app.ages[1]}`} : {}),
+    ...(app.teaches ? {teaches: app.teaches, educationalUse: 'self-study'} : {}),
     publisher: {'@id': ORG},
     author: {'@id': ORG},
     ...(app.play.status === 'live' ? {installUrl: app.play.url, sameAs: [app.play.url]} : {}),
@@ -177,6 +179,15 @@ function appNode(app: App, lang: Lang) {
     ...(app.video ? {video: {'@type': 'VideoObject', name: app.videoTitle, embedUrl: `https://www.youtube.com/embed/${app.video}`, contentUrl: `https://www.youtube.com/watch?v=${app.video}`, thumbnailUrl: `${SITE}${app.poster}`, description: app.tagline, ...(app.videoDate ? {uploadDate: isoDate(app.videoDate)} : {})}} : {}),
   };
 }
+
+/** Soru-cevaplardan FAQPage düğümü. */
+const faqNode = (url: string, lang: Lang, items: {q: string; a: string}[]) => ({
+  '@type': 'FAQPage',
+  '@id': `${url}#faq`,
+  url,
+  inLanguage: lang,
+  mainEntity: items.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+});
 
 const crumbs = (c: Content, lang: Lang, url: string, name: string) => ({
   '@type': 'BreadcrumbList',
@@ -194,6 +205,7 @@ function homeLd(c: Content, lang: Lang) {
       organization(c),
       website,
       {'@type': 'ItemList', name: c.meta.appList, itemListElement: c.apps.map((a, i) => ({'@type': 'ListItem', position: i + 1, url: `${SITE}${pathFor({kind: 'app', slug: a.slug}, lang)}`, name: a.name}))},
+      faqNode(`${SITE}${pathFor({kind: 'home'}, lang)}`, lang, c.ask.items),
     ],
   };
 }
@@ -207,6 +219,7 @@ function appLd(c: Content, lang: Lang, app: App) {
       website,
       appNode(app, lang),
       {'@type': 'WebPage', '@id': url, url, name: pageTitle(app), inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': `${url}#app`}, breadcrumb: {'@id': `${url}#breadcrumb`}},
+      ...(app.faq ? [faqNode(url, lang, app.faq)] : []),
       crumbs(c, lang, url, app.name),
     ],
   };
@@ -215,7 +228,7 @@ function appLd(c: Content, lang: Lang, app: App) {
 /** Bilgi sayfaları: Hakkımızda AboutPage, İletişim ContactPage, Gizlilik düz WebPage. */
 function infoLd(c: Content, lang: Lang, page: Info) {
   const url = `${SITE}${pathFor({kind: 'info', key: page.key}, lang)}`;
-  const type = page.key === 'about' ? 'AboutPage' : page.key === 'contact' ? 'ContactPage' : page.key === 'like2048' ? 'CollectionPage' : 'WebPage';
+  const type = page.key === 'about' ? 'AboutPage' : page.key === 'contact' ? 'ContactPage' : page.key === 'like2048' ? 'CollectionPage' : page.key === 'kidsEnglish' ? 'Article' : 'WebPage';
   const faq = page.sections.flatMap((s) => s.faq ?? []);
   const listed = page.sections.flatMap((s) => (Array.isArray(s.apps) ? s.apps : []));
   return {
@@ -223,8 +236,8 @@ function infoLd(c: Content, lang: Lang, page: Info) {
     '@graph': [
       organization(c),
       website,
-      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updatedIso ? {dateModified: page.updatedIso} : {}), ...(listed.length ? {mentions: listed.map((id) => ({'@id': `${SITE}${pathFor({kind: 'app', slug: c.apps.find((a) => a.id === id)!.slug}, lang)}#app`}))} : {})},
-      ...(faq.length ? [{'@type': 'FAQPage', '@id': `${url}#faq`, url, inLanguage: lang, mainEntity: faq.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))}] : []),
+      {'@type': type, '@id': url, url, name: infoTitle(page), description: page.description, inLanguage: lang, isPartOf: {'@id': `${SITE}/#website`}, about: {'@id': ORG}, breadcrumb: {'@id': `${url}#breadcrumb`}, ...(page.updatedIso ? {dateModified: page.updatedIso} : {}), ...(type === 'Article' ? {headline: page.title ?? page.label, author: {'@id': ORG}, publisher: {'@id': ORG}, datePublished: page.updatedIso, mainEntityOfPage: url} : {}), ...(listed.length ? {mentions: listed.map((id) => ({'@id': `${SITE}${pathFor({kind: 'app', slug: c.apps.find((a) => a.id === id)!.slug}, lang)}#app`}))} : {})},
+      ...(faq.length ? [faqNode(url, lang, faq)] : []),
       crumbs(c, lang, url, page.label),
     ],
   };
@@ -274,11 +287,26 @@ function notFound(base: string) {
 function llmsTxt() {
   const en = bundles.en;
   const status = {live: 'Google Play’de yayında', testing: 'Google Play’de kapalı testte', soon: 'yakında Google Play’de'} as const;
+  const pof = tr.apps.find((a) => a.id === 'pofito')!;
+  const pofEn = en.apps.find((a) => a.id === 'pofito')!;
+  const guide = (c: Content) => c.info.find((p) => p.key === 'kidsEnglish')!;
+  const qa = (items: {q: string; a: string}[]) => items.map((f) => `- ${f.q} ${f.a}`).join('\n');
   return `# ${brand.name}
 
-> ${brand.name}, Türkiye'de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo. Site: ${SITE}/
+> ${brand.name}, Türkiye'de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo. Öne çıkan uygulaması Pofito: İngilizce Oyunlar (Pofito: English Games for Kids), 3-8 yaş çocuklar için reklamsız, okuma gerektirmeyen sesli İngilizce oyunları. Site: ${SITE}/
 
-## Uygulamalar ve oyunlar
+## Çocuklar için İngilizce: Pofito
+- [${pof.name}](${SITE}/${pof.slug}/): ${pof.body}
+- [${guide(tr).title}](${SITE}/${guide(tr).slug}/): ${guide(tr).description}
+- Yaş: ${pof.ages![0]}-${pof.ages![1]}; 41 küçük oyun; Android; ${status[pof.play.status]} (paket com.pofitostudio.playtime)
+${pof.facts.map((f) => `- ${f}`).join('\n')}
+${(pof.sections ?? []).flatMap((x) => x.list ?? []).map((f) => `- ${f}`).join('\n')}
+- Gizlilik politikası: https://pofito.ahmetbozdoan.workers.dev/gizlilik
+
+### Sık sorulanlar
+${qa(pof.faq ?? [])}
+
+## Bütün uygulamalar ve oyunlar
 ${tr.apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${status[a.play.status]}. ${a.tagline} ${a.facts.join('; ')}.`).join('\n')}
 
 ## Kısa bilgiler
@@ -286,7 +314,7 @@ ${tr.apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${
 - Platform: Android (Google Play)
 - Uygulama sayısı: ${tr.apps.length}
 - Site dilleri: Türkçe (${SITE}/), İngilizce (${SITE}/en/), Almanca (${SITE}/de/)
-- Uygulama dilleri: çoğu yalnız Türkçe; Sumshot 11 dilde, Böcük Roll 4 dilde (Türkçe, İngilizce, Almanca, İspanyolca), TileRiff 2 dilde (Türkçe, İngilizce)
+- Uygulama dilleri: çoğu yalnız Türkçe; Sumshot 11 dilde, Böcük Roll 4 dilde (Türkçe, İngilizce, Almanca, İspanyolca), TileRiff ve Pofito 2 dilde (Türkçe, İngilizce)
 
 ## Stüdyo
 ${tr.info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).join('\n')}
@@ -296,7 +324,17 @@ ${tr.info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).joi
 - Google Play geliştirici sayfası: ${links.play}
 - YouTube kanalı: ${links.youtube}
 
-## English
+## English: Pofito, English games for kids aged 3-8
+- [${pofEn.name}](${SITE}/en/${pofEn.slug}/): ${pofEn.body}
+- [${guide(en).title}](${SITE}/en/${guide(en).slug}/): ${guide(en).description}
+${pofEn.facts.map((f) => `- ${f}`).join('\n')}
+${(pofEn.sections ?? []).flatMap((x) => x.list ?? []).map((f) => `- ${f}`).join('\n')}
+- Privacy policy: https://pofito.ahmetbozdoan.workers.dev/privacy
+
+### FAQ
+${qa(pofEn.faq ?? [])}
+
+## English: all apps
 ${en.apps.map((a) => `- [${a.name}](${SITE}/en/${a.slug}/): ${a.category.label}. ${a.tagline}`).join('\n')}
 ${en.info.map((p) => `- [${p.label}](${SITE}/en/${p.slug}/): ${p.description}`).join('\n')}
 `;
