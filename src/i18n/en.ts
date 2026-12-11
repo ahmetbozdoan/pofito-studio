@@ -56,6 +56,7 @@ export const en: Content = {
       ],
       teaches: 'English vocabulary: colours, numbers, shapes, animals, fruit, feelings, daily routines',
       videoTitle: 'Pofito: English Games for Kids trailer',
+      actions: ['Watch the trailer on YouTube'],
       note,
       join: gameJoin('game'),
       stills: [

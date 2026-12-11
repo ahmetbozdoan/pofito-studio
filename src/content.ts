@@ -135,7 +135,7 @@ export const apps: App[] = [
     videoDate: '2026-12-07',
     videoTitle: 'Pofito: İngilizce Oyunlar tanıtım videosu',
     clip: {src: '/media/pofito/dongu', date: '2026-12-07'},
-    actions: [],
+    actions: [{label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=e4tOIWOCTlo', external: true}],
     note: 'Google Play sürümü kapalı testte',
     join: {
       title: 'Test grubumuza katıl',

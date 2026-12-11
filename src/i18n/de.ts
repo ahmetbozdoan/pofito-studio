@@ -56,6 +56,7 @@ export const de: Content = {
       ],
       teaches: 'Englischer Wortschatz: Farben, Zahlen, Formen, Tiere, Obst, Gefühle, Alltag',
       videoTitle: 'Pofito: English Games for Kids Trailer',
+      actions: ['Trailer auf YouTube ansehen'],
       note,
       join: join('Das Spiel'),
       stills: [

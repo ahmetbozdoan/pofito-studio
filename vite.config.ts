@@ -302,6 +302,7 @@ function llmsTxt() {
 ${pof.facts.map((f) => `- ${f}`).join('\n')}
 ${(pof.sections ?? []).flatMap((x) => x.list ?? []).map((f) => `- ${f}`).join('\n')}
 - Gizlilik politikası: https://pofito.ahmetbozdoan.workers.dev/gizlilik
+- Tanıtım videosu (YouTube): https://www.youtube.com/watch?v=${pof.video}
 
 ### Sık sorulanlar
 ${qa(pof.faq ?? [])}
@@ -330,6 +331,8 @@ ${tr.info.map((p) => `- [${p.label}](${SITE}/${p.slug}/): ${p.description}`).joi
 ${pofEn.facts.map((f) => `- ${f}`).join('\n')}
 ${(pofEn.sections ?? []).flatMap((x) => x.list ?? []).map((f) => `- ${f}`).join('\n')}
 - Privacy policy: https://pofito.ahmetbozdoan.workers.dev/privacy
+- Trailer on YouTube: https://www.youtube.com/watch?v=${pofEn.video}
+- YouTube channel (English): ${links.youtube}
 
 ### FAQ
 ${qa(pofEn.faq ?? [])}

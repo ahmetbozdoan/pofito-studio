@@ -2,37 +2,64 @@
 
 Kanal: https://www.youtube.com/@PofitoStudio
 
-- Böcük Roll fragmanı: https://www.youtube.com/watch?v=C4r57BJzDXc (herkese açık, 25 Kas 2026)
-- YKS Konu Takip tanıtımı: https://www.youtube.com/watch?v=uwNremHrxBc (herkese açık, 25 Kas 2026)
+- Böcük Roll fragmanı: https://www.youtube.com/watch?v=C4r57BJzDXc (liste dışı, 11 Ara 2026)
+- YKS Konu Takip tanıtımı: https://www.youtube.com/watch?v=uwNremHrxBc (liste dışı, 11 Ara 2026)
 - Sumshot tanıtımı (İngilizce, 0.3.0 arayüzü): https://www.youtube.com/watch?v=68Tn6k5hLcU (herkese açık, 10 Ara 2026; eski fvJ77z0NsKE eski arayüzü gösterir)
 - TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
 
-Kanal telefonla doğrulanınca: açıklamadaki linkler tıklanabilir olur, iki videoya da özel kapak yüklenmeli.
+## Global kanal (11 Ara 2026)
 
-## Kanal
+Kanal İngilizce, global bir kanal oldu. Kanal adı, açıklaması, afişi, bağlantıları ve anahtar kelimeleri İngilizce.
+Türkiye'ye özel ya da Türkçe arayüzlü videolar silinmedi, **liste dışı** yapıldı. Bağlantıyla ve sitedeki gömülü oynatıcıda izlenmeye devam ediyorlar:
+Böcük Roll (C4r57BJzDXc), YKS (uwNremHrxBc), KPSS (8wU_IGJkuOg), Wordfling (oXrUxfUh8J0), eski Sumshot (fvJ77z0NsKE).
 
-- Afiş: `art-src/youtube-afis.jpg` (ChatGPT ile üretildi) (2560×1440; masaüstünde görünen orta bant 2560×423, her cihazda görünen güvenli alan 1546×423)
+Herkese açık: Pofito (e4tOIWOCTlo, İngilizce başlık ve açıklama, video dili İngilizce), Sumshot (68Tn6k5hLcU), TileRiff (UNNiRTmdMYE).
+
+Yeni video kuralı: başlık, açıklama, kapak ve video içindeki yazılar İngilizce olsun. Türkçe arayüz gösteren video herkese açık olmasın.
+
+**Bekleyen:** Özel kapak yüklemek için kanalın telefonla doğrulanması gerekiyor (Studio > Ayarlar > Kanal > Özellik uygunluğu). Doğrulanınca açıklamalardaki bağlantılar da tıklanabilir olur.
+Hazır kapak: `art-src/youtube-kapak/pofito-en.jpg` (ChatGPT ile üretildi, 1280×720) → Pofito videosu.
+
+- Afiş: `art-src/youtube-afis-en.jpg` (ChatGPT ile üretildi, 2560×1440). Eski Türkçe afiş: `art-src/youtube-afis.jpg`
 
 **Kanal açıklaması**
 
 ```
-Pofito Studio küçük bir stüdyo: az ama özenli uygulamalar ve oyunlar yapıyoruz. Maskotumuz Pofito her işin başında el sallıyor. 👋
+Pofito Studio is a small indie studio making games for kids and puzzle games. Our mascot Pofito waves hello at the start of every game. 👋
 
-🪳 Böcük Roll: bütün mahalle terlikle peşinde! Fizikle çalışan, bol kahkahalı kovalamaca oyunu. Tarayıcıda hemen oyna: https://pofitostudio.com/bocukroll/
-📚 YKS Konu Takip Çizelgesi: TYT ve AYT konularını ders ders takip et, çözdüğün soruları kaydet.
+🍎 Pofito: English Games for Kids: 41 spoken mini games that teach first English words to children aged 3-8. No reading needed, no ads, works offline, with a parent area that shows the words your child is learning.
+https://pofitostudio.com/en/pofito/
 
-Bu kanalda oyunlarımızın fragmanlarını, uygulamalarımızın tanıtımlarını ve yeni işlerden ilk kareleri bulacaksın. Yeni bir şey çıktığında haberin olsun diye abone ol. 🌙
+🔢 Sumshot and TileRiff: number merge puzzles for anyone who loves 2048. Tap a tile, watch it fly, merge numbers in chain reactions.
+https://pofitostudio.com/en/games-like-2048/
 
-🌐 https://pofitostudio.com/
+🪳 Böcük Roll: a funny physics racing game. Play free in your browser.
+https://pofitostudio.com/en/bocuk-roll/
+
+Here you'll find trailers and gameplay of our games. Teaching English to a young child at home? Read our parent's guide:
+https://pofitostudio.com/en/english-for-kids/
+
+🌐 https://pofitostudio.com/en/
 ```
 
 **Bağlantılar**
 
 | Başlık | URL |
 |---|---|
-| Pofito Studio sitesi | https://pofitostudio.com/ |
+| Pofito Studio website | https://pofitostudio.com/en/ |
 | Google Play | https://play.google.com/store/apps/developer?id=Pofito+Studio |
-| Böcük Roll'u tarayıcıda oyna | https://pofitostudio.com/bocukroll/ |
+| English Games for Kids | https://pofitostudio.com/en/pofito/ |
+| Games like 2048 | https://pofitostudio.com/en/games-like-2048/ |
+
+**Anahtar kelimeler:** Pofito Studio, Pofito, English for kids, English games for kids, learn English for kids, kids learning games, educational games for kids, puzzle games, number puzzle, games like 2048, merge puzzle, indie game studio
+
+## Pofito tanıtımı (İngilizce)
+
+- Başlık: `Pofito: English Games for Kids 3-8 | First English words through play`
+- Kitle: çocuklara özel. Açıklamada /en/pofito/ ve /en/english-for-kids/ bağlantıları var.
+- Etiketler: `English for kids, learn English for kids, English games for kids, English learning app for kids, first English words, English for toddlers, English for preschoolers, kids vocabulary, ESL kids, learn colors and numbers, educational game, Pofito, Pofito Studio`
+
+# Eski Türkçe metinler (videolar artık liste dışı)
 
 ## 1. Böcük Roll oynanış fragmanı
 
