@@ -149,7 +149,7 @@ for i, name in enumerate(["screen_02_yaris", "screen_07_garden", "screen_08_duyg
 
 # ---- Sumshot ve Wordfling (puzzle-games) ------------------------------------------------
 # Tanıtım videosu yok: kapak, üç mağaza ekranının yan yana dizildiği sahne; kareler başlıklı mağaza ekranları.
-PUZ = ROOT.parent / "puzzle-games"
+PUZ = ROOT.parent / "games" / "puzzle-games"
 
 
 def trio_poster(shots, bg, glow_rgb):
@@ -170,7 +170,7 @@ def trio_poster(shots, bg, glow_rgb):
     return im
 
 
-SUM = PUZ / "2048" / "build" / "store"
+SUM = PUZ / "sumshot" / "build" / "store"
 Image.open(SUM / "icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sumshot/icon.webp"), "WEBP", quality=90)
 # 0.3.0 arayüzü (Aralık 2026): mağaza ekranları eski kaldığı için oyundan çekilen temiz kareler (Türkçe arayüz).
 SUM2 = SRC / "video-out" / "sumshot2"
@@ -179,7 +179,7 @@ trio_poster([sum_shots[2], sum_shots[1], sum_shots[4]], (236, 230, 218), (200, 1
 for i in (1, 2, 3):
     cover(sum_shots[i], 840, 1120, 0.0).save(out(f"media/sumshot/kare-{i}.webp"), "WEBP", quality=84)
 
-WF = PUZ / "kelime-firlat" / "godot" / "art"
+WF = PUZ / "wordfling" / "godot" / "art"
 Image.open(WF / "store_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/wordfling/icon.webp"), "WEBP", quality=90)
 # Güncel mağaza ekranları (başlıklı, 1080x1920): godot/art/store/screen_*.png
 wf_shots = {n: Image.open(WF / f"store/screen_{n}.png").convert("RGB") for n in (1, 3, 4, 5, 6)}
@@ -187,9 +187,9 @@ trio_poster([wf_shots[4], wf_shots[1], wf_shots[6]], (40, 22, 48), (150, 80, 70)
 for i, n in enumerate((1, 3, 5), start=1):
     cover(wf_shots[n], 840, 1120, 0.0).save(out(f"media/wordfling/kare-{i}.webp"), "WEBP", quality=84)
 
-# ---- TileRiff (puzzle-games/cascado) -------------------------------------------------------
+# ---- TileRiff (puzzle-games/tileriff) -------------------------------------------------------
 # Açık krem zemin oyunun kendi rengi; kareler başlıklı mağaza ekranları (1 süper zincir, 2 raf, 4 günün bulmacası).
-TR = PUZ / "cascado"
+TR = PUZ / "tileriff"
 TRS = TR / "design" / "production" / "store"
 Image.open(TR / "godot/assets/icon/play_store_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/tileriff/icon.webp"), "WEBP", quality=90)
 tr_shots = {n: Image.open(TRS / f"phone_tr_{n}.png").convert("RGB") for n in (1, 2, 3, 4, 5)}

@@ -36,8 +36,8 @@ Bu kanalda oyunlarımızın fragmanlarını, uygulamalarımızın tanıtımları
 
 ## 1. Böcük Roll oynanış fragmanı
 
-- Dosya: `../bocuk/docs/magaza/video/bocuk_tanitim_1080p.mp4` (22,5 sn, 1920×1080)
-- Kapak: `../bocuk/docs/magaza/video/youtube_kapak_1280x720.jpg`
+- Dosya: `../games/bocuk/docs/magaza/video/bocuk_tanitim_1080p.mp4` (22,5 sn, 1920×1080)
+- Kapak: `../games/bocuk/docs/magaza/video/youtube_kapak_1280x720.jpg`
 - Kategori: Oyun · Kitle: çocuklar için yapılmadı
 
 **Başlık**
@@ -80,8 +80,8 @@ Böcük Roll, hamam böceği oyunu, terlik oyunu, mahalle oyunu, komik oyun, fiz
 
 ## 2. YKS Konu Takip Çizelgesi tanıtımı
 
-- Dosya: `../yks-konu-takip/tanitim-video/out/yks-konu-takip-tanitim.mp4`
-- Kapak: `../yks-konu-takip/tanitim-video/kapak/kapak.jpg`
+- Dosya: `../apps/yks-konu-takip/tanitim-video/out/yks-konu-takip-tanitim.mp4`
+- Kapak: `../apps/yks-konu-takip/tanitim-video/kapak/kapak.jpg`
 - Kategori: Eğitim · Kitle: çocuklar için yapılmadı
 
 **Başlık**

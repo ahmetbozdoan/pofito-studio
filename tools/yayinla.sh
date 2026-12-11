@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Siteyi derler ve FTPS ile https://pofitostudio.com/ köküne yükler.
-# Giriş bilgisi depo dışında: C:/Users/<kullanıcı>/.bocuk/ftp.netrc (Böcük Roll ile ortak).
+# Giriş bilgisi depo dışında: D:/git-repo/ai-projects/games/tools/ftp/ftp.netrc (Böcük Roll ile ortak).
 # Yalnız değişen dosyalar gider (özetler .yuklenen içinde); index.html en son yüklenir.
 # public_html/bocukroll/ klasörüne dokunmaz.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd -W)"
-NETRC="C:/Users/$USERNAME/.bocuk/ftp.netrc"
+NETRC="$ROOT/../games/tools/ftp/ftp.netrc"
 SUNUCU="senius.alastyr.com"
 UZAK="public_html"
 DIST="$ROOT/dist"
