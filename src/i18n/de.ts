@@ -136,6 +136,20 @@ export const de: Content = {
         ['Ab in den Gully', 'Überquere die Ziellinie und spring in den offenen Gully.'],
       ],
     },
+    tadaroo: {
+      category: 'Bewegungsspiel für Familien mit der Kamera',
+      kind: 'Spiel · ANDROID',
+      tagline: 'Dein Körper ist der Controller.',
+      summary: 'Stell das Handy unter den Fernseher, tritt zurück und spiel mit deinem Körper: X ausweichen, durch die Wand schlüpfen, Pose machen. Kein Controller, kein Zusatzgerät.',
+      body: 'Tadaroo sieht deine Bewegungen über die Frontkamera des Handys und macht dein Wohnzimmer zum Spielzimmer. Stell das Handy unter den Fernseher oder auf ein Regal, übertrage den Bildschirm auf den Fernseher und tritt ein, zwei Schritte zurück. Weiche den roten X aus, forme die Figur in der heranrollenden Wand, lauf weg, bevor die Kamera dich knipst. Ein oder zwei Spieler gleichzeitig, Eltern und Kind spielen zusammen. Die Spielsprache ist Englisch.',
+      facts: ['6 Spiele: Dodge the X, Pose Wall, Snap Dodge, Yoga, Together, Learn & Play', '1 oder 2 Spieler gleichzeitig', 'Menü ohne Hände: Hand heben zum Auswählen', 'Kamerabilder werden nur auf dem Handy verarbeitet, nie gespeichert oder hochgeladen', 'Kein Konto, keine Werbung, keine Analyse'],
+      videoTitle: 'Tadaroo-Hauptmenü: sechs Spielkarten und eine spielende Familie dahinter',
+      stills: [
+        ['Forme die Figur', 'Eine Wand kommt: Pose machen und durch das Loch schlüpfen.'],
+        ['Weich dem X aus', 'Zwei Spieler nebeneinander; weich den roten X aus, bevor das Foto geknipst wird.'],
+        ['Englisch beim Spielen', 'Farben, Formen und Bewegungen mit freundlicher Stimme: „Yellow!“'],
+      ],
+    },
     sumshot: {
       name: 'Sumshot: Zahlenrätsel',
       category: 'Zahlenrätselspiel',
@@ -305,7 +319,7 @@ export const de: Content = {
         {
           heading: 'Was machen wir?',
           body: [
-            'Pofito Studio macht kleine Apps, die man wirklich öffnet und benutzt: Spiele, die Kindern Englisch beibringen, Rätsel für kurze Pausen, Themen-Tracker für Prüfungsvorbereitung und eine Verkehrs-App, die man vor dem Losfahren prüft.',
+            'Pofito Studio macht kleine Apps, die man wirklich öffnet und benutzt: Spiele, die Kindern Englisch beibringen, Rätsel für kurze Pausen, Themen-Tracker für Prüfungsvorbereitung, Bewegungsspiele, die Familien gemeinsam mit dem ganzen Körper spielen, und eine Verkehrs-App, die man vor dem Losfahren prüft.',
             'Wir bauen jede App mit der Sorgfalt, die wir uns selbst als Nutzer wünschen würden. Die Bildschirme sind schlicht, Werbung und Berechtigungen nur so viel wie nötig.',
           ],
         },
@@ -320,7 +334,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen acht Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch.'],
+          body: ['Zurzeit stehen neun Apps in unserem Regal. Alle sind für Android; alle außer Tadaroo werden über Google Play installiert, Tadaroo kommt bald. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch.'],
           apps: true,
         },
         {
@@ -523,6 +537,7 @@ export const de: Content = {
             'Sumshot: Belohnungswerbung über Google AdMob nur auf Wunsch der Spielenden (kein Banner), Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Booster-, Werbe- und Kaufereignisse). Münzpakete werden über Google Play verkauft.',
             'Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
             'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
+            'Tadaroo: keine Werbung, keine Messung und keine Internetberechtigung. Die Kamera dient nur dazu, Bewegungen beim Spielen zu erkennen; die Bilder werden auf dem Handy verarbeitet, nie gespeichert und nirgendwohin gesendet. Spieleinstellungen bleiben auf deinem Handy.',
             'Böcük Roll: Belohnungswerbung nur auf Wunsch der Spielenden; diese Anfragen sind als an Kinder gerichtet gekennzeichnet, nicht personalisiert und nutzen keine Werbe-ID. GameAnalytics-Messung wird verwendet. Im Online-Spiel werden Spitzname, Outfit und Spielzüge an die anderen Spielenden im Raum übertragen; der Server speichert sie nicht, einen Chat gibt es nicht.',
             'YKS Konu Takip Çizelgesi und KPSS & AGS Takip Çizelgesi: Werbung über Google AdMob und Messung mit GameAnalytics (zufällige Kennung, Gerät und Android-Version, Bildschirm- und Nutzungsereignisse, App-Fehler). Lerneinträge bleiben auf dem Handy; tägliche Erinnerungen werden auf dem Handy geplant. Sicherungen sind nur Dateien, die du selbst teilst.',
             'Yol Durumu: keine Werbung, keine Analyse. Wenn sich das Handy mit dem Autoradio verbindet, liest die App einmal den Standort und vergleicht ihn auf dem Handy. Für die Routenabfrage werden Start- und Zielpunkt, Zwischenstopps und Adresssuchen über unseren Server an Dienste von Google Maps weitergegeben; unser Server speichert sie nicht. Gespeicherte Orte, Fahrten und der Bluetooth-Name des Autoradios bleiben auf dem Handy.',
@@ -549,7 +564,7 @@ export const de: Content = {
         },
         {
           heading: 'Kinder',
-          body: ['Pofito: English Games for Kids ist für Kinder gemacht: keine Werbung, keine Analyse, keine Abfrage persönlicher Daten von Kindern, und Käufe liegen hinter einer Elternsperre. Unsere anderen Apps sind nicht für Kinder unter 13 Jahren gedacht.'],
+          body: ['Pofito: English Games for Kids ist für Kinder gemacht: keine Werbung, keine Analyse, keine Abfrage persönlicher Daten von Kindern, und Käufe liegen hinter einer Elternsperre. Tadaroo ist für Familien und kleine Kinder gemacht, gespielt mit einem Erwachsenen in der Nähe; es sammelt von niemandem persönliche Daten. Unsere anderen Apps sind nicht für Kinder unter 13 Jahren gedacht.'],
         },
         {
           heading: 'Deine Rechte',
@@ -566,6 +581,7 @@ export const de: Content = {
             {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
             {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
+            {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
             {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/privacy'},

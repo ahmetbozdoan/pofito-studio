@@ -197,6 +197,15 @@ trio_poster([tr_shots[2], tr_shots[1], tr_shots[3]], (236, 228, 214), (210, 186,
 for i, n in enumerate((1, 2, 4), start=1):
     cover(tr_shots[n], 840, 1120, 0.0).save(out(f"media/tileriff/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- Tadaroo (games/hareket-oyunu) ----------------------------------------------------------
+# Yatay (TV) Play ekranları: kapak ana menü, kareler 5:4 (1 pose wall, 2 dodge the x, 5 learn & play).
+TAD = ROOT.parent / "games" / "hareket-oyunu"
+TADS = TAD / "docs" / "play" / "upload"
+Image.open(TAD / "tools/icon_src/out/play_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/tadaroo/icon.webp"), "WEBP", quality=90)
+cover(Image.open(TADS / "7_main_menu.jpg").convert("RGB"), 1280, 720).save(out("media/tadaroo/poster.jpg"), quality=86)
+for i, name in enumerate(("1_pose_wall", "2_dodge_the_x", "5_learn_and_play"), start=1):
+    cover(Image.open(TADS / f"{name}.jpg").convert("RGB"), 1400, 1120).save(out(f"media/tadaroo/kare-{i}.webp"), "WEBP", quality=82)
+
 for p in sorted(PUB.rglob("*")):
     if p.is_file() and "layers" not in p.parts:
         print(p.relative_to(PUB), p.stat().st_size // 1024, "KB")

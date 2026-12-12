@@ -244,6 +244,29 @@ export const apps: App[] = [
     ],
   },
   {
+    id: 'tadaroo',
+    languages: ['en'],
+    category: {schema: 'GameApplication', label: 'Kamerayla oynanan hareketli aile oyunu'},
+    slug: 'tadaroo',
+    for: ['cocuk', 'oyun'],
+    play: {status: 'soon'},
+    name: 'Tadaroo: Family Motion Games',
+    kind: 'Oyun · ANDROID',
+    tagline: 'Kumanda sensin.',
+    summary: 'Telefonu TV’nin altına koy, geri çekil ve vücudunla oyna: çarpılardan kaç, duvardaki şekle gir, poz ver. Kumanda yok, ek cihaz yok.',
+    body: 'Tadaroo, telefonun ön kamerasıyla hareketlerini görür ve oturma odanı oyun alanına çevirir. Telefonu TV’nin altına ya da bir rafa koy, ekranı TV’ye yansıt, bir iki adım geri çekil. Kırmızı çarpılardan kaç, yaklaşan duvardaki şekle gir, kamera kareyi yakalamadan kaç. Bir ya da iki kişi aynı anda oynar; anne baba ve çocuk birlikte. Oyunun dili İngilizce.',
+    facts: ['6 oyun: Dodge the X, Pose Wall, Snap Dodge, Yoga, Together, Learn & Play', '1 ya da 2 oyuncu aynı anda', 'Eller serbest menü: seçmek için elini kaldır', 'Kamera görüntüsü yalnız telefonda işlenir; kaydedilmez, gönderilmez', 'Hesap yok, reklam yok, ölçüm yok'],
+    icon: '/media/tadaroo/icon.webp',
+    poster: '/media/tadaroo/poster.jpg',
+    videoTitle: 'Tadaroo ana menüsü: altı oyun kartı ve arkada oynayan bir aile',
+    actions: [],
+    stills: [
+      {image: '/media/tadaroo/kare-1.webp', title: 'Duvardaki şekle gir', body: 'Duvar yaklaşıyor: pozu yap, delikten geç.', wide: true},
+      {image: '/media/tadaroo/kare-2.webp', title: 'Çarpılardan kaç', body: 'İki oyuncu yan yana; fotoğraf çekilmeden kırmızı çarpılardan kaç.', wide: true},
+      {image: '/media/tadaroo/kare-3.webp', title: 'Oynarken İngilizce', body: 'Renkler, şekiller ve hareketler sesli anlatımla: “Yellow!”', wide: true},
+    ],
+  },
+  {
     id: 'sumshot',
     languages: ['tr', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'ja', 'ko', 'id'],
     category: {schema: 'GameApplication', label: 'Sayı bulmaca oyunu'},
@@ -559,7 +582,7 @@ export const info: Info[] = [
       {
         heading: 'Ne yapıyoruz?',
         body: [
-          'Pofito Studio telefonda gerçekten açıp kullanılacak küçük uygulamalar yapar: çocuklar için İngilizce öğreten oyunlar, kısa molalarda oynanan bulmacalar, sınava hazırlananlar için konu takip çizelgeleri ve yola çıkmadan önce bakılan bir trafik uygulaması.',
+          'Pofito Studio telefonda gerçekten açıp kullanılacak küçük uygulamalar yapar: çocuklar için İngilizce öğreten oyunlar, kısa molalarda oynanan bulmacalar, sınava hazırlananlar için konu takip çizelgeleri, ailelerin vücuduyla birlikte oynadığı hareket oyunları ve yola çıkmadan önce bakılan bir trafik uygulaması.',
           'Her uygulamayı kendimiz kullanmak isteyeceğimiz kadar özenle yapıyoruz. Ekranlar sade, yazılar Türkçe, reklam ve izinler gerektiği kadar.',
         ],
       },
@@ -574,7 +597,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda sekiz uygulama var. Hepsi Android’de, Google Play üzerinden indirilir.'],
+        body: ['Şu an rafımızda dokuz uygulama var. Hepsi Android için; Tadaroo dışındakiler Google Play’den indirilebilir, Tadaroo yakında geliyor.'],
         apps: true,
       },
       {
@@ -791,6 +814,7 @@ export const info: Info[] = [
           'Sumshot: yalnız oyuncu isteyince açılan ödüllü Google AdMob reklamları (alt şerit yok), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, güçlendirici, reklam ve satın alma olayları). Altın paketleri Google Play üzerinden satılır.',
           'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
           'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',
+          'Tadaroo: reklam, ölçüm ve internet izni yok. Kamera yalnız oyun sırasında hareketleri algılamak için kullanılır; görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Oyun ayarları yalnız telefonda durur.',
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
           'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',
           'Yol Durumu: reklam ve ölçüm yok. Telefon arabanın ses sistemine bağlanınca konumu bir kez okur ve telefonda karşılaştırır. Rota sorgusu için başlangıç ve varış noktaları, ara duraklar ve adres aramaları sunucumuz üzerinden Google Haritalar hizmetlerine iletilir; sunucumuz bunları saklamaz. Kayıtlı yerler, yolculuklar ve ses sisteminin Bluetooth adı telefonda kalır.',
@@ -818,7 +842,7 @@ export const info: Info[] = [
       {
         heading: 'Çocuklar',
         body: [
-          'Pofito: İngilizce Oyunlar çocuklar için yapıldı: reklam ve ölçüm içermez, çocuktan kişisel bilgi istemez, satın alma ebeveyn kapısının arkasındadır. Diğer uygulamalarımız 13 yaşından küçükler için tasarlanmadı.',
+          'Pofito: İngilizce Oyunlar çocuklar için yapıldı: reklam ve ölçüm içermez, çocuktan kişisel bilgi istemez, satın alma ebeveyn kapısının arkasındadır. Tadaroo aileler ve küçük çocuklar için, yanında bir yetişkinle oynansın diye yapıldı; kimseden kişisel bilgi toplamaz. Diğer uygulamalarımız 13 yaşından küçükler için tasarlanmadı.',
         ],
       },
       {
@@ -836,6 +860,7 @@ export const info: Info[] = [
           {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
+          {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
           {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/gizlilik'},
           {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/gizlilik'},

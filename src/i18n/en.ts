@@ -136,6 +136,20 @@ export const en: Content = {
         ['Run for the drain', 'Cross the finish line and dive into the open drain.'],
       ],
     },
+    tadaroo: {
+      category: 'Family motion game played with the camera',
+      kind: 'Game · ANDROID',
+      tagline: 'Your body is the controller.',
+      summary: 'Put your phone under the TV, step back and play with your body: dodge the X’s, slip through the wall, strike a pose. No controller, no extra device.',
+      body: 'Tadaroo sees your moves through the phone’s front camera and turns your living room into a game room. Put the phone under the TV or on a shelf, cast the screen to the TV and take a step or two back. Dodge the red X’s, make the shape in the incoming wall, run before the camera snaps your picture. One or two players at the same time, so a parent and a child can play together.',
+      facts: ['6 games: Dodge the X, Pose Wall, Snap Dodge, Yoga, Together, Learn & Play', '1 or 2 players at the same time', 'Hands-free menus: raise your hand to choose', 'Camera images are processed only on the phone; never saved or uploaded', 'No account, no ads, no analytics'],
+      videoTitle: 'Tadaroo main menu: six game cards and a family playing behind them',
+      stills: [
+        ['Make the shape', 'A wall is coming: strike the pose and slip through the hole.'],
+        ['Dodge the X', 'Two players side by side; dodge the red X’s before the photo snaps.'],
+        ['English while you play', 'Colors, shapes and actions with a friendly voice: “Yellow!”'],
+      ],
+    },
     sumshot: {
       name: 'Sumshot: Number Merge Puzzle',
       category: 'Number puzzle game',
@@ -305,7 +319,7 @@ export const en: Content = {
         {
           heading: 'What do we make?',
           body: [
-            'Pofito Studio makes small apps people actually open and use: games that teach children English, puzzles for short breaks, topic trackers for students preparing for exams, and a traffic app you check before you set off.',
+            'Pofito Studio makes small apps people actually open and use: games that teach children English, puzzles for short breaks, topic trackers for students preparing for exams, motion games families play together with their whole body, and a traffic app you check before you set off.',
             'We build every app with the care we’d want as its users. Screens are simple, and ads and permissions are kept to what is needed.',
           ],
         },
@@ -320,7 +334,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are eight apps on our shelf right now. All of them are for Android and installed through Google Play. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English.'],
+          body: ['There are nine apps on our shelf right now. All of them are for Android; all but Tadaroo install through Google Play, and Tadaroo is coming soon. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, and Tadaroo is in English.'],
           apps: true,
         },
         {
@@ -523,6 +537,7 @@ export const en: Content = {
             'Sumshot: Google AdMob rewarded ads that open only when the player asks (no banner), GameAnalytics measurement (random ID, device model, Android version, level progress, booster, ad and purchase events). Coin packs are sold through Google Play.',
             'Wordfling: Google AdMob ads (a bottom banner and optional rewarded videos) and GameAnalytics measurement (random ID, device model, Android version, level progress, hint, ad and purchase events). The ad-free version and hint pack are sold through Google Play.',
             'TileRiff: no ads, no measurement and no internet permission. Progress and settings stay on your phone.',
+            'Tadaroo: no ads, no measurement and no internet permission. The camera is used only to detect movement during play; images are processed on the phone, never saved and never sent anywhere. Game settings stay on your phone.',
             'Böcük Roll: rewarded ads that open only when the player asks; these ad requests are flagged as child-directed, are not personalised and do not use the advertising ID. GameAnalytics measurement is used. In online play, your nickname, outfit and moves are shared with the other players in the room; the server doesn’t store them, and there is no chat.',
             'YKS Konu Takip Çizelgesi and KPSS & AGS Takip Çizelgesi: Google AdMob ads and GameAnalytics measurement (random ID, device and Android version, screen and usage events, app errors). Study records stay on the phone; daily reminders are scheduled on the phone. Backups are only files you share yourself.',
             'Yol Durumu: no ads, no analytics. When the phone connects to the car stereo, it reads the location once and compares it on the phone. For route checks, start and destination points, stops and address searches are passed through our server to Google Maps services; our server doesn’t store them. Saved places, trips and the stereo’s Bluetooth name stay on the phone.',
@@ -549,7 +564,7 @@ export const en: Content = {
         },
         {
           heading: 'Children',
-          body: ['Pofito: English Games for Kids is made for children: it has no ads or analytics, asks children for no personal information, and purchases sit behind a parent gate. Our other apps are not designed for children under 13.'],
+          body: ['Pofito: English Games for Kids is made for children: it has no ads or analytics, asks children for no personal information, and purchases sit behind a parent gate. Tadaroo is made for families and young children, played with an adult nearby; it collects no personal information from anyone. Our other apps are not designed for children under 13.'],
         },
         {
           heading: 'Your rights',
@@ -566,6 +581,7 @@ export const en: Content = {
             {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
             {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
+            {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
             {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/privacy'},
