@@ -405,7 +405,7 @@ export const apps: App[] = [
     category: {schema: 'EducationalApplication', label: 'KPSS ve AGS çalışma takibi'},
     slug: 'kpss-ags-takip',
     for: ['sinav'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.kpssagstakip'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.kpssagstakip'},
     name: 'KPSS & AGS Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
@@ -421,15 +421,6 @@ export const apps: App[] = [
     actions: [
       {label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=8wU_IGJkuOg', external: true},
     ],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Uygulama Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.kpssagstakip'},
-      ],
-    },
     stills: [
       {image: '/media/kpss/kare-1.webp', title: 'Tek liste', body: 'GY, GK, alan bilgisi ve AGS dersleri yan yana.'},
       {image: '/media/kpss/kare-2.webp', title: 'Soru kaydı', body: 'Bugün kaç soru çözdün? Birkaç dokunuşla ekle.'},

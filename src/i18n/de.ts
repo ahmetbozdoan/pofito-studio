@@ -224,8 +224,6 @@ export const de: Content = {
       facts: ['Themen für Allgemeine Fähigkeiten und Allgemeinbildung fertig angelegt', 'Fachwissen der Gruppe A und AGS-Fächer mit einem Tipp', 'Aufgabenzahl festhalten, Fortschritt Woche für Woche sehen'],
       videoTitle: 'KPSS & AGS Takip Çizelgesi Trailer',
       actions: ['Trailer auf YouTube ansehen'],
-      note,
-      join: join('Die App'),
       stills: [
         ['Eine Liste', 'Allgemeine Fähigkeiten, Allgemeinbildung, Fachwissen und AGS nebeneinander.'],
         ['Aufgabenprotokoll', 'Wie viele Aufgaben heute? Mit ein paar Tipps eintragen.'],

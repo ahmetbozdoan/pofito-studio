@@ -224,8 +224,6 @@ export const en: Content = {
       facts: ['General Ability and General Culture topics ready', 'Group A field subjects and AGS courses in one tap', 'Log your question count, see your progress week by week'],
       videoTitle: 'KPSS & AGS Takip Çizelgesi trailer',
       actions: ['Watch the trailer on YouTube'],
-      note,
-      join: gameJoin('app'),
       stills: [
         ['One list', 'General Ability, General Culture, field subjects and AGS side by side.'],
         ['Question log', 'How many questions did you solve today? Add them in a few taps.'],
