@@ -6,7 +6,7 @@ import QRCode from 'qrcode';
 import {createServer, defineConfig, type Plugin} from 'vite';
 import {createHash} from 'node:crypto';
 import {brand, infoTitle, links, pageTitle, tr, type App, type Content, type Info} from './src/content';
-import {bundles, LANGS, LOCALE, pathFor, type Lang, type PageRef} from './src/i18n';
+import {bundles, homePath, LANGS, LOCALE, pathFor, prefix, type Lang, type PageRef} from './src/i18n';
 
 const SITE = 'https://pofitostudio.com';
 /** Yapısal verideki uploadDate: Google saat ve zaman dilimi ister; gün Türkiye saatiyle öğlen sayılır. */
@@ -98,8 +98,11 @@ function appPages(): Plugin {
         join(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.join('\n')}\n</urlset>\n`,
       );
-      mkdirSync(join(outDir, 'indir'), {recursive: true});
-      writeFileSync(join(outDir, 'indir', 'index.html'), linkPage());
+      for (const lang of LANGS) {
+        const dir = join(outDir, prefix(lang), 'indir');
+        mkdirSync(dir, {recursive: true});
+        writeFileSync(join(dir, 'index.html'), linkPage(lang));
+      }
       writeFileSync(join(outDir, 'llms.txt'), llmsTxt());
       writeFileSync(join(outDir, '404.html'), notFound(base));
     },
@@ -112,9 +115,16 @@ function appPages(): Plugin {
  * Arama motorlarına kapalı (noindex) ve sitemap dışında. Play bağlantısındaki referrer,
  * indirmelerin Instagram'dan geldiğini Play Console'da (edinme raporları) gösterir.
  */
-function linkPage() {
-  const live = tr.apps.filter((a): a is App & {play: {status: 'live'; url: string}} => a.play.status === 'live');
-  const referrer = encodeURIComponent('utm_source=instagram&utm_medium=bio&utm_campaign=indir');
+const LINK_TEXT: Record<Lang, {title: string; lead: string; button: string; more: string; all: string}> = {
+  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play’de. Dokun, indir.', button: 'Google Play’den indir', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com'},
+  en: {title: 'Get our apps', lead: 'Our apps are on Google Play. Tap to install.', button: 'Get it on Google Play', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com'},
+  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play. Tippen und installieren.', button: 'Bei Google Play laden', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com'},
+};
+
+function linkPage(lang: Lang) {
+  const t = LINK_TEXT[lang];
+  const live = bundles[lang].apps.filter((a): a is App & {play: {status: 'live'; url: string}} => a.play.status === 'live');
+  const referrer = encodeURIComponent(`utm_source=instagram&utm_medium=bio&utm_campaign=indir-${lang}`);
   const cards = live
     .map((a) => {
       const play = `${a.play.url}${a.play.url.includes('?') ? '&' : '?'}referrer=${referrer}`;
@@ -124,26 +134,28 @@ function linkPage() {
           <h2>${esc(a.name)}</h2>
           <p>${esc(a.summary)}</p>
         </div>
-        <a class="btn" href="${esc(play)}">Google Play’den indir</a>
-        <a class="more" href="/${a.slug}/">Ayrıntılar ve ekran görüntüleri</a>
+        <a class="btn" href="${esc(play)}">${t.button}</a>
+        <a class="more" href="${pathFor({kind: 'app', slug: a.slug}, lang)}">${t.more}</a>
       </li>`;
     })
     .join('\n      ');
-  const description = `${brand.name} uygulamalarını Google Play’den indir: ${live.map((a) => a.name).join(', ')}.`;
+  // Dil seçici: Türkçeye dönüş ?dil=tr ile, yoksa sunucu tarayıcı diline göre yeniden yönlendirir (.htaccess).
+  const switcher = LANGS.map((l) => (l === lang ? `<b>${l.toUpperCase()}</b>` : `<a href="${prefix(l)}/indir/${l === 'tr' ? '?dil=tr' : ''}" hreflang="${l}">${l.toUpperCase()}</a>`)).join(' · ');
+  const description = `${brand.name}: ${t.lead} ${live.map((a) => a.name).join(', ')}.`;
   return `<!doctype html>
-<html lang="tr">
+<html lang="${lang}">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#0c0a17" />
-    <title>Uygulamalarımızı indir · ${esc(brand.name)}</title>
+    <title>${t.title} · ${esc(brand.name)}</title>
     <meta name="description" content="${esc(description)}" />
-    <meta property="og:title" content="Uygulamalarımızı indir · ${esc(brand.name)}" />
+    <meta property="og:title" content="${t.title} · ${esc(brand.name)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${SITE}/brand/og.jpg" />
-    <meta property="og:url" content="${SITE}/indir/" />
+    <meta property="og:url" content="${SITE}${prefix(lang)}/indir/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -166,6 +178,9 @@ function linkPage() {
       .more{grid-column:1/-1;text-align:center;color:#8f88a6;font-size:.85rem;text-decoration:none;margin-top:-4px}
       footer{text-align:center;margin-top:26px;font-size:.85rem;color:#8f88a6}
       footer a{color:#d8d2e6}
+      .langs{margin-top:14px;letter-spacing:.08em}
+      .langs a{color:#8f88a6;text-decoration:none}
+      .langs b{color:#ffc46b}
     </style>
   </head>
   <body>
@@ -173,13 +188,14 @@ function linkPage() {
       <header>
         <img src="/brand/icon-192.png" width="76" height="76" alt="${esc(brand.name)}" />
         <h1>${esc(brand.name)}</h1>
-        <p>Uygulamalarımız Google Play’de. Dokun, indir.</p>
+        <p>${t.lead}</p>
       </header>
       <ul>
       ${cards}
       </ul>
       <footer>
-        <p><a href="/">Bütün uygulamalarımız: pofitostudio.com</a></p>
+        <p><a href="${homePath(lang)}">${t.all}</a></p>
+        <p class="langs">${switcher}</p>
       </footer>
     </main>
   </body>

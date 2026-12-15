@@ -11,6 +11,16 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Instagram profil bağlantısı /indir/: tarayıcının ilk dili Türkçe değilse Almanca ya da İngilizce sürüme gider.
+# Dil bilgisi yoksa Türkçe kalır. Sayfadaki "TR" bağlantısı ?dil=tr ile bu yönlendirmeyi atlar.
+RewriteCond %{QUERY_STRING} !(^|&)dil=tr(&|$)
+RewriteCond %{HTTP:Accept-Language} ^\s*de [NC]
+RewriteRule ^indir/?$ /de/indir/ [R=302,L]
+RewriteCond %{QUERY_STRING} !(^|&)dil=tr(&|$)
+RewriteCond %{HTTP:Accept-Language} ^\s*[a-z] [NC]
+RewriteCond %{HTTP:Accept-Language} !^\s*(tr|de) [NC]
+RewriteRule ^indir/?$ /en/indir/ [R=302,L]
+
 <IfModule mod_headers.c>
   # Güvenlik başlıkları. HSTS alt alan adlarını kapsamaz (includeSubDomains yok).
   Header always set Strict-Transport-Security "max-age=31536000"
