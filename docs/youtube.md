@@ -46,10 +46,11 @@ https://pofitostudio.com/en/english-for-kids/
 
 | Başlık | URL |
 |---|---|
-| Pofito Studio website | https://pofitostudio.com/en/ |
+| Download our apps | https://pofitostudio.com/download (tarayıcı diline göre /indir/, /en/indir/ ya da /de/indir/; 15 Ara 2026) |
 | Google Play | https://play.google.com/store/apps/developer?id=Pofito+Studio |
 | English Games for Kids | https://pofitostudio.com/en/pofito/ |
 | Games like 2048 | https://pofitostudio.com/en/games-like-2048/ |
+| Pofito Studio website | https://pofitostudio.com/en/ |
 
 **Anahtar kelimeler:** Pofito Studio, Pofito, English for kids, English games for kids, learn English for kids, kids learning games, educational games for kids, puzzle games, number puzzle, games like 2048, merge puzzle, indie game studio
 
