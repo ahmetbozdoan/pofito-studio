@@ -31,6 +31,19 @@ const FIT = 'absolute inset-0 size-full object-cover object-center';
 
 type Mote = {x: number; y: number; r: number; s: number; a: number};
 
+/**
+ * Telefon ve tablet (dokunmatik ya da dar ekran): grafik işlemcisi zayıf. Burada toz daha az ve
+ * düşük çözünürlükte çizilir, başlık harf aralığı ve bulanıklık yerine yalnız kaydırılıp ölçeklenir
+ * (her karede yerleşim ve büyük gölgeli yazının yeniden boyanması kasmaya yol açıyordu).
+ */
+const isLight = () => typeof window !== 'undefined' && !window.matchMedia('(min-width: 768px) and (pointer: fine)').matches;
+
+/** Görünmeyen katman çizimden de çıksın: opaklık 0 iken visibility gizli. */
+const show = (el: HTMLElement, opacity: number) => {
+  el.style.opacity = String(opacity);
+  el.style.visibility = opacity > 0.001 ? 'visible' : 'hidden';
+};
+
 export function Moonrise() {
   const {apps, hero, shelf, ui} = useContent();
   const rootRef = useRef<HTMLElement>(null);
@@ -49,7 +62,7 @@ export function Moonrise() {
   useEffect(() => {
     const c = dustRef.current!;
     const sync = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isLight() ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       c.width = Math.round(c.clientWidth * dpr);
       c.height = Math.round(c.clientHeight * dpr);
     };
@@ -64,7 +77,8 @@ export function Moonrise() {
     const ctx = canvas.getContext('2d')!;
     let seed = 11;
     const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const motes: Mote[] = Array.from({length: 140}, () => ({x: rand(), y: rand(), r: 0.4 + rand() * 1.6, s: 0.3 + rand(), a: 0.2 + rand() * 0.6}));
+    const light = isLight();
+    const motes: Mote[] = Array.from({length: light ? 60 : 140}, () => ({x: rand(), y: rand(), r: 0.4 + rand() * 1.6, s: 0.3 + rand(), a: 0.2 + rand() * 0.6}));
     let lastP = -1;
     let lastTime = 0;
 
@@ -72,7 +86,7 @@ export function Moonrise() {
       const el = layerRefs.current[name];
       if (!el) return;
       el.style.transform = `translate3d(0, ${y}vh, 0) scale(${scale})`;
-      el.style.opacity = String(opacity);
+      show(el, opacity);
     };
 
     return onFrame((time) => {
@@ -114,9 +128,9 @@ export function Moonrise() {
       const settle = easeOutCubic(range(p, 0, 0.5));
 
       // Perde yukarı açılır.
-      veilRef.current!.style.opacity = String(veil);
+      show(veilRef.current!, veil);
       veilRef.current!.style.transform = `translate3d(0, ${-range(p, 0, 0.18) * 24}vh, 0) scale(${1 + range(p, 0, 0.18) * 0.25})`;
-      canvas.style.opacity = String(veil);
+      show(canvas, veil);
 
       // Uzaktan yakına; her katman arkasındakinden hızlı.
       set('sky', lerp(0, -6, p), lerp(1.14, 1, settle));
@@ -134,16 +148,24 @@ export function Moonrise() {
       const tIn = easeOutCubic(range(p, 0.08, 0.24));
       const tOut = range(p, 0.64, 0.74);
       const title = titleRef.current!;
-      title.style.opacity = String(tIn * (1 - tOut));
-      title.style.letterSpacing = `${lerp(0.6, 0.24, tIn)}em`;
-      title.style.transform = `translate3d(0, ${-p * 2 - tOut * 3}vh, 0)`;
-      title.style.filter = tIn < 0.99 ? `blur(${(1 - tIn) * 10}px)` : '';
+      show(title, tIn * (1 - tOut));
+      if (light) {
+        title.style.transform = `translate3d(0, ${-p * 2 - tOut * 3}vh, 0) scale(${lerp(1.25, 1, tIn)})`;
+      } else {
+        title.style.letterSpacing = `${lerp(0.6, 0.24, tIn)}em`;
+        title.style.transform = `translate3d(0, ${-p * 2 - tOut * 3}vh, 0)`;
+        title.style.filter = tIn < 0.99 ? `blur(${(1 - tIn) * 10}px)` : '';
+      }
 
       // Göstergeler.
-      hudRef.current!.style.opacity = String(range(p, 0.02, 0.1) * (1 - range(p, 0.62, 0.72)));
-      const mins = 19 * 60 + 30 + Math.round(p * 150);
-      clockRef.current!.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
-      elevRef.current!.textContent = `${(rise * 12.4).toFixed(1)}°`;
+      show(hudRef.current!, range(p, 0.02, 0.1) * (1 - range(p, 0.62, 0.72)));
+      // Yazı yalnız değer değişince: her karede yazmak yerleşimi yeniden hesaplatır.
+      // Telefonda seyrek: saat 10 dakikada, açı 1 derecede bir değişir.
+      const mins = 19 * 60 + 30 + (light ? Math.round(p * 15) * 10 : Math.round(p * 150));
+      const clock = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      if (clockRef.current!.textContent !== clock) clockRef.current!.textContent = clock;
+      const elev = light ? `${Math.round(rise * 12.4)}.0°` : `${(rise * 12.4).toFixed(1)}°`;
+      if (elevRef.current!.textContent !== elev) elevRef.current!.textContent = elev;
     });
   }, []);
 
@@ -171,7 +193,7 @@ export function Moonrise() {
         {ORDER.slice(0, 3).map((n) => layer(n))}
 
         {/* Başlık ayın üstünde, bulutların arkasında durur. */}
-        <div ref={titleRef} className="pointer-events-none absolute inset-x-0 top-[16%] text-center md:top-[11%]" style={{opacity: 0}}>
+        <div ref={titleRef} className="pointer-events-none absolute inset-x-0 top-[16%] text-center will-change-[transform,opacity] md:top-[11%]" style={{opacity: 0}}>
           <h1 className="font-display text-hero font-semibold text-cream [text-shadow:0_4px_40px_rgb(12_10_23/0.6)]" style={{marginRight: '-0.24em'}}>
             {hero.title}
             {/* Ekranda yalnız POFITO görünür; arama motorları ve ekran okuyucular tam başlığı okur. */}
@@ -186,7 +208,7 @@ export function Moonrise() {
         <div
           ref={veilRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 will-change-[transform,opacity]"
           style={{
             background:
               'radial-gradient(60% 50% at 30% 40%, rgba(186,160,222,0.5), transparent 70%), radial-gradient(50% 60% at 75% 60%, rgba(255,186,120,0.28), transparent 70%), radial-gradient(80% 80% at 50% 50%, rgba(30,22,58,0.86), rgba(12,10,23,0.96))',
@@ -205,10 +227,10 @@ export function Moonrise() {
             </span>
           </div>
         </div>
-        <canvas ref={dustRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />
+        <canvas ref={dustRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full will-change-[opacity]" />
 
-        {/* Gösterge katmanı. */}
-        <div ref={hudRef} aria-hidden="true" className="pointer-events-none absolute inset-4 font-mono text-[0.625rem] tracking-[0.14em] text-mist/75 uppercase sm:inset-6 md:text-label" style={{opacity: 0}}>
+        {/* Gösterge katmanı. contain: saat ve açı yazısı her değiştiğinde bütün sayfa yeniden yerleşip boyanmasın. */}
+        <div ref={hudRef} aria-hidden="true" className="pointer-events-none absolute inset-4 font-mono text-[0.625rem] tracking-[0.14em] text-mist/75 uppercase will-change-[opacity] [contain:strict] sm:inset-6 md:text-label" style={{opacity: 0}}>
           <div className="brackets absolute inset-0 text-mist/40" />
           <div className="absolute top-16 left-3 space-y-1 md:top-20 md:left-4">
             <p ref={clockRef} className="tabular-nums">

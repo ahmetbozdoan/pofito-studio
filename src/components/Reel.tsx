@@ -27,7 +27,23 @@ export function Reel() {
 
   useEffect(() => {
     let lastP = -1;
-    return onFrame(() => {
+    let trackX = 0;
+    // Kartların şerit kaymadan önceki orta noktaları. Her karede getBoundingClientRect
+    // çağırmak tarayıcıyı yerleşimi yeniden hesaplamaya zorluyordu; bir kez ölçülür,
+    // boyut değişince yeniden.
+    let centers: number[] = [];
+    const measure = () => {
+      centers = cardRefs.current.map((card) => {
+        const r = card.getBoundingClientRect();
+        return r.left + r.width / 2 - trackX;
+      });
+    };
+    const onResize = () => {
+      centers = [];
+      lastP = -1;
+    };
+    window.addEventListener('resize', onResize);
+    const stop = onFrame(() => {
       const root = rootRef.current;
       const track = trackRef.current;
       if (!root || !track) return;
@@ -40,13 +56,14 @@ export function Reel() {
       const k = range(p, 0.04, 0.96);
       // offsetLeft dönüşümsüz yerleşim konumudur; şerit kayarken de sabit kalır.
       const travel = Math.max(0, track.offsetLeft + track.scrollWidth - vw * 0.94);
-      track.style.transform = `translate3d(${-k * travel}px, 0, 0)`;
+      if (!centers.length) measure();
+      trackX = -k * travel;
+      track.style.transform = `translate3d(${trackX}px, 0, 0)`;
 
       let nearest = 0;
       let best = Infinity;
       cardRefs.current.forEach((card, i) => {
-        const r = card.getBoundingClientRect();
-        const off = (r.left + r.width / 2 - vw * 0.62) / vw; // odak çizgisi ortanın sağında
+        const off = (centers[i] + trackX - vw * 0.62) / vw; // odak çizgisi ortanın sağında
         const a = clamp(Math.abs(off) * 1.6);
         card.style.opacity = String(1 - a * 0.55);
         card.style.transform = `scale(${1 - a * 0.07})`;
@@ -57,8 +74,13 @@ export function Reel() {
         }
       });
       barRef.current!.style.transform = `scaleX(${k})`;
-      countRef.current!.textContent = pad(nearest + 1);
+      const count = pad(nearest + 1);
+      if (countRef.current!.textContent !== count) countRef.current!.textContent = count;
     });
+    return () => {
+      stop();
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   return (
@@ -107,7 +129,7 @@ export function Reel() {
                     decoding="async"
                     className="size-full object-cover will-change-transform"
                   />
-                  <span className="absolute top-3 left-3 rounded-[3px] bg-void/75 px-2 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-white uppercase backdrop-blur">
+                  <span className="absolute top-3 left-3 rounded-[3px] bg-void/75 px-2 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-white uppercase md:backdrop-blur">
                     {entry.app}
                   </span>
                   <span aria-hidden="true" className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full bg-moon text-void opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100">
