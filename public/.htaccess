@@ -21,6 +21,13 @@ RewriteCond %{HTTP:Accept-Language} ^\s*[a-z] [NC]
 RewriteCond %{HTTP:Accept-Language} !^\s*(tr|de) [NC]
 RewriteRule ^indir/?$ /en/indir/ [R=302,L]
 
+# Aynı sayfanın uluslararası adresi /download: Türkçe tarayıcı /indir/, Almanca /de/indir/, geri kalan (dil bilgisi yoksa da) /en/indir/.
+RewriteCond %{HTTP:Accept-Language} ^\s*tr [NC]
+RewriteRule ^download/?$ /indir/ [R=302,L]
+RewriteCond %{HTTP:Accept-Language} ^\s*de [NC]
+RewriteRule ^download/?$ /de/indir/ [R=302,L]
+RewriteRule ^download/?$ /en/indir/ [R=302,L]
+
 <IfModule mod_headers.c>
   # Güvenlik başlıkları. HSTS alt alan adlarını kapsamaz (includeSubDomains yok).
   Header always set Strict-Transport-Security "max-age=31536000"
