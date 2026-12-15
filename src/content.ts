@@ -249,7 +249,7 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Kamerayla oynanan hareketli aile oyunu'},
     slug: 'tadaroo',
     for: ['cocuk', 'oyun'],
-    play: {status: 'soon'},
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.tadaroo.app'},
     name: 'Tadaroo: Family Motion Games',
     kind: 'Oyun · ANDROID',
     tagline: 'Kumanda sensin.',
@@ -260,6 +260,15 @@ export const apps: App[] = [
     poster: '/media/tadaroo/poster.jpg',
     videoTitle: 'Tadaroo ana menüsü: altı oyun kartı ve arkada oynayan bir aile',
     actions: [],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.tadaroo.app'},
+      ],
+    },
     stills: [
       {image: '/media/tadaroo/kare-1.webp', title: 'Duvardaki şekle gir', body: 'Duvar yaklaşıyor: pozu yap, delikten geç.', wide: true},
       {image: '/media/tadaroo/kare-2.webp', title: 'Çarpılardan kaç', body: 'İki oyuncu yan yana; fotoğraf çekilmeden kırmızı çarpılardan kaç.', wide: true},
@@ -588,7 +597,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda dokuz uygulama var. Hepsi Android için; Tadaroo dışındakiler Google Play’den indirilebilir, Tadaroo yakında geliyor.'],
+        body: ['Şu an rafımızda dokuz uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte.'],
         apps: true,
       },
       {

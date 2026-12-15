@@ -144,6 +144,8 @@ export const en: Content = {
       body: 'Tadaroo sees your moves through the phone’s front camera and turns your living room into a game room. Put the phone under the TV or on a shelf, cast the screen to the TV and take a step or two back. Dodge the red X’s, make the shape in the incoming wall, run before the camera snaps your picture. One or two players at the same time, so a parent and a child can play together.',
       facts: ['6 games: Dodge the X, Pose Wall, Snap Dodge, Yoga, Together, Learn & Play', '1 or 2 players at the same time', 'Hands-free menus: raise your hand to choose', 'Camera images are processed only on the phone; never saved or uploaded', 'No account, no ads, no analytics'],
       videoTitle: 'Tadaroo main menu: six game cards and a family playing behind them',
+      note,
+      join: gameJoin('game'),
       stills: [
         ['Make the shape', 'A wall is coming: strike the pose and slip through the hole.'],
         ['Dodge the X', 'Two players side by side; dodge the red X’s before the photo snaps.'],
@@ -332,7 +334,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are nine apps on our shelf right now. All of them are for Android; all but Tadaroo install through Google Play, and Tadaroo is coming soon. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, and Tadaroo is in English.'],
+          body: ['There are nine apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, and Tadaroo is in English.'],
           apps: true,
         },
         {
