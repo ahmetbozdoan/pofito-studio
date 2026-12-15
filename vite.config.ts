@@ -98,10 +98,93 @@ function appPages(): Plugin {
         join(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.join('\n')}\n</urlset>\n`,
       );
+      mkdirSync(join(outDir, 'indir'), {recursive: true});
+      writeFileSync(join(outDir, 'indir', 'index.html'), linkPage());
       writeFileSync(join(outDir, 'llms.txt'), llmsTxt());
       writeFileSync(join(outDir, '404.html'), notFound(base));
     },
   };
+}
+
+/**
+ * Instagram profilindeki bağlantı: pofitostudio.com/indir/. Yalnız Google Play'de herkese açık
+ * uygulamalar, her biri doğrudan Play'e gider. JavaScript yok, telefonda anında açılır.
+ * Arama motorlarına kapalı (noindex) ve sitemap dışında. Play bağlantısındaki referrer,
+ * indirmelerin Instagram'dan geldiğini Play Console'da (edinme raporları) gösterir.
+ */
+function linkPage() {
+  const live = tr.apps.filter((a): a is App & {play: {status: 'live'; url: string}} => a.play.status === 'live');
+  const referrer = encodeURIComponent('utm_source=instagram&utm_medium=bio&utm_campaign=indir');
+  const cards = live
+    .map((a) => {
+      const play = `${a.play.url}${a.play.url.includes('?') ? '&' : '?'}referrer=${referrer}`;
+      return `<li class="card">
+        <img src="${a.icon}" width="64" height="64" alt="" />
+        <div class="txt">
+          <h2>${esc(a.name)}</h2>
+          <p>${esc(a.summary)}</p>
+        </div>
+        <a class="btn" href="${esc(play)}">Google Play’den indir</a>
+        <a class="more" href="/${a.slug}/">Ayrıntılar ve ekran görüntüleri</a>
+      </li>`;
+    })
+    .join('\n      ');
+  const description = `${brand.name} uygulamalarını Google Play’den indir: ${live.map((a) => a.name).join(', ')}.`;
+  return `<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0c0a17" />
+    <title>Uygulamalarımızı indir · ${esc(brand.name)}</title>
+    <meta name="description" content="${esc(description)}" />
+    <meta property="og:title" content="Uygulamalarımızı indir · ${esc(brand.name)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="${SITE}/brand/og.jpg" />
+    <meta property="og:url" content="${SITE}/indir/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      *{box-sizing:border-box;margin:0}
+      body{background:#0c0a17;color:#d8d2e6;font:16px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+      main{max-width:440px;margin:0 auto}
+      header{text-align:center;margin-bottom:24px}
+      header img{width:76px;height:76px;border-radius:20px}
+      h1{font:600 1.35rem/1.2 Unbounded,"Arial Black",sans-serif;color:#fff;letter-spacing:.02em;margin-top:12px}
+      header p{color:#8f88a6;margin-top:6px;font-size:.95rem}
+      ul{list-style:none;padding:0;display:grid;gap:14px}
+      .card{background:#151226;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:12px 14px;align-items:start}
+      .card img{border-radius:15px}
+      h2{font-size:1.05rem;line-height:1.3;color:#fff;font-weight:700}
+      .txt p{font-size:.9rem;color:#b9b2cc;margin-top:4px}
+      .btn{grid-column:1/-1;display:block;text-align:center;background:#ffc46b;color:#0c0a17;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 16px;font-size:1rem}
+      .btn:active{transform:scale(.98)}
+      .more{grid-column:1/-1;text-align:center;color:#8f88a6;font-size:.85rem;text-decoration:none;margin-top:-4px}
+      footer{text-align:center;margin-top:26px;font-size:.85rem;color:#8f88a6}
+      footer a{color:#d8d2e6}
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/brand/icon-192.png" width="76" height="76" alt="${esc(brand.name)}" />
+        <h1>${esc(brand.name)}</h1>
+        <p>Uygulamalarımız Google Play’de. Dokun, indir.</p>
+      </header>
+      <ul>
+      ${cards}
+      </ul>
+      <footer>
+        <p><a href="/">Bütün uygulamalarımız: pofitostudio.com</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
+`;
 }
 
 /**
