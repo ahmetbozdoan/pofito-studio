@@ -776,8 +776,8 @@ export const info: Info[] = [
     heading: 'Gizlilik politikası',
     lead: 'Pofito Studio’nun sitesi ve uygulamaları hangi verileri, neden ve kimlerle işler? Kısa cevap: hesap yok, verilerin telefonunda; reklam ve ölçüm ancak gerektiği kadar.',
     description: 'Pofito Studio gizlilik politikası: site ve Android uygulamaları hangi verileri işler, reklam, ölçüm ve hakların.',
-    updated: '8 Aralık 2026',
-    updatedIso: '2026-12-08',
+    updated: '15 Aralık 2026',
+    updatedIso: '2026-12-15',
     sections: [
       {
         heading: 'Kısaca',
@@ -791,12 +791,15 @@ export const info: Info[] = [
       {
         heading: 'Bu site (pofitostudio.com)',
         list: [
-          'Çerez ve ziyaretçi ölçümü kullanmıyoruz.',
+          'Ziyaretçi sayısını ve nereden gelindiğini görmek için Google Analytics kullanıyoruz; ancak sen “Kabul” dersen. Kabul etmezsen Google Analytics hiç yüklenmez ve çerez yazılmaz.',
+          'Kabul edersen Google Analytics çerezleri (_ga) tarayıcına yazılır; ziyaret ettiğin sayfalar, geldiğin site, ülke ve şehir düzeyinde konum, cihaz ve tarayıcı türü Google’a gönderilir. IP adresi Google tarafından kaydedilmez. Reklam ve Google sinyalleri kapalıdır.',
+          'Seçimini istediğin zaman aşağıdaki “Ölçüm tercihini değiştir” bağlantısıyla değiştirebilirsin.',
           'Barındırma sunucusu, her sitede olduğu gibi, istek kayıtları tutar: IP adresi, tarayıcı bilgisi, istenen sayfa ve zaman. Bu kayıtlar yalnız güvenlik ve hata çözümü içindir.',
           'Yazı tipleri Google Fonts’tan yüklenir; bu sırada tarayıcın Google’ın sunucularına bağlanır.',
           'YouTube videoları ancak “Oynat”a dokununca, çerezsiz youtube-nocookie.com adresinden yüklenir. Öncesinde YouTube’a hiçbir istek gitmez.',
           'pofitostudio.com/bocukroll/ altındaki tarayıcı oyunu için Böcük Roll’un politikası geçerlidir.',
         ],
+        links: [{label: 'Ölçüm tercihini değiştir', href: '#olcum'}],
       },
       {
         heading: 'Uygulamalar hangi verileri işler?',
@@ -821,7 +824,7 @@ export const info: Info[] = [
       {
         heading: 'Hizmet aldığımız şirketler',
         list: [
-          'Google (AdMob reklamları, Google Play satın almaları, Google Haritalar hizmetleri, Google Fonts)',
+          'Google (AdMob reklamları, Google Play satın almaları, Google Haritalar hizmetleri, Google Fonts, Google Analytics)',
           'GameAnalytics (anonim kullanım ölçümü)',
           'Cloudflare (Böcük Roll çevrim içi oyun sunucusu, Yol Durumu sunucusu, uygulamaların gizlilik sayfaları)',
         ],

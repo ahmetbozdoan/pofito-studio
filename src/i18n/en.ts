@@ -506,8 +506,8 @@ export const en: Content = {
       heading: 'Privacy policy',
       lead: 'What data do Pofito Studio’s website and apps process, why, and with whom? In short: no accounts, your data stays on your phone, and ads and analytics only as far as needed.',
       description: 'Pofito Studio privacy policy: what data the website and Android apps process, ads, analytics and your rights.',
-      updated: '8 December 2026',
-      updatedIso: '2026-12-08',
+      updated: '15 December 2026',
+      updatedIso: '2026-12-15',
       sections: [
         {
           heading: 'In short',
@@ -521,12 +521,15 @@ export const en: Content = {
         {
           heading: 'This website (pofitostudio.com)',
           list: [
-            'We use no cookies and no visitor analytics.',
+            'We use Google Analytics to see how many people visit and where they come from, but only if you tap “Accept”. If you don’t, Google Analytics never loads and no cookies are set.',
+            'If you accept, Google Analytics cookies (_ga) are stored in your browser, and the pages you view, the site you came from, country- and city-level location, and device and browser type are sent to Google. Google does not store your IP address. Ads and Google signals are off.',
+            'You can change your choice at any time with the “Change analytics choice” link below.',
             'Like any website, the hosting server keeps request logs: IP address, browser details, the page requested and the time. These logs are used only for security and troubleshooting.',
             'Fonts load from Google Fonts; your browser connects to Google’s servers to fetch them.',
             'YouTube videos load only when you tap “Play”, from the cookie-less youtube-nocookie.com. Before that, no request goes to YouTube.',
             'The browser game at pofitostudio.com/bocukroll/ is covered by Böcük Roll’s policy.',
           ],
+          links: [{label: 'Change analytics choice', href: '#olcum'}],
         },
         {
           heading: 'What data do the apps process?',
@@ -551,7 +554,7 @@ export const en: Content = {
         {
           heading: 'Service providers',
           list: [
-            'Google (AdMob ads, Google Play purchases, Google Maps services, Google Fonts)',
+            'Google (AdMob ads, Google Play purchases, Google Maps services, Google Fonts, Google Analytics)',
             'GameAnalytics (anonymous usage measurement)',
             'Cloudflare (Böcük Roll online play server, Yol Durumu server, the apps’ privacy pages)',
           ],

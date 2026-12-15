@@ -506,8 +506,8 @@ export const de: Content = {
       heading: 'Datenschutzerklärung',
       lead: 'Welche Daten verarbeiten die Website und die Apps von Pofito Studio, wozu und mit wem? Kurz gesagt: keine Konten, deine Daten bleiben auf deinem Handy, Werbung und Analyse nur so weit wie nötig.',
       description: 'Datenschutzerklärung von Pofito Studio: welche Daten Website und Android-Apps verarbeiten, Werbung, Analyse und deine Rechte.',
-      updated: '8. Dezember 2026',
-      updatedIso: '2026-12-08',
+      updated: '15. Dezember 2026',
+      updatedIso: '2026-12-15',
       sections: [
         {
           heading: 'Kurz gesagt',
@@ -521,12 +521,15 @@ export const de: Content = {
         {
           heading: 'Diese Website (pofitostudio.com)',
           list: [
-            'Wir verwenden keine Cookies und keine Besucheranalyse.',
+            'Wir nutzen Google Analytics, um zu sehen, wie viele Menschen die Seite besuchen und woher sie kommen, aber nur, wenn du auf „Annehmen“ tippst. Sonst wird Google Analytics nicht geladen und es werden keine Cookies gesetzt.',
+            'Wenn du annimmst, werden Google-Analytics-Cookies (_ga) in deinem Browser gespeichert, und die besuchten Seiten, die Herkunftsseite, Land und Stadt, Geräte- und Browsertyp werden an Google gesendet. Google speichert deine IP-Adresse nicht. Werbung und Google-Signale sind aus.',
+            'Du kannst deine Wahl jederzeit über den Link „Analyse-Einstellung ändern“ unten ändern.',
             'Wie jede Website führt der Hosting-Server Zugriffsprotokolle: IP-Adresse, Browserangaben, aufgerufene Seite und Uhrzeit. Diese Protokolle dienen nur der Sicherheit und Fehlersuche.',
             'Schriften werden von Google Fonts geladen; dabei verbindet sich dein Browser mit Servern von Google.',
             'YouTube-Videos werden erst geladen, wenn du auf „Abspielen“ tippst, und zwar über das cookiefreie youtube-nocookie.com. Vorher geht keine Anfrage an YouTube.',
             'Für das Browserspiel unter pofitostudio.com/bocukroll/ gilt die Datenschutzerklärung von Böcük Roll.',
           ],
+          links: [{label: 'Analyse-Einstellung ändern', href: '#olcum'}],
         },
         {
           heading: 'Welche Daten verarbeiten die Apps?',
@@ -551,7 +554,7 @@ export const de: Content = {
         {
           heading: 'Dienstleister',
           list: [
-            'Google (AdMob-Werbung, Käufe über Google Play, Dienste von Google Maps, Google Fonts)',
+            'Google (AdMob-Werbung, Käufe über Google Play, Dienste von Google Maps, Google Fonts, Google Analytics)',
             'GameAnalytics (anonyme Nutzungsmessung)',
             'Cloudflare (Server für das Online-Spiel von Böcük Roll, Server von Yol Durumu, Datenschutzseiten der Apps)',
           ],
