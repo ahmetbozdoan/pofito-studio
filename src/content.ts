@@ -67,6 +67,11 @@ export type App = {
    * ya da yakında (henüz Play'de yok, indirme bağlantısı gösterilmez).
    */
   play: {status: 'live' | 'testing'; url: string} | {status: 'soon'};
+  /**
+   * iPhone: App Store'da yayında ya da TestFlight herkese açık testte (url: testflight.apple.com/join/...).
+   * Yoksa iPhone'dan gelene "şimdilik yalnız Android" notu gösterilir.
+   */
+  appStore?: {status: 'live' | 'testing'; url: string};
   name: string;
   kind: string;
   tagline: string;
@@ -387,6 +392,7 @@ export const apps: App[] = [
     slug: 'yks-takip',
     for: ['sinav'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.ykstakip'},
+    appStore: {status: 'testing', url: 'https://testflight.apple.com/join/QRzGbAjQ'},
     name: 'YKS Konu Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Defter tutmayı bırak.',
@@ -415,6 +421,7 @@ export const apps: App[] = [
     slug: 'kpss-ags-takip',
     for: ['sinav'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.kpssagstakip'},
+    appStore: {status: 'testing', url: 'https://testflight.apple.com/join/sx1CK1MS'},
     name: 'KPSS & AGS Takip Çizelgesi',
     kind: 'Uygulama · ANDROID',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
@@ -492,6 +499,9 @@ export const download = {
   soonBody: 'Son dokunuşları yapıyoruz. Yayına girince bu sayfadan indirebileceksin.',
   ios: 'Şimdilik yalnız Android’de',
   iosBody: 'iPhone sürümü henüz yok. Bu sayfayı Android bir telefondan açarak indirebilirsin.',
+  appStore: 'App Store’dan indir',
+  testflight: 'iPhone’da dene (TestFlight)',
+  testflightBody: 'iPhone sürümü testte. Önce App Store’dan ücretsiz TestFlight uygulamasını kur, sonra bu düğmeye dokun.',
   others: 'Diğer uygulamalar',
   back: 'Bütün uygulamalar',
   facts: 'Kısaca',

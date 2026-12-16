@@ -18,6 +18,31 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const alternates = (ref: PageRef) => LANGS.map((l) => ({lang: l, url: `${SITE}${pathFor(ref, l)}`}));
 
 /**
+ * /<slug>/indir/: uygulamaların içinden paylaşılan tek bağlantı. Android Google Play'e, iPhone App Store'a
+ * (ya da TestFlight'a) gider; bilgisayar ve mağazası olmayan cihaz uygulama sayfasının indirme kutusuna.
+ * Uygulama içinde başka mağaza anılmasın diye (App Store 2.3.10) paylaşım metni yalnız bu adresi taşır.
+ */
+function storeRedirect(app: App): string {
+  const page = `/${app.slug}/#indir`;
+  const android = app.play.status === 'live' ? app.play.url : page;
+  const ios = app.appStore ? app.appStore.url : page;
+  const links = [
+    app.play.status !== 'soon' && `<a href="${esc(app.play.url)}">Google Play</a>`,
+    app.appStore && `<a href="${esc(app.appStore.url)}">${app.appStore.status === 'live' ? 'App Store' : 'TestFlight (iPhone)'}</a>`,
+    `<a href="${page}">pofitostudio.com</a>`,
+  ].filter(Boolean).join(' · ');
+  return `<!doctype html>
+<html lang="tr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" /><title>${esc(app.name)} · indir</title>
+<link rel="canonical" href="${SITE}/${app.slug}/" />
+<script>(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+location.replace(/Android/i.test(u)?${JSON.stringify(android)}:ios?${JSON.stringify(ios)}:${JSON.stringify(page)});})();</script>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#0c0a17;color:#e8e6f0;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#f5d76e}</style>
+</head><body><main><p>${esc(app.name)}</p><p>${links}</p></main></body></html>
+`;
+}
+
+/**
  * Her dil ve her sayfa için önceden çizilmiş HTML: Türkçe kökte (dist/<slug>/), İngilizce ve
  * Almanca kendi klasöründe (dist/en/<slug>/). Başlık, açıklama, paylaşım metni ve dil etiketleri
  * sayfaya göre yazılır. Ayrıca bilgisayardan gelenler için QR kodlar: public/qr/[<dil>-]<slug>.svg.
@@ -102,6 +127,12 @@ function appPages(): Plugin {
         const dir = join(outDir, prefix(lang), 'indir');
         mkdirSync(dir, {recursive: true});
         writeFileSync(join(dir, 'index.html'), linkPage(lang));
+      }
+      // Uygulama başına tek paylaşım bağlantısı: /<slug>/indir/ cihaza göre doğru mağazaya gider.
+      for (const app of tr.apps) {
+        const dir = join(outDir, app.slug, 'indir');
+        mkdirSync(dir, {recursive: true});
+        writeFileSync(join(dir, 'index.html'), storeRedirect(app));
       }
       writeFileSync(join(outDir, 'llms.txt'), llmsTxt());
       writeFileSync(join(outDir, '404.html'), notFound(base));
