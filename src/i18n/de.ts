@@ -204,7 +204,7 @@ export const de: Content = {
     },
     yks: {
       category: 'Lerntracker für die YKS (TYT/AYT)',
-      kind: 'App · ANDROID',
+      kind: 'App · ANDROID und iPHONE',
       tagline: 'Schluss mit dem Notizheft.',
       summary: 'Hake TYT- und AYT-Themen Fach für Fach ab, zähle gelöste Aufgaben und sieh deinen Stand auf einen Blick.',
       body: 'Verfolge die TYT- und AYT-Themen Fach für Fach, notiere gelöste Aufgaben und sieh auf einen Blick, wo du stehst. Für Schülerinnen und Schüler, die sich auf die YKS vorbereiten, die türkische Hochschulaufnahmeprüfung.',

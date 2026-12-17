@@ -204,7 +204,7 @@ export const en: Content = {
     },
     yks: {
       category: 'YKS (TYT/AYT) study tracker',
-      kind: 'App · ANDROID',
+      kind: 'App · ANDROID and iPHONE',
       tagline: 'Ditch the notebook.',
       summary: 'Tick off TYT and AYT topics subject by subject, count the questions you solve, and see where you stand on one screen.',
       body: 'Track TYT and AYT topics subject by subject, log the questions you solve and see where you left off at a glance. Made for students preparing for YKS, Türkiye’s university entrance exam.',
