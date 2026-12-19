@@ -322,12 +322,12 @@ export const apps: App[] = [
     summary: 'Harfe dokun, okunun yönüne uçsun; doğru sırayla atıp kelimeyi tamamla. Türkçe kelime bulmacası.',
     body: 'Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir, değilse rafta bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.',
     facts: ['120 el yapımı bölüm, 12 dünya', 'Her dünyada yeni bir kural: kaya, buz, kilitli harf', 'Her gün yeni bir kelime', 'İnternetsiz oynanır'],
-    icon: '/media/wordfling/icon.webp',
-    poster: '/media/wordfling/poster.jpg',
+    icon: '/media/wordfling/icon.webp?v=2',
+    poster: '/media/wordfling/poster.jpg?v=2',
     video: 'oXrUxfUh8J0',
     videoDate: '2026-12-07',
     videoTitle: 'Wordfling tanıtım videosu',
-    clip: {src: '/media/wordfling/dongu', date: '2026-12-07', tall: true},
+    clip: {src: '/media/wordfling/dongu', date: '2026-12-20', tall: true},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
     join: {
@@ -339,9 +339,9 @@ export const apps: App[] = [
       ],
     },
     stills: [
-      {image: '/media/wordfling/kare-1.webp', title: 'Harfe dokun, uçsun', body: 'Harf okun yönüne uçar, kelimede yerini bulur.'},
-      {image: '/media/wordfling/kare-2.webp', title: 'Rafta beklesin', body: 'Sırası gelmeyen harf rafta bekler.'},
-      {image: '/media/wordfling/kare-3.webp', title: 'Buzlu harfler, kayalar', body: 'Her dünyada yeni bir kural; 12 dünya, 120 bölüm.'},
+      {image: '/media/wordfling/kare-1.webp?v=2', title: 'Harfe dokun, uçsun', body: 'Harf okun yönüne uçar, kelimede yerini bulur.'},
+      {image: '/media/wordfling/kare-2.webp?v=2', title: 'Rafta beklesin', body: 'Sırası gelmeyen harf rafta bekler.'},
+      {image: '/media/wordfling/kare-3.webp?v=2', title: 'Haritada ilerle', body: 'Her dünyada yeni bir kural; 12 dünya, 120 bölüm.'},
     ],
   },
   {

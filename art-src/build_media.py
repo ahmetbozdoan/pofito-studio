@@ -182,11 +182,13 @@ for i in (1, 2, 3):
 
 WF = PUZ / "wordfling" / "godot" / "art"
 Image.open(WF / "store_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/wordfling/icon.webp"), "WEBP", quality=90)
-# Güncel mağaza ekranları (başlıklı, 1080x1920): godot/art/store/screen_*.png
-wf_shots = {n: Image.open(WF / f"store/screen_{n}.png").convert("RGB") for n in (1, 3, 4, 5, 6)}
-trio_poster([wf_shots[4], wf_shots[1], wf_shots[6]], (40, 22, 48), (150, 80, 70)).save(out("media/wordfling/poster.jpg"), quality=86)
-for i, n in enumerate((1, 3, 5), start=1):
-    cover(wf_shots[n], 840, 1120, 0.0).save(out(f"media/wordfling/kare-{i}.webp"), "WEBP", quality=84)
+# Mırıl Kafe açık nane teması (20 Aralık 2026): oyundan çekilen temiz kareler (Türkçe arayüz);
+# 1 bölüm 9, 2 fincanlı bölüm 17, 3 ana ekran ve harita, 4 günlük sıralama. Döngü videosu da aynı klasörde.
+WF2 = SRC / "video-out" / "wordfling2"
+wf_shots = {n: Image.open(WF2 / f"kare-{n}.png").convert("RGB") for n in (1, 2, 3, 4)}
+trio_poster([wf_shots[1], wf_shots[3], wf_shots[2]], (206, 228, 216), (238, 186, 196)).save(out("media/wordfling/poster.jpg"), quality=86)
+for i in (1, 2, 3):
+    cover(wf_shots[i], 840, 1120, 0.0).save(out(f"media/wordfling/kare-{i}.webp"), "WEBP", quality=84)
 
 # ---- TileRiff (puzzle-games/tileriff) -------------------------------------------------------
 # Açık krem zemin oyunun kendi rengi; kareler başlıklı mağaza ekranları (1 süper zincir, 2 raf, 4 günün bulmacası).

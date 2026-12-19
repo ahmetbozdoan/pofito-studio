@@ -180,7 +180,7 @@ export const en: Content = {
       stills: [
         ['Tap a letter, fling it', 'The letter flies where its arrow points and finds its place in the word.'],
         ['Let it wait on the shelf', 'A letter whose turn hasn’t come waits on the shelf.'],
-        ['Icy letters, rocks', 'A new rule in every world; 12 worlds, 120 levels.'],
+        ['Move along the map', 'A new rule in every world; 12 worlds, 120 levels.'],
       ],
     },
     tileriff: {

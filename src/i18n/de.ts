@@ -180,7 +180,7 @@ export const de: Content = {
       stills: [
         ['Buchstaben antippen, fliegen lassen', 'Der Buchstabe fliegt in Pfeilrichtung und findet seinen Platz im Wort.'],
         ['Im Regal warten lassen', 'Ein Buchstabe, der noch nicht dran ist, wartet im Regal.'],
-        ['Eisbuchstaben, Felsen', 'In jeder Welt eine neue Regel; 12 Welten, 120 Level.'],
+        ['Über die Karte ziehen', 'In jeder Welt eine neue Regel; 12 Welten, 120 Level.'],
       ],
     },
     tileriff: {
