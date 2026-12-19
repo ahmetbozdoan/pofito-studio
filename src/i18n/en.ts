@@ -163,8 +163,8 @@ export const en: Content = {
       join: gameJoin('game'),
       stills: [
         ['Tap and fling', 'A tile flies where its arrow points and merges with the same number.'],
-        ['Rocks and ice', 'Rocks never move; ice melts when a merge happens next to it.'],
-        ['150 levels, 6 worlds', 'Move along the map; hard levels and world finales await.'],
+        ['Rocks and hard levels', 'Rocks never move; hard levels raise the target number.'],
+        ['150 levels, 6 worlds', 'Your next level and its target sit on the home screen; quests, the cup and your profile are one tap away.'],
       ],
     },
     wordfling: {

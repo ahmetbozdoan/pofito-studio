@@ -163,8 +163,8 @@ export const de: Content = {
       join: join('Das Spiel'),
       stills: [
         ['Tippen und fliegen', 'Das Plättchen fliegt in Pfeilrichtung und verschmilzt mit derselben Zahl.'],
-        ['Felsen und Eis', 'Felsen bewegen sich nie; Eis schmilzt, wenn daneben etwas verschmilzt.'],
-        ['150 Level, 6 Welten', 'Zieh über die Karte; schwere Level und Welt-Finale warten.'],
+        ['Felsen und schwere Level', 'Felsen bewegen sich nie; schwere Level haben eine höhere Zielzahl.'],
+        ['150 Level, 6 Welten', 'Nächstes Level und Ziel stehen auf dem Startbildschirm; Aufgaben, Pokal und Profil sind einen Tipp entfernt.'],
       ],
     },
     wordfling: {

@@ -287,11 +287,11 @@ export const apps: App[] = [
     body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.',
     facts: ['150 el yapımı bölüm, 6 dünya', 'Kayalar ve buzlu karolar; can sistemi yok', 'Her gün yeni bir günün bulmacası', 'Geri al, İpucu ve Çekiç; internetsiz oynanır'],
     icon: '/media/sumshot/icon.webp',
-    poster: '/media/sumshot/poster.jpg',
+    poster: '/media/sumshot/poster.jpg?v=4',
     video: '68Tn6k5hLcU',
     videoDate: '2026-12-10',
     videoTitle: 'Sumshot tanıtım videosu',
-    clip: {src: '/media/sumshot/dongu', date: '2026-12-10', tall: true},
+    clip: {src: '/media/sumshot/dongu', date: '2026-12-20', tall: true},
     actions: [],
     note: 'Google Play sürümü kapalı testte',
     join: {
@@ -303,9 +303,9 @@ export const apps: App[] = [
       ],
     },
     stills: [
-      {image: '/media/sumshot/kare-1.webp', title: 'Dokun, uçsun', body: 'Karo okun yönüne uçar, aynı sayıyla birleşir.'},
-      {image: '/media/sumshot/kare-2.webp', title: 'Kayalar ve buz', body: 'Kaya kımıldamaz, buz yanında birleşme olunca erir.'},
-      {image: '/media/sumshot/kare-3.webp', title: '150 bölüm, 6 dünya', body: 'Haritada ilerle; zor bölümler ve dünya finalleri seni bekliyor.'},
+      {image: '/media/sumshot/kare-1.webp?v=4', title: 'Dokun, uçsun', body: 'Karo okun yönüne uçar, aynı sayıyla birleşir.'},
+      {image: '/media/sumshot/kare-2.webp?v=4', title: 'Kayalar ve zor bölümler', body: 'Kaya kımıldamaz; zor bölümlerde hedef sayı büyür.'},
+      {image: '/media/sumshot/kare-3.webp?v=4', title: '150 bölüm, 6 dünya', body: 'Sıradaki bölüm ve hedefi ana ekranda; görevler, kupa ve profil bir dokunuş uzakta.'},
     ],
   },
   {

@@ -172,10 +172,11 @@ def trio_poster(shots, bg, glow_rgb):
 
 SUM = PUZ / "sumshot" / "build" / "store"
 Image.open(SUM / "icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sumshot/icon.webp"), "WEBP", quality=90)
-# 0.3.0 arayüzü (Aralık 2026): mağaza ekranları eski kaldığı için oyundan çekilen temiz kareler (Türkçe arayüz).
-SUM2 = SRC / "video-out" / "sumshot2"
-sum_shots = {n: Image.open(SUM2 / f"kare-{n}.png").convert("RGB") for n in (1, 2, 3, 4)}
-trio_poster([sum_shots[2], sum_shots[1], sum_shots[4]], (236, 230, 218), (200, 186, 160)).save(out("media/sumshot/poster.jpg"), quality=86)
+# 0.4.0 arayüzü (19 Aralık 2026, koyu "Atış Hattı" teması): oyundan çekilen temiz kareler (Türkçe arayüz);
+# 1 bölüm 12, 2 zor bölüm 45, 3 ana ekran, 4 yüzeyler. Döngü videosu da aynı klasörde (dongu.mp4/.jpg).
+SUM3 = SRC / "video-out" / "sumshot3"
+sum_shots = {n: Image.open(SUM3 / f"kare-{n}.png").convert("RGB") for n in (1, 2, 3, 4)}
+trio_poster([sum_shots[1], sum_shots[3], sum_shots[2]], (58, 64, 82), (236, 168, 72)).save(out("media/sumshot/poster.jpg"), quality=86)
 for i in (1, 2, 3):
     cover(sum_shots[i], 840, 1120, 0.0).save(out(f"media/sumshot/kare-{i}.webp"), "WEBP", quality=84)
 
