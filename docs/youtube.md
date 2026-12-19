@@ -18,7 +18,7 @@ Herkese açık: Pofito (e4tOIWOCTlo, İngilizce başlık ve açıklama, video di
 
 Yeni video kuralı: başlık, açıklama, kapak ve video içindeki yazılar İngilizce olsun. Türkçe arayüz gösteren video herkese açık olmasın.
 
-Not: Yüklemeden önce Studio'da etkin kanalın Pofito Studio olduğunu kontrol et. Hesapta kişisel kanal da var ve "Oluştur" etkin kanala yükler (20 Ara 2026'da Sumshot yanlışlıkla kişisel kanala gitti, gizliye alındı: tNpuo4oh0r8).
+Not: Yüklemeden önce Studio'da etkin kanalın Pofito Studio olduğunu kontrol et. Hesapta kişisel kanal da var ve "Oluştur" etkin kanala yükler (20 Ara 2026'da Sumshot yanlışlıkla kişisel kanala gitti, gizliye alındı, sonra kalıcı olarak silindi: tNpuo4oh0r8).
 
 **Bekleyen:** Özel kapak yüklemek için kanalın telefonla doğrulanması gerekiyor (Studio > Ayarlar > Kanal > Özellik uygunluğu). Doğrulanınca açıklamalardaki bağlantılar da tıklanabilir olur.
 Hazır kapak: `art-src/youtube-kapak/pofito-en.jpg` (ChatGPT ile üretildi, 1280×720) → Pofito videosu.
