@@ -143,9 +143,9 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
 2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.wordfling.game): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
 
-<a href="https://www.youtube.com/watch?v=oXrUxfUh8J0"><img src="public/media/wordfling/poster.jpg" width="640" alt="Wordfling tanıtım videosu (YouTube)"></a>
+<a href="https://www.youtube.com/watch?v=EEE3c5yeuJM"><img src="public/media/wordfling/poster.jpg" width="640" alt="Wordfling tanıtım videosu (YouTube)"></a>
 
-▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=oXrUxfUh8J0)
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=EEE3c5yeuJM)
 
 | Harfe dokun, uçsun | Rafta beklesin | Buzlu harfler, kayalar |
 |---|---|---|
