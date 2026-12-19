@@ -367,8 +367,8 @@ export const apps: App[] = [
     summary: 'Karolar rafa iner, eşit sayılar zincirleme birleşir: 32 16 8 4 rafına bir 4 gelirse 64. 200 bölüm, reklamsız.',
     body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın. 2048 sevenler için zincirleme birleşme.',
     facts: ['200 el yapımı bölüm, yükselen zorluk', '2048 gibi sayı birleştirme, rastgele karo yok', 'Her gün yeni bir günün bulmacası', 'Buzlu karolar, kilit ve anahtar', 'Can sistemi yok, reklam yok, internetsiz oynanır'],
-    icon: '/media/tileriff/icon.webp',
-    poster: '/media/tileriff/poster.jpg',
+    icon: '/media/tileriff/icon.webp?v=f3',
+    poster: '/media/tileriff/poster.jpg?v=3',
     video: 'UNNiRTmdMYE',
     videoDate: '2026-12-09',
     videoTitle: 'TileRiff tanıtım videosu',
@@ -384,9 +384,9 @@ export const apps: App[] = [
       ],
     },
     stills: [
-      {image: '/media/tileriff/kare-1.webp', title: 'Tek dokunuşla süper zincir', body: 'Rafta eşit sayılar art arda birleşir: 4, 8, 16… 64.'},
-      {image: '/media/tileriff/kare-2.webp', title: 'Rafı dolmadan planla', body: 'Raf beş karo alır; sırayı doğru kur, merdiveni bozma.'},
-      {image: '/media/tileriff/kare-3.webp', title: 'Her gün yeni bulmaca', body: 'Günün bulmacasını bitir, altını kap.'},
+      {image: '/media/tileriff/kare-1.webp?v=3', title: 'Tek dokunuşla süper zincir', body: 'Rafta eşit sayılar art arda birleşir: 4, 8, 16… 64.'},
+      {image: '/media/tileriff/kare-2.webp?v=3', title: 'Rafı dolmadan planla', body: 'Raf beş karo alır; sırayı doğru kur, merdiveni bozma.'},
+      {image: '/media/tileriff/kare-3.webp?v=3', title: 'Her gün yeni bulmaca', body: 'Günün bulmacasını bitir, ödülünü al.'},
     ],
   },
   {
