@@ -111,9 +111,9 @@ Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarpar
 - Her gün yeni bir günün bulmacası
 - Geri al, İpucu ve Çekiç; internetsiz oynanır
 
-<a href="https://www.youtube.com/watch?v=68Tn6k5hLcU"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
+<a href="https://www.youtube.com/watch?v=andNRVWL8rY"><img src="public/media/sumshot/poster.jpg" width="640" alt="Sumshot tanıtım videosu (YouTube)"></a>
 
-▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=68Tn6k5hLcU)
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=andNRVWL8rY)
 
 | Dokun, uçsun | Kayalar ve buz | 150 bölüm, 6 dünya |
 |---|---|---|

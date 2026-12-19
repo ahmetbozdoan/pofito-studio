@@ -4,7 +4,8 @@ Kanal: https://www.youtube.com/@PofitoStudio
 
 - Böcük Roll fragmanı: https://www.youtube.com/watch?v=C4r57BJzDXc (liste dışı, 11 Ara 2026)
 - YKS Konu Takip tanıtımı: https://www.youtube.com/watch?v=uwNremHrxBc (liste dışı, 11 Ara 2026)
-- Sumshot tanıtımı (İngilizce, 0.3.0 arayüzü): https://www.youtube.com/watch?v=68Tn6k5hLcU (herkese açık, 10 Ara 2026; eski fvJ77z0NsKE eski arayüzü gösterir)
+- Sumshot tanıtımı (İngilizce, 0.4.0 koyu tema): https://www.youtube.com/watch?v=andNRVWL8rY (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra ile kurgulandı, kapanış "Free on App Store & Google Play")
+- Önceki Sumshot tanıtımı (0.3.0 arayüzü): https://www.youtube.com/watch?v=68Tn6k5hLcU (herkese açık bırakıldı, 10 Ara 2026; daha eski fvJ77z0NsKE eski arayüzü gösterir)
 - TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
 
 ## Global kanal (11 Ara 2026)
@@ -13,9 +14,11 @@ Kanal İngilizce, global bir kanal oldu. Kanal adı, açıklaması, afişi, bağ
 Türkiye'ye özel ya da Türkçe arayüzlü videolar silinmedi, **liste dışı** yapıldı. Bağlantıyla ve sitedeki gömülü oynatıcıda izlenmeye devam ediyorlar:
 Böcük Roll (C4r57BJzDXc), YKS (uwNremHrxBc), KPSS (8wU_IGJkuOg), Wordfling (oXrUxfUh8J0), eski Sumshot (fvJ77z0NsKE).
 
-Herkese açık: Pofito (e4tOIWOCTlo, İngilizce başlık ve açıklama, video dili İngilizce), Sumshot (68Tn6k5hLcU), TileRiff (UNNiRTmdMYE).
+Herkese açık: Pofito (e4tOIWOCTlo, İngilizce başlık ve açıklama, video dili İngilizce), Sumshot (andNRVWL8rY ve önceki 68Tn6k5hLcU), TileRiff (UNNiRTmdMYE).
 
 Yeni video kuralı: başlık, açıklama, kapak ve video içindeki yazılar İngilizce olsun. Türkçe arayüz gösteren video herkese açık olmasın.
+
+Not: Yüklemeden önce Studio'da etkin kanalın Pofito Studio olduğunu kontrol et. Hesapta kişisel kanal da var ve "Oluştur" etkin kanala yükler (20 Ara 2026'da Sumshot yanlışlıkla kişisel kanala gitti, gizliye alındı: tNpuo4oh0r8).
 
 **Bekleyen:** Özel kapak yüklemek için kanalın telefonla doğrulanması gerekiyor (Studio > Ayarlar > Kanal > Özellik uygunluğu). Doğrulanınca açıklamalardaki bağlantılar da tıklanabilir olur.
 Hazır kapak: `art-src/youtube-kapak/pofito-en.jpg` (ChatGPT ile üretildi, 1280×720) → Pofito videosu.
