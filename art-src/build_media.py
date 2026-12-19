@@ -197,6 +197,16 @@ trio_poster([tr_shots[2], tr_shots[1], tr_shots[3]], (236, 228, 214), (210, 186,
 for i, n in enumerate((1, 2, 4), start=1):
     cover(tr_shots[n], 840, 1120, 0.0).save(out(f"media/tileriff/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- Tally Tracks (puzzle-games/hexrail) -------------------------------------------------------
+# Pembe krem zemin oyunun kendi rengi; kareler başlıklı Play ekranları (1 tren, 2 sıralama, 4 koleksiyon).
+TT = PUZ / "hexrail"
+TTS = TT / "design" / "production" / "store" / "play"
+Image.open(TT / "godot/assets/icon/play_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/tallytracks/icon.webp"), "WEBP", quality=90)
+tt_shots = {n: Image.open(TTS / f"phone_tr_{n}.png").convert("RGB") for n in (1, 2, 3, 4)}
+trio_poster([tt_shots[2], tt_shots[1], tt_shots[3]], (244, 228, 226), (226, 180, 196)).save(out("media/tallytracks/poster.jpg"), quality=86)
+for i, n in enumerate((1, 2, 4), start=1):
+    cover(tt_shots[n], 840, 1120, 0.0).save(out(f"media/tallytracks/kare-{i}.webp"), "WEBP", quality=84)
+
 # ---- Tadaroo (games/hareket-oyunu) ----------------------------------------------------------
 # Yatay (TV) Play ekranları: kapak ana menü, kareler 5:4 (1 pose wall, 2 dodge the x, 5 learn & play).
 TAD = ROOT.parent / "games" / "hareket-oyunu"

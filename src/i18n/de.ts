@@ -200,6 +200,23 @@ export const de: Content = {
         ['Jeden Tag ein neues Rätsel', 'Löse das Tagesrätsel und hol dir die Münzen.'],
       ],
     },
+    tallytracks: {
+      name: 'Tally Tracks: Zug-Rätsel',
+      category: 'Sechseck-Zug- und Zahlenrätsel',
+      kind: 'Spiel · ANDROID',
+      tagline: 'Leg die Strecke, schick den Zug los.',
+      summary: 'Zieh Sechseckteile und ordne Zahlen derselben Farbe 1, 2, 3; ist das Brett voll, fährt eine Spielzeugbahn deine Strecke.',
+      body: 'Zieh eines der drei Teile aus der Ablage aufs Sechseck-Brett. Zahlen derselben Farbe müssen der Reihe nach Nachbarn sein: 1, 2, 3 … Fülle jedes Feld, und die Spielzeugbahn fährt über die Schienen, die du gelegt hast. Jedes Level hat genau eine Lösung. Kein Timer, keine Leben, verlieren geht nicht; Rückgängig ist immer kostenlos.',
+      facts: ['60 handgemachte Level in 12 Kapiteln, je mit einer Lösung', 'Kein Timer, keine Leben, kostenloses Rückgängig', 'Ab Level 41 versperren Felsen den Weg', 'Jeden Tag ein neues Tagesrätsel', 'Dein Zug: 4 Loks, 10 Wagenladungen', 'Offline spielbar, 11 Sprachen'],
+      videoTitle: 'Tally Tracks Store-Bilder: Zahlenlinien auf einem Sechseck-Brett und eine Spielzeugbahn',
+      note,
+      join: join('Das Spiel'),
+      stills: [
+        ['Leg die Strecke, schick den Zug los', 'Ist das Brett voll, fährt die Spielzeugbahn über deine Schienen.'],
+        ['1, 2, 3 … nebeneinander', 'Zahlen derselben Farbe müssen der Reihe nach Nachbarn sein.'],
+        ['Sammle deine Lieblingswagen', 'Mit jedem Kapitel kommen neue Loks und Ladungen dazu.'],
+      ],
+    },
     yks: {
       category: 'Lerntracker für die YKS (TYT/AYT)',
       kind: 'App · ANDROID und iPHONE',
@@ -335,7 +352,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen neun Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch.'],
+          body: ['Zurzeit stehen zehn Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
@@ -585,6 +602,7 @@ export const de: Content = {
             {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
             {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
+          {label: 'Tally Tracks', href: 'https://pofitostudio.com/tallytracks/gizlilik.html'},
             {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
