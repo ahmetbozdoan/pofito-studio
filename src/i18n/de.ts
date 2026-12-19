@@ -128,8 +128,6 @@ export const de: Content = {
       facts: ['Zwei Seiten: Sei der Käfer oder jag ihn mit dem Hausschuh', '3 Hänge: Nachbarschaft, verschneite Hochebene, Küste', 'Mit einem 6-stelligen Raumcode gegen Freunde antreten', '20 Accessoires im Schrank, 4 Sprachen'],
       videoTitle: 'Böcük Roll Gameplay-Trailer',
       actions: ['Im Browser spielen', 'Trailer auf YouTube ansehen'],
-      note,
-      join: join('Das Spiel'),
       stills: [
         ['Die Nachbarschaft jagt dich', 'Der Ortsvorsteher, die Tante, der Gasverkäufer: Alle haben einen Hausschuh.'],
         ['Volltreffer', 'Ein Hausschuhtreffer lässt den Bildschirm beben und den Käfer kullern.'],

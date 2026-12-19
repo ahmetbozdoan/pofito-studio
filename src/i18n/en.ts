@@ -128,8 +128,6 @@ export const en: Content = {
       facts: ['Two sides: be the bug or chase it with a slipper', '3 hills: neighbourhood, snowy plateau, seaside', 'Race friends with a 6-digit room code', '20 accessories in the wardrobe, 4 languages'],
       videoTitle: 'Böcük Roll gameplay trailer',
       actions: ['Play in your browser', 'Watch the trailer on YouTube'],
-      note,
-      join: gameJoin('game'),
       stills: [
         ['The neighbourhood gives chase', 'The headman, the auntie, the gas seller: everyone has a slipper.'],
         ['Direct hit', 'A slipper that lands shakes the screen and sends the bug tumbling.'],

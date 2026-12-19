@@ -217,7 +217,7 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Aksiyon ve yarış oyunu'},
     slug: 'bocuk-roll',
     for: ['oyun'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.bocuk.roll'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.bocuk.roll'},
     name: 'Böcük Roll',
     kind: 'Oyun · ANDROID ve tarayıcı',
     tagline: 'Bütün mahalle terlikle peşinde.',
@@ -234,15 +234,6 @@ export const apps: App[] = [
       {label: 'Tarayıcıda oyna', href: '/bocukroll/'},
       {label: 'Fragmanı YouTube’da aç', href: 'https://www.youtube.com/watch?v=C4r57BJzDXc', external: true},
     ],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.bocuk.roll'},
-      ],
-    },
     stills: [
       {image: '/media/bocuk/kare-1.webp', title: 'Mahalle peşinde', body: 'Muhtar, teyze, tüpçü: herkesin elinde bir terlik var.', wide: true},
       {image: '/media/bocuk/kare-2.webp', title: 'Tam isabet', body: 'İsabet eden terlik ekranı sarsar, böcük yuvarlanır.', wide: true},
