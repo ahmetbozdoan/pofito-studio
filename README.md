@@ -173,9 +173,9 @@ Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın s
 1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
 2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.pofito.tileriff): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
 
-<a href="https://www.youtube.com/watch?v=UNNiRTmdMYE"><img src="public/media/tileriff/poster.jpg" width="640" alt="TileRiff tanıtım videosu (YouTube)"></a>
+<a href="https://www.youtube.com/watch?v=n-jaFH5hESQ"><img src="public/media/tileriff/poster.jpg" width="640" alt="TileRiff tanıtım videosu (YouTube)"></a>
 
-▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=UNNiRTmdMYE)
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=n-jaFH5hESQ)
 
 | Tek dokunuşla süper zincir | Rafı dolmadan planla | Her gün yeni bulmaca |
 |---|---|---|

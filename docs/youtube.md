@@ -7,7 +7,8 @@ Kanal: https://www.youtube.com/@PofitoStudio
 - Sumshot tanıtımı (İngilizce, 0.4.0 koyu tema): https://www.youtube.com/watch?v=andNRVWL8rY (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra ile kurgulandı, kapanış "Free on App Store & Google Play")
 - Önceki Sumshot tanıtımı (0.3.0 arayüzü): https://www.youtube.com/watch?v=68Tn6k5hLcU (herkese açık bırakıldı, 10 Ara 2026; daha eski fvJ77z0NsKE eski arayüzü gösterir)
 - Wordfling tanıtımı (İngilizce, Mırıl Kafe teması): https://www.youtube.com/watch?v=EEE3c5yeuJM (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra kurguladı: AI ile üretilen hareketli eller, ekranda gerçek oynanış, dokunuşlar senkron; eski Türkçe oXrUxfUh8J0 liste dışı)
-- TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
+- TileRiff tanıtımı (İngilizce, combo kurgusu): https://www.youtube.com/watch?v=n-jaFH5hESQ (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra kurguladı: hızlı gerçek oynanış, art arda combolar, MEGA CHAIN ×5)
+- Önceki TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
 
 ## Global kanal (11 Ara 2026)
 
@@ -15,7 +16,7 @@ Kanal İngilizce, global bir kanal oldu. Kanal adı, açıklaması, afişi, bağ
 Türkiye'ye özel ya da Türkçe arayüzlü videolar silinmedi, **liste dışı** yapıldı. Bağlantıyla ve sitedeki gömülü oynatıcıda izlenmeye devam ediyorlar:
 Böcük Roll (C4r57BJzDXc), YKS (uwNremHrxBc), KPSS (8wU_IGJkuOg), Wordfling (oXrUxfUh8J0), eski Sumshot (fvJ77z0NsKE).
 
-Herkese açık: Pofito (e4tOIWOCTlo, İngilizce başlık ve açıklama, video dili İngilizce), Sumshot (andNRVWL8rY ve önceki 68Tn6k5hLcU), Wordfling (EEE3c5yeuJM), TileRiff (UNNiRTmdMYE).
+Herkese açık: Pofito (e4tOIWOCTlo, İngilizce başlık ve açıklama, video dili İngilizce), Sumshot (andNRVWL8rY ve önceki 68Tn6k5hLcU), Wordfling (EEE3c5yeuJM), TileRiff (n-jaFH5hESQ ve önceki UNNiRTmdMYE).
 
 Yeni video kuralı: başlık, açıklama, kapak ve video içindeki yazılar İngilizce olsun. Türkçe arayüz gösteren video herkese açık olmasın.
 
