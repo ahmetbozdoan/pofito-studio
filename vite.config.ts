@@ -141,31 +141,34 @@ function appPages(): Plugin {
 }
 
 /**
- * Instagram profilindeki bağlantı: pofitostudio.com/indir/. Yalnız Google Play'de herkese açık
- * uygulamalar, her biri doğrudan Play'e gider. JavaScript yok, telefonda anında açılır.
+ * Instagram profilindeki bağlantı: pofitostudio.com/indir/. Google Play ya da App Store'da yayında
+ * olan uygulamalar; her mağaza düğmesi doğrudan mağazaya gider (TestFlight/kapalı test burada yok).
+ * Uygulamanın play/appStore durumu content.ts'te 'live' yapılınca sayfa kendiliğinden güncellenir. JavaScript yok, telefonda anında açılır.
  * Arama motorlarına kapalı (noindex) ve sitemap dışında. Play bağlantısındaki referrer,
  * indirmelerin Instagram'dan geldiğini Play Console'da (edinme raporları) gösterir.
  */
-const LINK_TEXT: Record<Lang, {title: string; lead: string; button: string; more: string; all: string}> = {
-  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play’de. Dokun, indir.', button: 'Google Play’den indir', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com'},
-  en: {title: 'Get our apps', lead: 'Our apps are on Google Play. Tap to install.', button: 'Get it on Google Play', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com'},
-  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play. Tippen und installieren.', button: 'Bei Google Play laden', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com'},
+const LINK_TEXT: Record<Lang, {title: string; lead: string; button: string; apple: string; more: string; all: string}> = {
+  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play ve App Store’da. Dokun, indir.', button: 'Google Play’den indir', apple: 'App Store’dan indir', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com'},
+  en: {title: 'Get our apps', lead: 'Our apps are on Google Play and the App Store. Tap to install.', button: 'Get it on Google Play', apple: 'Download on the App Store', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com'},
+  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play und im App Store. Tippen und installieren.', button: 'Bei Google Play laden', apple: 'Im App Store laden', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com'},
 };
 
 function linkPage(lang: Lang) {
   const t = LINK_TEXT[lang];
-  const live = bundles[lang].apps.filter((a): a is App & {play: {status: 'live'; url: string}} => a.play.status === 'live');
+  const live = bundles[lang].apps.filter((a) => a.play.status === 'live' || a.appStore?.status === 'live');
   const referrer = encodeURIComponent(`utm_source=instagram&utm_medium=bio&utm_campaign=indir-${lang}`);
   const cards = live
     .map((a) => {
-      const play = `${a.play.url}${a.play.url.includes('?') ? '&' : '?'}referrer=${referrer}`;
+      const play = a.play.status === 'live' ? `${a.play.url}${a.play.url.includes('?') ? '&' : '?'}referrer=${referrer}` : '';
+      const apple = a.appStore?.status === 'live' ? a.appStore.url : '';
       return `<li class="card">
         <img src="${a.icon}" width="64" height="64" alt="" />
         <div class="txt">
           <h2>${esc(a.name)}</h2>
           <p>${esc(a.summary)}</p>
         </div>
-        <a class="btn" href="${esc(play)}">${t.button}</a>
+        ${play ? `<a class="btn" href="${esc(play)}">${t.button}</a>` : ''}
+        ${apple ? `<a class="btn apple" href="${esc(apple)}">${t.apple}</a>` : ''}
         <a class="more" href="${pathFor({kind: 'app', slug: a.slug}, lang)}">${t.more}</a>
       </li>`;
     })
@@ -207,6 +210,7 @@ function linkPage(lang: Lang) {
       .txt p{font-size:.9rem;color:#b9b2cc;margin-top:4px}
       .btn{grid-column:1/-1;display:block;text-align:center;background:#ffc46b;color:#0c0a17;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 16px;font-size:1rem}
       .btn:active{transform:scale(.98)}
+      .btn.apple{background:#fff}
       .more{grid-column:1/-1;text-align:center;color:#8f88a6;font-size:.85rem;text-decoration:none;margin-top:-4px}
       footer{text-align:center;margin-top:26px;font-size:.85rem;color:#8f88a6}
       footer a{color:#d8d2e6}
