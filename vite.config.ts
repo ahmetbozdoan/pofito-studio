@@ -147,15 +147,26 @@ function appPages(): Plugin {
  * Arama motorlarına kapalı (noindex) ve sitemap dışında. Play bağlantısındaki referrer,
  * indirmelerin Instagram'dan geldiğini Play Console'da (edinme raporları) gösterir.
  */
-const LINK_TEXT: Record<Lang, {title: string; lead: string; button: string; apple: string; more: string; all: string}> = {
-  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play ve App Store’da. Dokun, indir.', button: 'Google Play’den indir', apple: 'App Store’dan indir', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com'},
-  en: {title: 'Get our apps', lead: 'Our apps are on Google Play and the App Store. Tap to install.', button: 'Get it on Google Play', apple: 'Download on the App Store', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com'},
-  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play und im App Store. Tippen und installieren.', button: 'Bei Google Play laden', apple: 'Im App Store laden', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com'},
+const LINK_TEXT: Record<Lang, {title: string; lead: string; get: string; soon: string; more: string; all: string}> = {
+  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play ve App Store’da. Dokun, indir.', get: 'İndir', soon: 'Yakında', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com'},
+  en: {title: 'Get our apps', lead: 'Our apps are on Google Play and the App Store. Tap to install.', get: 'Get it on', soon: 'Coming soon', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com'},
+  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play und im App Store. Tippen und installieren.', get: 'Laden bei', soon: 'Demnächst', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com'},
+};
+
+/** Mağaza düğmesi simgeleri (Simple Icons yolları, currentColor). */
+const STORE_ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
 };
 
 function linkPage(lang: Lang) {
   const t = LINK_TEXT[lang];
   const live = bundles[lang].apps.filter((a) => a.play.status === 'live' || a.appStore?.status === 'live');
+  // Yayında olmayan mağaza düğmesi pasif kalır ve "Yakında" yazar.
+  const storeBtn = (kind: 'play' | 'apple', name: string, url: string) =>
+    url
+      ? `<a class="btn ${kind}" href="${esc(url)}">${STORE_ICON[kind]}<span><small>${t.get}</small><b>${name}</b></span></a>`
+      : `<span class="btn ${kind} off" aria-disabled="true">${STORE_ICON[kind]}<span><small>${t.soon}</small><b>${name}</b></span></span>`;
   const referrer = encodeURIComponent(`utm_source=instagram&utm_medium=bio&utm_campaign=indir-${lang}`);
   const cards = live
     .map((a) => {
@@ -167,8 +178,10 @@ function linkPage(lang: Lang) {
           <h2>${esc(a.name)}</h2>
           <p>${esc(a.summary)}</p>
         </div>
-        ${play ? `<a class="btn" href="${esc(play)}">${t.button}</a>` : ''}
-        ${apple ? `<a class="btn apple" href="${esc(apple)}">${t.apple}</a>` : ''}
+        <div class="stores">
+          ${storeBtn('play', 'Google Play', play)}
+          ${storeBtn('apple', 'App Store', apple)}
+        </div>
         <a class="more" href="${pathFor({kind: 'app', slug: a.slug}, lang)}">${t.more}</a>
       </li>`;
     })
@@ -208,9 +221,15 @@ function linkPage(lang: Lang) {
       .card img{border-radius:15px}
       h2{font-size:1.05rem;line-height:1.3;color:#fff;font-weight:700}
       .txt p{font-size:.9rem;color:#b9b2cc;margin-top:4px}
-      .btn{grid-column:1/-1;display:block;text-align:center;background:#ffc46b;color:#0c0a17;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 16px;font-size:1rem}
-      .btn:active{transform:scale(.98)}
+      .stores{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#ffc46b;color:#0c0a17;text-decoration:none;border-radius:16px;padding:9px 10px;min-height:54px}
+      .btn:active{transform:scale(.97)}
       .btn.apple{background:#fff}
+      .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+      .btn span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+      .btn small{font-size:.68rem;font-weight:600;opacity:.75}
+      .btn b{font-size:.98rem;font-weight:700;white-space:nowrap}
+      .btn.off{background:transparent;color:#6f6987;border:1px dashed rgba(255,255,255,.18)}
       .more{grid-column:1/-1;text-align:center;color:#8f88a6;font-size:.85rem;text-decoration:none;margin-top:-4px}
       footer{text-align:center;margin-top:26px;font-size:.85rem;color:#8f88a6}
       footer a{color:#d8d2e6}
