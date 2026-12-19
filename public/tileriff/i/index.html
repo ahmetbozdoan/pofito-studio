@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TileRiff — Davet / Invite</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 480px; padding: 28px 18px 56px; line-height: 1.5; color: #23282e; background: #f6f1e8; text-align: center; }
+  h1 { font-size: 1.7rem; margin: .2rem 0 .1rem; letter-spacing: .01em; }
+  h1 span { color: #b48a3a; }
+  .lead { margin: .2rem 0 1.4rem; color: #5b534a; }
+  .card { background: #fffdf8; border: 1px solid #d8cdb8; border-radius: 20px; padding: 18px 16px 20px; box-shadow: 0 6px 18px rgba(60, 48, 30, .10); margin-bottom: 18px; }
+  .caption { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #6b6258; margin: 0 0 6px; font-weight: 700; }
+  .code { font-size: 2.6rem; font-weight: 800; letter-spacing: .22em; padding-left: .22em; margin: 2px 0 12px; color: #23282e; font-variant-numeric: tabular-nums; user-select: all; }
+  button, .btn { display: block; width: 100%; font: inherit; font-weight: 700; font-size: 1.02rem; border-radius: 14px; padding: 13px 14px; margin: 10px 0 0; text-decoration: none; cursor: pointer; text-align: center; }
+  .copy { background: #fffdf8; color: #23282e; border: 2px solid #d8cdb8; }
+  .copy.done { border-color: #1f7a57; color: #1f7a57; }
+  .store { background: #e3dccb; color: #23282e; border: 2px solid #d8cdb8; }
+  .store.main { background: #1f7a57; color: #fff; border-color: #1f7a57; }
+  .steps { text-align: left; margin: 0; padding-left: 1.2rem; color: #3a352f; font-size: .95rem; }
+  .steps li { margin: .25rem 0; }
+  .reward { font-size: .95rem; color: #3a352f; margin: .6rem 0 0; }
+  .lang { margin-top: 20px; font-size: .85rem; }
+  .lang a { color: #1f7a57; cursor: pointer; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Tile<span>Riff</span></h1>
+<p class="lead" id="lead">Bir arkadaşın seni oyuna davet etti.</p>
+
+<div class="card" id="codeCard" hidden>
+  <p class="caption" id="codeCap">Davet kodun</p>
+  <div class="code" id="code" aria-live="polite"></div>
+  <button type="button" class="copy" id="copy">Kodu kopyala</button>
+  <p class="reward" id="reward">Oyunda 20. bölümü bitirince ikinize de 2 Çekiç + 1 +1 Raf.</p>
+</div>
+
+<div class="card">
+  <p class="caption" id="getCap">Oyunu indir</p>
+  <div id="stores">
+    <a class="btn store" id="play" href="https://play.google.com/store/apps/details?id=com.pofito.tileriff" rel="noopener">Google Play</a>
+    <a class="btn store" id="appstore" href="https://apps.apple.com/app/id6847865570" rel="noopener">App Store</a>
+  </div>
+</div>
+
+<div class="card" id="stepsCard" hidden>
+  <p class="caption" id="stepsCap">Kodu nasıl girerim?</p>
+  <ol class="steps" id="steps">
+    <li>Oyunu aç</li>
+    <li>Profil</li>
+    <li>Davet kodu gir</li>
+  </ol>
+</div>
+
+<p class="lang"><a id="langSwitch" role="button" tabindex="0">English</a></p>
+
+<script>
+(function () {
+  var TEXT = {
+    tr: {
+      lang: "tr", sw: "English", title: "TileRiff — Davet",
+      lead: "Bir arkadaşın seni oyuna davet etti.", leadNoCode: "TileRiff'i indir ve oyna.",
+      codeCap: "Davet kodun", copy: "Kodu kopyala", copied: "Kopyalandı", reward: "Oyunda 20. bölümü bitirince ikinize de 2 Çekiç + 1 +1 Raf.",
+      getCap: "Oyunu indir", stepsCap: "Kodu nasıl girerim?", steps: ["Oyunu aç", "Profil", "Davet kodu gir"],
+      play: "Google Play'den indir", appstore: "App Store'dan indir"
+    },
+    en: {
+      lang: "en", sw: "Türkçe", title: "TileRiff — Invite",
+      lead: "A friend invited you to play.", leadNoCode: "Download TileRiff and play.",
+      codeCap: "Your invite code", copy: "Copy code", copied: "Copied", reward: "When you complete level 20 in the game, you both get 2 Hammers + 1 +1 Slot.",
+      getCap: "Get the game", stepsCap: "How do I enter the code?", steps: ["Open the game", "Profile", "Enter invite code"],
+      play: "Get it on Google Play", appstore: "Download on the App Store"
+    }
+  };
+  var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var raw = (new URLSearchParams(location.search).get("c") || "").replace(/[\s-]/g, "").toUpperCase();
+  var code = CODE_RE.test(raw) ? raw : "";
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var lang = ((navigator.language || "en").toLowerCase().indexOf("tr") === 0) ? "tr" : "en";
+
+  function render() {
+    var t = TEXT[lang];
+    document.documentElement.lang = t.lang;
+    document.title = t.title;
+    $("lead").textContent = code ? t.lead : t.leadNoCode;
+    $("getCap").textContent = t.getCap;
+    $("play").textContent = t.play;
+    $("appstore").textContent = t.appstore;
+    $("langSwitch").textContent = t.sw;
+    if (code) {
+      $("codeCard").hidden = false;
+      $("code").textContent = code;
+      $("codeCap").textContent = t.codeCap;
+      $("copy").textContent = t.copy;
+      $("copy").className = "copy";
+      $("reward").textContent = t.reward;
+      $("stepsCard").hidden = false;
+      $("stepsCap").textContent = t.stepsCap;
+      var steps = $("steps");
+      while (steps.firstChild) steps.removeChild(steps.firstChild);
+      t.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; steps.appendChild(li); });
+    }
+  }
+
+  // the store of this device first and highlighted; the other one stays visible (desktop: Google Play first, nothing highlighted)
+  var stores = $("stores");
+  var first = isIOS ? $("appstore") : $("play");
+  if (isIOS || isAndroid) first.className = "btn store main";
+  stores.insertBefore(first, stores.firstChild);
+
+  function copyCode() {
+    var done = function () {
+      var b = $("copy");
+      b.textContent = TEXT[lang].copied;
+      b.className = "copy done";
+      setTimeout(function () { b.textContent = TEXT[lang].copy; b.className = "copy"; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) { /* the code is big and selectable anyway */ }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $("copy").addEventListener("click", copyCode);
+  var sw = $("langSwitch");
+  var flip = function () { lang = lang === "tr" ? "en" : "tr"; render(); };
+  sw.addEventListener("click", flip);
+  sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+  render();
+})();
+</script>
+<noscript><p>Google Play: https://play.google.com/store/apps/details?id=com.pofito.tileriff<br>App Store: https://apps.apple.com/app/id6847865570</p></noscript>
+</body>
+</html>
