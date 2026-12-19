@@ -34,7 +34,7 @@ a { color: inherit; }
 /* buttons */
 .btn, button.copy { display: block; width: 100%; font: inherit; font-weight: 800; font-size: 1.04rem; border-radius: 16px; padding: 14px 14px; margin: 0; text-decoration: none; cursor: pointer; text-align: center; transition: transform .08s, box-shadow .08s; }
 .btn { background: #fff; color: var(--ink); border: 2px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
-.btn.main { background: linear-gradient(180deg, var(--play-top), var(--play)); color: #fff; border-color: var(--play-edge); box-shadow: 0 5px 0 var(--play-edge), 0 10px 18px rgba(31, 106, 77, .3); }
+.btn.hot { background: linear-gradient(180deg, var(--play-top), var(--play)); color: #fff; border-color: var(--play-edge); box-shadow: 0 5px 0 var(--play-edge), 0 10px 18px rgba(31, 106, 77, .3); }
 .btn:active, button.copy:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
 .stores { display: grid; gap: 14px; }
 .lang { margin: 22px 0 0; font-size: .85rem; }
@@ -204,7 +204,7 @@ window.drawCode = function (box, code) {
   // the store of this device first and highlighted; the other one stays visible (desktop: Google Play first, nothing highlighted)
   var stores = $("stores");
   var first = isIOS ? $("appstore") : $("play");
-  if (isIOS || isAndroid) first.className += " main";
+  if (isIOS || isAndroid) first.className += " hot";
   stores.insertBefore(first, stores.firstChild);
 
   function copyCode() {
