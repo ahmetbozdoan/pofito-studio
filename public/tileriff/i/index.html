@@ -5,75 +5,164 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F4C57">
 <title>TileRiff — Davet / Invite</title>
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 480px; padding: 28px 18px 56px; line-height: 1.5; color: #23282e; background: #f6f1e8; text-align: center; }
-  h1 { font-size: 1.7rem; margin: .2rem 0 .1rem; letter-spacing: .01em; }
-  h1 span { color: #b48a3a; }
-  .lead { margin: .2rem 0 1.4rem; color: #5b534a; }
-  .card { background: #fffdf8; border: 1px solid #d8cdb8; border-radius: 20px; padding: 18px 16px 20px; box-shadow: 0 6px 18px rgba(60, 48, 30, .10); margin-bottom: 18px; }
-  .caption { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #6b6258; margin: 0 0 6px; font-weight: 700; }
-  .code { font-size: 2.6rem; font-weight: 800; letter-spacing: .22em; padding-left: .22em; margin: 2px 0 12px; color: #23282e; font-variant-numeric: tabular-nums; user-select: all; }
-  button, .btn { display: block; width: 100%; font: inherit; font-weight: 700; font-size: 1.02rem; border-radius: 14px; padding: 13px 14px; margin: 10px 0 0; text-decoration: none; cursor: pointer; text-align: center; }
-  .copy { background: #fffdf8; color: #23282e; border: 2px solid #d8cdb8; }
-  .copy.done { border-color: #1f7a57; color: #1f7a57; }
-  .store { background: #e3dccb; color: #23282e; border: 2px solid #d8cdb8; }
-  .store.main { background: #1f7a57; color: #fff; border-color: #1f7a57; }
-  .steps { text-align: left; margin: 0; padding-left: 1.2rem; color: #3a352f; font-size: .95rem; }
-  .steps li { margin: .25rem 0; }
-  .reward { font-size: .95rem; color: #3a352f; margin: .6rem 0 0; }
-  .lang { margin-top: 20px; font-size: .85rem; }
-  .lang a { color: #1f7a57; cursor: pointer; }
-  [hidden] { display: none !important; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --ink: #23282E; --ink2: #7C8087; --bg1: #F5F2EB; --bg2: #EDE8DF; --card: #FAF8F4; --edge: #CFC8BC;
+  --play: #2C8A66; --play-top: #3FA37C; --play-edge: #1F6A4D; --gold: #D6AC52; --brass: #B48A3A;
+}
+html { -webkit-text-size-adjust: 100%; background: #EDE8DF; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.45; color: var(--ink); background: var(--bg1); text-align: center; overflow-x: hidden; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+/* game tiles (colors from the game's tile palette: base / light / dark) */
+.t { width: var(--s, 56px); height: var(--s, 56px); border-radius: 18%; display: grid; place-items: center; flex: none;
+  font-weight: 800; font-size: calc(var(--s, 56px) * .5); line-height: 1; color: #fff; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--l) 0%, var(--c) 78%);
+  box-shadow: 0 calc(var(--s, 56px) * .08) 0 var(--d), 0 calc(var(--s, 56px) * .16) calc(var(--s, 56px) * .2) rgba(30, 24, 12, .25), inset 0 2px 0 rgba(255, 255, 255, .32);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18); }
+.v2 { --c: #22A08F; --l: #45BBAA; --d: #157466; }
+.v4 { --c: #3A82C4; --l: #5E9DD6; --d: #245E96; }
+.v8 { --c: #6E5FC7; --l: #8C7FD8; --d: #4C3F9A; }
+.v16 { --c: #C9566E; --l: #D9788D; --d: #993A50; }
+.v32 { --c: #E07A3A; --l: #EA975F; --d: #AE5522; }
+.v64 { --c: #DDAA2E; --l: #EAC45E; --d: #A57A14; color: #3A2A08; text-shadow: none; }
+.t.sm { font-size: calc(var(--s, 56px) * .42); }
+.t.xs { font-size: calc(var(--s, 56px) * .36); }
+/* buttons */
+.btn, button.copy { display: block; width: 100%; font: inherit; font-weight: 800; font-size: 1.04rem; border-radius: 16px; padding: 14px 14px; margin: 0; text-decoration: none; cursor: pointer; text-align: center; transition: transform .08s, box-shadow .08s; }
+.btn { background: #fff; color: var(--ink); border: 2px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
+.btn.main { background: linear-gradient(180deg, var(--play-top), var(--play)); color: #fff; border-color: var(--play-edge); box-shadow: 0 5px 0 var(--play-edge), 0 10px 18px rgba(31, 106, 77, .3); }
+.btn:active, button.copy:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+.stores { display: grid; gap: 14px; }
+.lang { margin: 22px 0 0; font-size: .85rem; }
+.lang a { color: var(--play); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 8px; display: inline-block; }
+button.copy { background: #fff; color: var(--ink); border: 2px solid var(--edge); box-shadow: 0 4px 0 var(--edge); font-size: 1rem; }
+button.copy.done { border-color: var(--play); color: var(--play); box-shadow: 0 4px 0 var(--play-edge); }
+.cap { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--ink2); margin: 0 0 10px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #E59457; outline-offset: 3px; }
+
+html { background: var(--bg1); }
+body { background: var(--bg1); }
+.hero { position: relative; overflow: hidden; padding: 20px 18px 0; color: #fff; border-radius: 0 0 34px 34px;
+  background: radial-gradient(80% 50% at 80% 12%, rgba(255, 255, 255, .16), transparent 60%), linear-gradient(180deg, #0C3F4A 0%, #14707A 55%, #22A08F 100%); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.brand b { font-size: 1.35rem; letter-spacing: .02em; }
+.brand b span { color: #EAC45E; }
+.lead { margin: 14px 0 0; font-size: .98rem; color: #D7F0EC; }
+/* challenge card */
+.challenge { position: relative; max-width: 330px; margin: 14px auto 0; padding: 16px 18px 14px; border-radius: 24px; background: #FFFCF4; color: var(--ink);
+  box-shadow: 0 6px 0 #D8CDB8, 0 14px 24px rgba(0, 0, 0, .25); transform: rotate(-1.5deg); }
+.challenge::after { content: ""; position: absolute; left: 50%; bottom: -11px; width: 22px; height: 22px; background: #FFFCF4; transform: translateX(-50%) rotate(45deg); box-shadow: 4px 4px 0 #D8CDB8; border-radius: 0 0 6px 0; }
+.stars { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+.stars svg { width: 30px; height: 30px; filter: drop-shadow(0 2px 0 #A27716); animation: tw 2.4s ease-in-out infinite; }
+.stars svg:nth-child(2) { animation-delay: .3s; width: 38px; height: 38px; margin-top: -6px; } .stars svg:nth-child(3) { animation-delay: .6s; }
+@keyframes tw { 0%,100% { transform: scale(1) rotate(0) } 50% { transform: scale(1.18) rotate(8deg) } }
+.challenge h1 { margin: 0; font-size: 1.55rem; line-height: 1.15; letter-spacing: -.01em; }
+.challenge p { margin: 4px 0 0; font-size: .92rem; color: var(--ink2); font-weight: 600; }
+/* phone */
+.phoneBox { position: relative; width: min(210px, 56vw); margin: 26px auto 0; animation: bob 5s ease-in-out infinite; }
+.phone { position: relative; width: 100%; aspect-ratio: 580 / 640; overflow: hidden; border-radius: 28px 28px 0 0; background: #F5F2EB; box-shadow: 0 -4px 30px rgba(0, 0, 0, .25); }
+.phone img { position: absolute; width: 144.83%; left: -22.41%; top: -49.2%; max-width: none; height: auto; display: block; }
+.phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(180deg, transparent, rgba(34, 160, 143, .95)); }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+.fl { position: absolute; --s: 40px; animation: fl 4s ease-in-out infinite; }
+.fl.a { left: -42px; top: 34px; transform: rotate(-12deg); } .fl.b { right: -40px; top: 90px; --s: 36px; animation-delay: -1.3s; } .fl.c { left: -30px; top: 150px; --s: 34px; animation-delay: -2.4s; }
+@keyframes fl { 0%,100% { translate: 0 0; rotate: 0deg } 50% { translate: 0 -10px; rotate: 6deg } }
+/* body */
+.main { max-width: 440px; margin: 0 auto; padding: 0 18px 40px; }
+.codeCard { position: relative; margin-top: -26px; background: var(--card); border: 1px solid var(--edge); border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 7px 0 #E4DED2, 0 16px 26px rgba(40, 30, 10, .18); }
+.codeRow { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; }
+#code { flex: 1; display: flex; justify-content: center; gap: 6px; user-select: all; }
+#code .t { --s: min(48px, calc((100vw - 36px - 32px - 30px) / 6)); opacity: 0; animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(-22px) scale(.6) } 100% { opacity: 1; transform: none } }
+.reward { margin: 14px 0 0; font-size: .9rem; color: #4a443c; }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 24px; padding: 18px 16px 20px; box-shadow: 0 7px 0 #E4DED2, 0 14px 22px rgba(60, 48, 30, .08); margin-top: 22px; }
+.steps { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+.steps li { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.steps li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(180deg, #5E9DD6, #3A82C4); box-shadow: 0 3px 0 #245E96; color: #fff; }
+.steps li:nth-child(2) b { background: linear-gradient(180deg, #8C7FD8, #6E5FC7); box-shadow: 0 3px 0 #4C3F9A; }
+.steps li:nth-child(3) b { background: linear-gradient(180deg, #EA975F, #E07A3A); box-shadow: 0 3px 0 #AE5522; }
+@media (prefers-reduced-motion: reduce) { .phoneBox, .fl, .stars svg, #code .t { animation: none !important; } #code .t { opacity: 1; } }
 </style>
 </head>
 <body>
-<h1>Tile<span>Riff</span></h1>
-<p class="lead" id="lead">Bir arkadaşın seni oyuna davet etti.</p>
-
-<div class="card" id="codeCard" hidden>
-  <p class="caption" id="codeCap">Davet kodun</p>
-  <div class="code" id="code" aria-live="polite"></div>
-  <button type="button" class="copy" id="copy">Kodu kopyala</button>
-  <p class="reward" id="reward">Oyunda 20. bölümü bitirince ikinize de 2 Çekiç + 1 +1 Raf.</p>
-</div>
-
-<div class="card">
-  <p class="caption" id="getCap">Oyunu indir</p>
-  <div id="stores">
-    <a class="btn store" id="play" href="https://play.google.com/store/apps/details?id=com.pofito.tileriff" rel="noopener">Google Play</a>
-    <a class="btn store" id="appstore" href="https://apps.apple.com/app/id6847865570" rel="noopener">App Store</a>
+<section class="hero">
+  <div class="brand"><img src="/media/tileriff/icon.webp" width="44" height="44" alt=""><b>Tile<span>Riff</span></b></div>
+  <p class="lead" data-t="lead">Bir arkadaşın seni oyuna davet etti.</p>
+  <div class="challenge">
+    <div class="stars" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E2A6"/><stop offset="1" stop-color="#D3A12E"/></linearGradient></defs><path fill="url(#g)" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z"/></svg>
+      <svg viewBox="0 0 24 24"><path fill="url(#g)" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z"/></svg>
+      <svg viewBox="0 0 24 24"><path fill="url(#g)" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z"/></svg>
+    </div>
+    <h1 data-t="ch1">Beni geçebilir misin?</h1>
+    <p data-t="ch2">Sıralamada beni yakala!</p>
   </div>
+  <div class="phoneBox" aria-hidden="true">
+    <div class="t v8 fl a">8</div><div class="t v16 fl b">16</div><div class="t v2 fl c">2</div>
+    <div class="phone"><img src="/media/tileriff/kare-1.webp" width="840" height="1120" alt=""></div>
+  </div>
+</section>
+
+<div class="main">
+  <div class="codeCard" data-needs-code hidden>
+    <p class="cap" data-t="codeCap">Davet kodun</p>
+    <div class="codeRow"><div id="code" role="text"></div></div>
+    <button type="button" class="copy" id="copy" data-t="copy">Kodu kopyala</button>
+    <p class="reward" data-t="reward">Oyunda 20. bölümü bitirince ikinize de 2 Çekiç + 1 +1 Raf.</p>
+  </div>
+
+  <div class="card">
+    <p class="cap" data-t="getCap">Oyunu indir</p>
+    <div class="stores" id="stores">
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.pofito.tileriff" rel="noopener" data-t="play">Google Play'den indir</a>
+      <a class="btn" id="appstore" href="https://apps.apple.com/app/id6847865570" rel="noopener" data-t="appstore">App Store'dan indir</a>
+    </div>
+  </div>
+
+  <div class="card" data-needs-code hidden>
+    <p class="cap" data-t="stepsCap">Kodu nasıl girerim?</p>
+    <ol class="steps"><li><b>1</b><span data-t="s1">Oyunu aç</span></li><li><b>2</b><span data-t="s2">Profil</span></li><li><b>3</b><span data-t="s3">Davet kodu gir</span></li></ol>
+  </div>
+  <p class="lang"><a id="langSwitch" role="button" tabindex="0">English</a></p>
 </div>
-
-<div class="card" id="stepsCard" hidden>
-  <p class="caption" id="stepsCap">Kodu nasıl girerim?</p>
-  <ol class="steps" id="steps">
-    <li>Oyunu aç</li>
-    <li>Profil</li>
-    <li>Davet kodu gir</li>
-  </ol>
-</div>
-
-<p class="lang"><a id="langSwitch" role="button" tabindex="0">English</a></p>
-
 <script>
+window.drawCode = function (box, code) {
+  var cls = ["v2", "v4", "v8", "v16", "v32", "v64"];
+  for (var i = 0; i < code.length; i++) {
+    var d = document.createElement("div");
+    d.className = "t " + cls[(code.charCodeAt(i) + i) % 6];
+    d.style.animationDelay = (0.15 + i * 0.09) + "s";
+    d.textContent = code.charAt(i);
+    d.setAttribute("aria-hidden", "true");
+    box.appendChild(d);
+  }
+};
 (function () {
   var TEXT = {
     tr: {
       lang: "tr", sw: "English", title: "TileRiff — Davet",
       lead: "Bir arkadaşın seni oyuna davet etti.", leadNoCode: "TileRiff'i indir ve oyna.",
-      codeCap: "Davet kodun", copy: "Kodu kopyala", copied: "Kopyalandı", reward: "Oyunda 20. bölümü bitirince ikinize de 2 Çekiç + 1 +1 Raf.",
-      getCap: "Oyunu indir", stepsCap: "Kodu nasıl girerim?", steps: ["Oyunu aç", "Profil", "Davet kodu gir"],
-      play: "Google Play'den indir", appstore: "App Store'dan indir"
+      tag: "Dokun, uçur, birleştir.",
+      codeCap: "Davet kodun", copy: "Kodu kopyala", copied: "Kopyalandı", reward: "Oyunda 20. bölümü bitirince ikinize de 2\u00a0Çekiç + 1\u00a0+1\u00a0Raf.",
+      giftCap: "İkinize de hediye", hammer: "2 Çekiç", slot: "+1 Raf",
+      getCap: "Oyunu indir", stepsCap: "Kodu nasıl girerim?", s1: "Oyunu aç", s2: "Profil", s3: "Davet kodu gir",
+      play: "Google Play'den indir", appstore: "App Store'dan indir",
+      chain: "ZİNCİR ×3", ch1: "Beni geçebilir misin?", ch2: "Sıralamada beni yakala!"
     },
     en: {
       lang: "en", sw: "Türkçe", title: "TileRiff — Invite",
       lead: "A friend invited you to play.", leadNoCode: "Download TileRiff and play.",
-      codeCap: "Your invite code", copy: "Copy code", copied: "Copied", reward: "When you complete level 20 in the game, you both get 2 Hammers + 1 +1 Slot.",
-      getCap: "Get the game", stepsCap: "How do I enter the code?", steps: ["Open the game", "Profile", "Enter invite code"],
-      play: "Get it on Google Play", appstore: "Download on the App Store"
+      tag: "Tap, fly, merge.",
+      codeCap: "Your invite code", copy: "Copy code", copied: "Copied", reward: "When you complete level 20 in the game, you both get 2\u00a0Hammers + 1\u00a0+1\u00a0Slot.",
+      giftCap: "A gift for you both", hammer: "2 Hammers", slot: "+1 Slot",
+      getCap: "Get the game", stepsCap: "How do I enter the code?", s1: "Open the game", s2: "Profile", s3: "Enter invite code",
+      play: "Get it on Google Play", appstore: "Download on the App Store",
+      chain: "CHAIN ×3", ch1: "Can you beat me?", ch2: "Catch me on the leaderboard!"
     }
   };
   var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
@@ -86,44 +175,44 @@
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
 
-  var lang = ((navigator.language || "en").toLowerCase().indexOf("tr") === 0) ? "tr" : "en";
+  var qlang = new URLSearchParams(location.search).get("lang");
+  var lang = qlang === "en" || qlang === "tr" ? qlang : (((navigator.language || "en").toLowerCase().indexOf("tr") === 0) ? "tr" : "en");
+
+  document.body.className += code ? " has-code" : " no-code";
 
   function render() {
     var t = TEXT[lang];
     document.documentElement.lang = t.lang;
     document.title = t.title;
-    $("lead").textContent = code ? t.lead : t.leadNoCode;
-    $("getCap").textContent = t.getCap;
-    $("play").textContent = t.play;
-    $("appstore").textContent = t.appstore;
     $("langSwitch").textContent = t.sw;
-    if (code) {
-      $("codeCard").hidden = false;
-      $("code").textContent = code;
-      $("codeCap").textContent = t.codeCap;
-      $("copy").textContent = t.copy;
-      $("copy").className = "copy";
-      $("reward").textContent = t.reward;
-      $("stepsCard").hidden = false;
-      $("stepsCap").textContent = t.stepsCap;
-      var steps = $("steps");
-      while (steps.firstChild) steps.removeChild(steps.firstChild);
-      t.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; steps.appendChild(li); });
+    var els = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-t");
+      if (k === "lead" && !code) k = "leadNoCode";
+      els[i].textContent = t[k];
     }
+    if (code) {
+      var box = $("code");
+      if (!box.getAttribute("data-built")) { box.setAttribute("data-built", "1"); window.drawCode(box, code); }
+      box.setAttribute("aria-label", code);
+      $("copy").className = $("copy").className.replace(/\s*done/, "");
+    }
+    var nc = document.querySelectorAll("[data-needs-code]");
+    for (var j = 0; j < nc.length; j++) nc[j].hidden = !code;
   }
 
   // the store of this device first and highlighted; the other one stays visible (desktop: Google Play first, nothing highlighted)
   var stores = $("stores");
   var first = isIOS ? $("appstore") : $("play");
-  if (isIOS || isAndroid) first.className = "btn store main";
+  if (isIOS || isAndroid) first.className += " main";
   stores.insertBefore(first, stores.firstChild);
 
   function copyCode() {
     var done = function () {
       var b = $("copy");
       b.textContent = TEXT[lang].copied;
-      b.className = "copy done";
-      setTimeout(function () { b.textContent = TEXT[lang].copy; b.className = "copy"; }, 1800);
+      b.className += " done";
+      setTimeout(function () { b.textContent = TEXT[lang].copy; b.className = b.className.replace(/\s*done/, ""); }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(done, fallback);
@@ -143,13 +232,15 @@
     }
   }
 
-  $("copy").addEventListener("click", copyCode);
+  if (code) $("copy").addEventListener("click", copyCode);
   var sw = $("langSwitch");
   var flip = function () { lang = lang === "tr" ? "en" : "tr"; render(); };
   sw.addEventListener("click", flip);
   sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
   render();
+  if (window.afterRender) window.afterRender(code);
 })();
+
 </script>
 <noscript><p>Google Play: https://play.google.com/store/apps/details?id=com.pofito.tileriff<br>App Store: https://apps.apple.com/app/id6847865570</p></noscript>
 </body>
