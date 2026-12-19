@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#171B22">
+<title>Sumshot — Davet / Invite</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sumshot">
+<meta property="og:title" content="Sumshot — Davet / Invite">
+<meta property="og:description" content="Karoya dokun, uçsun, birleşsin. / Tap, fly, merge.">
+<meta property="og:image" content="https://pofitostudio.com/media/sumshot/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --ink: #F4F7FA; --ink2: #9AA4B2; --bg1: #171B22; --bg2: #262D37; --card: #1F252E; --edge: #343C48;
+  --amber: #FFB547; --amber-top: #FFC66E; --amber-edge: #C98414; --dark: #151719;
+}
+html { -webkit-text-size-adjust: 100%; background: var(--bg1); }
+body { margin: 0; font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.45; color: var(--ink); background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%) fixed; text-align: center; overflow-x: hidden; min-height: 100vh; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+/* tiles: amber-led palette */
+.t { width: var(--s, 56px); height: var(--s, 56px); border-radius: 18%; display: grid; place-items: center; flex: none;
+  font-weight: 800; font-size: calc(var(--s, 56px) * .5); line-height: 1; color: var(--dark); font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, var(--l) 0%, var(--c) 78%);
+  box-shadow: 0 calc(var(--s, 56px) * .08) 0 var(--d), 0 calc(var(--s, 56px) * .16) calc(var(--s, 56px) * .2) rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .3); }
+.v2 { --c: #FFB547; --l: #FFD08A; --d: #B87812; }
+.v4 { --c: #FF9A47; --l: #FFB77E; --d: #B35A15; }
+.v8 { --c: #F4F7FA; --l: #FFFFFF; --d: #8E98A6; }
+.v16 { --c: #7ED0C0; --l: #A6E4D7; --d: #3F8D7F; }
+.v32 { --c: #8FB4FF; --l: #B4CDFF; --d: #4A6FB8; }
+.v64 { --c: #C9A6FF; --l: #DEC8FF; --d: #7E5BB8; }
+.btn, button.copy { display: block; width: 100%; font: inherit; font-weight: 700; font-size: 1.04rem; border-radius: 16px; padding: 14px 14px; margin: 0; text-decoration: none; cursor: pointer; text-align: center; transition: transform .08s, box-shadow .08s; }
+.btn { background: var(--bg2); color: var(--ink); border: 2px solid var(--edge); box-shadow: 0 4px 0 #0F1217; }
+.btn.hot { background: linear-gradient(180deg, var(--amber-top), var(--amber)); color: var(--dark); border-color: var(--amber-edge); box-shadow: 0 5px 0 var(--amber-edge), 0 10px 18px rgba(255, 181, 71, .25); }
+.btn:active, button.copy:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.stores { display: grid; gap: 14px; }
+.lang { margin: 22px 0 0; font-size: .85rem; }
+.lang a { color: var(--amber); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 8px; display: inline-block; }
+button.copy { background: var(--bg2); color: var(--ink); border: 2px solid var(--edge); box-shadow: 0 4px 0 #0F1217; font-size: 1rem; }
+button.copy.done { border-color: var(--amber); color: var(--amber); }
+.cap { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--ink2); margin: 0 0 10px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.hero { position: relative; overflow: hidden; padding: 22px 18px 0; border-radius: 0 0 34px 34px;
+  background: radial-gradient(80% 50% at 80% 10%, rgba(255, 181, 71, .14), transparent 60%), linear-gradient(180deg, #171B22 0%, #20262F 100%); border-bottom: 1px solid var(--edge); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 3px 0 rgba(0, 0, 0, .4); }
+.brand b { font-size: 1.4rem; letter-spacing: .01em; }
+.brand b span { color: var(--amber); }
+.lead { margin: 14px 0 0; font-size: 1rem; color: var(--ink2); }
+.how { margin: 16px auto 0; max-width: 340px; font-size: .95rem; color: var(--ink); }
+.eq { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 0; --s: 52px; font-weight: 700; color: var(--ink2); font-size: 1.4rem; }
+.eq .t:first-child { animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%,100% { transform: translateX(0) } 50% { transform: translateX(6px) } }
+.phoneBox { position: relative; width: min(190px, 52vw); margin: 22px auto 0; }
+.phone { position: relative; width: 100%; aspect-ratio: 580 / 640; overflow: hidden; border-radius: 28px 28px 0 0; background: var(--bg1); box-shadow: 0 -4px 30px rgba(0, 0, 0, .35); }
+.phone img { position: absolute; width: 144.83%; left: -22.41%; top: -49.2%; max-width: none; height: auto; display: block; }
+.phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(180deg, transparent, rgba(32, 38, 47, .98)); }
+.main { max-width: 440px; margin: 0 auto; padding: 0 18px 40px; }
+.codeCard { position: relative; margin-top: -26px; background: var(--card); border: 1px solid var(--edge); border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 7px 0 #12161C, 0 16px 26px rgba(0, 0, 0, .4); }
+.codeRow { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; }
+#code { flex: 1; display: flex; justify-content: center; gap: 6px; user-select: all; }
+#code .t { --s: min(48px, calc((100vw - 36px - 32px - 30px) / 6)); opacity: 0; animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(-22px) scale(.6) } 100% { opacity: 1; transform: none } }
+.reward { margin: 14px 0 0; font-size: .9rem; color: var(--ink2); }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 24px; padding: 18px 16px 20px; box-shadow: 0 7px 0 #12161C; margin-top: 22px; }
+.steps { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+.steps li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.steps li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(180deg, var(--amber-top), var(--amber)); box-shadow: 0 3px 0 var(--amber-edge); color: var(--dark); }
+@media (prefers-reduced-motion: reduce) { .eq .t, #code .t { animation: none !important; } #code .t { opacity: 1; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="brand"><img src="/media/sumshot/icon.webp" width="44" height="44" alt=""><b>Sum<span>shot</span></b></div>
+  <p class="lead" data-t="lead">Bir arkadaşın seni oyuna davet etti.</p>
+  <p class="how" data-t="how">Karoya dokun, okun yönünde uçar; aynı sayıya çarparsa birleşir. Hedef sayıyı yap.</p>
+  <div class="eq" aria-hidden="true"><div class="t v4">4</div><span>→</span><div class="t v4">4</div><span>=</span><div class="t v8">8</div></div>
+  <div class="phoneBox" aria-hidden="true">
+    <div class="phone"><img src="/media/sumshot/kare-1.webp" width="840" height="1120" alt=""></div>
+  </div>
+</section>
+
+<div class="main">
+  <div class="codeCard" data-needs-code hidden>
+    <p class="cap" data-t="codeCap">Davet kodun</p>
+    <div class="codeRow"><div id="code" role="text"></div></div>
+    <button type="button" class="copy" id="copy" data-t="copy">Kodu kopyala</button>
+    <p class="reward" data-t="reward">Oyunda 20. bölümü bitirince ikinize de 2 Çekiç + 1 İpucu.</p>
+  </div>
+
+  <div class="card">
+    <p class="cap" data-t="getCap">Oyunu indir</p>
+    <div class="stores" id="stores">
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.sumshot.game" rel="noopener" data-t="play">Google Play'den indir</a>
+      <a class="btn" id="appstore" href="https://apps.apple.com/app/id6848574175" rel="noopener" data-t="appstore">App Store'dan indir</a>
+    </div>
+  </div>
+
+  <div class="card" data-needs-code hidden>
+    <p class="cap" data-t="stepsCap">Kodu nasıl girerim?</p>
+    <ol class="steps"><li><b>1</b><span data-t="s1">Oyunu aç</span></li><li><b>2</b><span data-t="s2">Profil</span></li><li><b>3</b><span data-t="s3">Davet kodu gir</span></li></ol>
+  </div>
+  <p class="lang"><a id="langSwitch" role="button" tabindex="0">English</a></p>
+</div>
+<script>
+window.drawCode = function (box, code) {
+  var cls = ["v2", "v4", "v8", "v16", "v32", "v64"];
+  for (var i = 0; i < code.length; i++) {
+    var d = document.createElement("div");
+    d.className = "t " + cls[(code.charCodeAt(i) + i) % 6];
+    d.style.animationDelay = (0.15 + i * 0.09) + "s";
+    d.textContent = code.charAt(i);
+    d.setAttribute("aria-hidden", "true");
+    box.appendChild(d);
+  }
+};
+(function () {
+  var TEXT = {
+    tr: {
+      lang: "tr", sw: "English", title: "Sumshot — Davet",
+      lead: "Bir arkadaşın seni oyuna davet etti.", leadNoCode: "Sumshot'ı indir ve oyna.",
+      how: "Karoya dokun, okun yönünde uçar; aynı sayıya çarparsa birleşir. Hedef sayıyı yap.",
+      codeCap: "Davet kodun", copy: "Kodu kopyala", copied: "Kopyalandı", reward: "Oyunda 20. bölümü bitirince ikinize de 2\u00a0Çekiç + 1\u00a0İpucu.",
+      getCap: "Oyunu indir", stepsCap: "Kodu nasıl girerim?", s1: "Oyunu aç", s2: "Profil", s3: "Davet kodu gir",
+      play: "Google Play'den indir", appstore: "App Store'dan indir"
+    },
+    en: {
+      lang: "en", sw: "Türkçe", title: "Sumshot — Invite",
+      lead: "A friend invited you to play.", leadNoCode: "Download Sumshot and play.",
+      how: "Tap a tile and it flies the way its arrow points; hit the same number and they merge. Make the target number.",
+      codeCap: "Your invite code", copy: "Copy code", copied: "Copied", reward: "When you complete level 20 in the game, you both get 2\u00a0Hammers + 1\u00a0Hint.",
+      getCap: "Get the game", stepsCap: "How do I enter the code?", s1: "Open the game", s2: "Profile", s3: "Enter invite code",
+      play: "Get it on Google Play", appstore: "Download on the App Store"
+    }
+  };
+  var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var raw = (new URLSearchParams(location.search).get("c") || "").replace(/[\s-]/g, "").toUpperCase();
+  var code = CODE_RE.test(raw) ? raw : "";
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var qlang = new URLSearchParams(location.search).get("lang");
+  var lang = qlang === "en" || qlang === "tr" ? qlang : (((navigator.language || "en").toLowerCase().indexOf("tr") === 0) ? "tr" : "en");
+
+  document.body.className += code ? " has-code" : " no-code";
+
+  function render() {
+    var t = TEXT[lang];
+    document.documentElement.lang = t.lang;
+    document.title = t.title;
+    $("langSwitch").textContent = t.sw;
+    var els = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-t");
+      if (k === "lead" && !code) k = "leadNoCode";
+      els[i].textContent = t[k];
+    }
+    if (code) {
+      var box = $("code");
+      if (!box.getAttribute("data-built")) { box.setAttribute("data-built", "1"); window.drawCode(box, code); }
+      box.setAttribute("aria-label", code);
+      $("copy").className = $("copy").className.replace(/\s*done/, "");
+    }
+    var nc = document.querySelectorAll("[data-needs-code]");
+    for (var j = 0; j < nc.length; j++) nc[j].hidden = !code;
+  }
+
+  // the store of this device first and highlighted; the other one stays visible (desktop: Google Play first, nothing highlighted)
+  var stores = $("stores");
+  var first = isIOS ? $("appstore") : $("play");
+  if (isIOS || isAndroid) first.className += " hot";
+  stores.insertBefore(first, stores.firstChild);
+
+  function copyCode() {
+    var done = function () {
+      var b = $("copy");
+      b.textContent = TEXT[lang].copied;
+      b.className += " done";
+      setTimeout(function () { b.textContent = TEXT[lang].copy; b.className = b.className.replace(/\s*done/, ""); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) { /* the code is big and selectable anyway */ }
+      document.body.removeChild(ta);
+    }
+  }
+
+  if (code) $("copy").addEventListener("click", copyCode);
+  var sw = $("langSwitch");
+  var flip = function () { lang = lang === "tr" ? "en" : "tr"; render(); };
+  sw.addEventListener("click", flip);
+  sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+  render();
+})();
+</script>
+<noscript><p>Google Play: https://play.google.com/store/apps/details?id=com.sumshot.game<br>App Store: https://apps.apple.com/app/id6848574175</p></noscript>
+</body>
+</html>
