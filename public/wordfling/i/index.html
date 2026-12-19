@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E6F6EE">
+<title>Wordfling — Davet / Invite</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wordfling">
+<meta property="og:title" content="Wordfling — Davet / Invite">
+<meta property="og:description" content="Harfe dokun, uçsun, kelimeyi kur. / Tap a letter, fling it, build the word.">
+<meta property="og:image" content="https://pofitostudio.com/media/wordfling/davet-poster.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/wordfling/davet-ikon.webp">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  /* Mırıl Kafe: light mint, white cards, pink letter tiles, teal action */
+  --ink: #3A2A2E; --ink2: #5E4C51; --bg1: #E6F6EE; --bg2: #CFE9DD; --card: #F6FFFB; --edge: #BFDCCF;
+  --teal: #14665D; --teal-top: #1C7A6F; --teal-edge: #0C463F; --rose: #AB2949;
+  --tile: #FCE5EB; --tile-top: #FFF2F5; --tile-edge: #D9A9B6;
+}
+html { -webkit-text-size-adjust: 100%; background: var(--bg1); }
+body { margin: 0; font-family: "Nunito", "Baloo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.45; color: var(--ink); background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%) fixed; text-align: center; overflow-x: hidden; min-height: 100vh; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+/* letter tile, as in the game */
+.t { width: var(--s, 56px); height: var(--s, 56px); border-radius: 22%; display: grid; place-items: center; flex: none; position: relative;
+  font-weight: 800; font-size: calc(var(--s, 56px) * .5); line-height: 1; color: var(--ink);
+  background: linear-gradient(180deg, var(--tile-top) 0%, var(--tile) 80%);
+  box-shadow: 0 calc(var(--s, 56px) * .08) 0 var(--tile-edge), 0 calc(var(--s, 56px) * .14) calc(var(--s, 56px) * .2) rgba(58, 42, 46, .16), inset 0 2px 0 rgba(255, 255, 255, .8); }
+.t i { position: absolute; font-style: normal; color: var(--rose); font-size: calc(var(--s, 56px) * .3); right: 9%; top: 50%; transform: translateY(-55%); }
+.slot { width: var(--s, 56px); height: var(--s, 56px); border-radius: 22%; flex: none; border: 2px solid var(--tile-edge); background: rgba(255, 255, 255, .55); }
+.btn, button.copy { display: block; width: 100%; font: inherit; font-weight: 800; font-size: 1.04rem; border-radius: 16px; padding: 14px 14px; margin: 0; text-decoration: none; cursor: pointer; text-align: center; transition: transform .08s, box-shadow .08s; }
+.btn { background: #FFFFFF; color: var(--ink); border: 2px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
+.btn.hot { background: linear-gradient(180deg, var(--teal-top), var(--teal)); color: #FFFFFF; border-color: var(--teal-edge); box-shadow: 0 5px 0 var(--teal-edge), 0 10px 18px rgba(20, 102, 93, .25); }
+.btn:active, button.copy:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+.stores { display: grid; gap: 14px; }
+.note { margin: 12px 0 0; font-size: .85rem; color: var(--ink2); }
+.lang { margin: 22px 0 0; font-size: .9rem; }
+.lang a { color: var(--teal); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 8px; display: inline-block; }
+button.copy { background: linear-gradient(180deg, var(--teal-top), var(--teal)); color: #FFFFFF; border: 2px solid var(--teal-edge); box-shadow: 0 5px 0 var(--teal-edge); font-size: 1rem; }
+button.copy.done { background: #FFFFFF; color: var(--teal); }
+.cap { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--ink2); margin: 0 0 10px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.hero { position: relative; overflow: hidden; padding: 22px 18px 0; border-radius: 0 0 34px 34px;
+  background: radial-gradient(80% 50% at 85% 8%, rgba(252, 229, 235, .9), transparent 60%), linear-gradient(180deg, #EEFAF4 0%, #DDF1E7 100%); border-bottom: 1px solid var(--edge); }
+.brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 3px 0 rgba(58, 42, 46, .2); }
+.brand b { font-size: 1.45rem; letter-spacing: .01em; font-weight: 800; }
+.brand b span { color: var(--rose); }
+.lead { margin: 14px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.how { margin: 8px auto 0; max-width: 340px; font-size: .95rem; color: var(--ink2); }
+.demo { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 0; --s: 44px; }
+.demo .fly { margin-right: 14px; animation: fling 2.6s ease-in-out infinite; }
+@keyframes fling { 0%, 25% { transform: translateX(0) } 55%, 100% { transform: translateX(10px) } }
+.phoneBox { position: relative; width: min(250px, 64vw); margin: 22px auto 0; }
+.phone { position: relative; width: 100%; aspect-ratio: 540 / 795; overflow: hidden; border-radius: 22px 22px 0 0; background: var(--bg1); border: 1px solid var(--edge); border-bottom: 0; box-shadow: 0 -4px 30px rgba(20, 102, 93, .16); }
+.phone img { position: absolute; width: 100%; left: 0; top: 0; max-width: none; height: auto; display: block; }
+.phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14%; background: linear-gradient(180deg, transparent, rgba(221, 241, 231, .98)); }
+.cat { position: absolute; width: 92px; height: auto; right: -54px; bottom: 34px; filter: drop-shadow(0 4px 6px rgba(58, 42, 46, .18)); }
+.main { max-width: 440px; margin: 0 auto; padding: 0 18px 40px; }
+.codeCard { position: relative; margin-top: -26px; background: var(--card); border: 1px solid var(--edge); border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 7px 0 var(--edge), 0 16px 26px rgba(20, 102, 93, .14); }
+.codeRow { display: flex; align-items: center; gap: 10px; margin: 2px 0 16px; }
+#code { flex: 1; display: flex; justify-content: center; gap: 6px; user-select: all; }
+#code .t { --s: min(48px, calc((100vw - 36px - 32px - 30px) / 6)); opacity: 0; animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translateY(-22px) scale(.6) } 100% { opacity: 1; transform: none } }
+.reward { margin: 14px 0 0; font-size: .92rem; color: var(--ink); }
+.reward b { color: var(--rose); }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 24px; padding: 18px 16px 20px; box-shadow: 0 7px 0 var(--edge); margin-top: 22px; }
+.steps { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+.steps li { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.steps li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(180deg, var(--tile-top), var(--tile)); box-shadow: 0 3px 0 var(--tile-edge); color: var(--rose); }
+@media (max-width: 370px) { .cat { display: none; } }
+@media (prefers-reduced-motion: reduce) { .demo .fly, #code .t { animation: none !important; } #code .t { opacity: 1; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="brand"><img src="/media/wordfling/davet-ikon.webp" width="44" height="44" alt=""><b>Word<span>fling</span></b></div>
+  <p class="lead" data-t="lead">Bir arkadaşın seni oyuna davet etti.</p>
+  <p class="how" data-t="how">Harfe dokun; okun yönünde uçar ve kelimedeki yerine oturur. Kelimeyi tamamla.</p>
+  <div class="demo" aria-hidden="true"><div class="t fly">D<i>›</i></div><div class="t">K</div><div class="t">E</div><div class="slot"></div><div class="t">İ</div></div>
+  <div class="phoneBox" aria-hidden="true">
+    <div class="phone"><img src="/media/wordfling/davet-oyun.webp" width="540" height="795" alt=""></div>
+    <img class="cat" src="/media/wordfling/davet-kopuk.webp" width="240" height="240" alt="">
+  </div>
+</section>
+
+<div class="main">
+  <div class="codeCard" data-needs-code hidden>
+    <p class="cap" data-t="codeCap">Davet kodun</p>
+    <div class="codeRow"><div id="code" role="text"></div></div>
+    <button type="button" class="copy" id="copy" data-t="copy">Kodu kopyala</button>
+    <p class="reward" data-t="reward">Arkadaşın 20 bölümü bitirince ikiniz de 3 Harf Aç ipucu kazanırsınız.</p>
+  </div>
+
+  <div class="card">
+    <p class="cap" data-t="getCap">Oyunu indir</p>
+    <div class="stores" id="stores">
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.wordfling.game" rel="noopener" data-t="play">Google Play'den indir</a>
+      <a class="btn" id="appstore" href="https://testflight.apple.com/join/WQ9PSrhZ" rel="noopener" data-t="appstore">iPhone (TestFlight beta)</a>
+    </div>
+    <p class="note" data-t="tfNote">iPhone'da önce App Store'dan Apple'ın TestFlight uygulamasını kur.</p>
+  </div>
+
+  <div class="card" data-needs-code hidden>
+    <p class="cap" data-t="stepsCap">Kodu nasıl girerim?</p>
+    <ol class="steps"><li><b>1</b><span data-t="s1">Oyunu aç</span></li><li><b>2</b><span data-t="s2">Ana ekranda Dostlar</span></li><li><b>3</b><span data-t="s3">Davet kodu gir</span></li></ol>
+  </div>
+  <p class="lang"><a id="langSwitch" role="button" tabindex="0">English</a></p>
+</div>
+<script>
+window.drawCode = function (box, code) {
+  for (var i = 0; i < code.length; i++) {
+    var d = document.createElement("div");
+    d.className = "t";
+    d.style.animationDelay = (0.15 + i * 0.09) + "s";
+    d.textContent = code.charAt(i);
+    d.setAttribute("aria-hidden", "true");
+    box.appendChild(d);
+  }
+};
+(function () {
+  var TEXT = {
+    tr: {
+      lang: "tr", sw: "English", title: "Wordfling — Davet",
+      lead: "Bir arkadaşın seni oyuna davet etti.", leadNoCode: "Wordfling'i indir ve oyna.",
+      how: "Harfe dokun; okun yönünde uçar ve kelimedeki yerine oturur. Kelimeyi tamamla.",
+      codeCap: "Davet kodun", copy: "Kodu kopyala", copied: "Kopyalandı",
+      reward: "Arkadaşın 20 bölümü bitirince ikiniz de 3\u00a0Harf\u00a0Aç ipucu kazanırsınız.",
+      getCap: "Oyunu indir", stepsCap: "Kodu nasıl girerim?", s1: "Oyunu aç", s2: "Ana ekranda Dostlar", s3: "Davet kodu gir",
+      play: "Google Play'den indir", appstore: "iPhone (TestFlight beta)",
+      tfNote: "iPhone'da önce App Store'dan Apple'ın TestFlight uygulamasını kur."
+    },
+    en: {
+      lang: "en", sw: "Türkçe", title: "Wordfling — Invite",
+      lead: "A friend invited you to play.", leadNoCode: "Download Wordfling and play.",
+      how: "Tap a letter; it flies the way its arrow points and lands in the word. Complete the word.",
+      codeCap: "Your invite code", copy: "Copy code", copied: "Copied",
+      reward: "When your friend completes 20 levels, you both get 3\u00a0Reveal\u00a0Letter hints.",
+      getCap: "Get the game", stepsCap: "How do I enter the code?", s1: "Open the game", s2: "Friends on the home screen", s3: "Enter invite code",
+      play: "Get it on Google Play", appstore: "iPhone (TestFlight beta)",
+      tfNote: "On iPhone, first install Apple's TestFlight app from the App Store."
+    }
+  };
+  var CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var raw = (new URLSearchParams(location.search).get("c") || "").replace(/[\s-]/g, "").toUpperCase();
+  var code = CODE_RE.test(raw) ? raw : "";
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var qlang = new URLSearchParams(location.search).get("lang");
+  var lang = qlang === "en" || qlang === "tr" ? qlang : (((navigator.language || "en").toLowerCase().indexOf("tr") === 0) ? "tr" : "en");
+
+  document.body.className += code ? " has-code" : " no-code";
+
+  function render() {
+    var t = TEXT[lang];
+    document.documentElement.lang = t.lang;
+    document.title = t.title;
+    $("langSwitch").textContent = t.sw;
+    var els = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-t");
+      if (k === "lead" && !code) k = "leadNoCode";
+      els[i].textContent = t[k];
+    }
+    if (code) {
+      var box = $("code");
+      if (!box.getAttribute("data-built")) { box.setAttribute("data-built", "1"); window.drawCode(box, code); }
+      box.setAttribute("aria-label", code);
+      $("copy").className = $("copy").className.replace(/\s*done/, "");
+    }
+    var nc = document.querySelectorAll("[data-needs-code]");
+    for (var j = 0; j < nc.length; j++) nc[j].hidden = !code;
+  }
+
+  // the store of this device first and highlighted; the other one stays visible (desktop: Google Play first, nothing highlighted)
+  var stores = $("stores");
+  var first = isIOS ? $("appstore") : $("play");
+  if (isIOS || isAndroid) first.className += " hot";
+  stores.insertBefore(first, stores.firstChild);
+
+  function copyCode() {
+    var done = function () {
+      var b = $("copy");
+      b.textContent = TEXT[lang].copied;
+      b.className += " done";
+      setTimeout(function () { b.textContent = TEXT[lang].copy; b.className = b.className.replace(/\s*done/, ""); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) { /* the code is big and selectable anyway */ }
+      document.body.removeChild(ta);
+    }
+  }
+
+  if (code) $("copy").addEventListener("click", copyCode);
+  var sw = $("langSwitch");
+  var flip = function () { lang = lang === "tr" ? "en" : "tr"; render(); };
+  sw.addEventListener("click", flip);
+  sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+  render();
+})();
+</script>
+<noscript><p>Google Play: https://play.google.com/store/apps/details?id=com.wordfling.game<br>iPhone (TestFlight beta): https://testflight.apple.com/join/WQ9PSrhZ</p></noscript>
+</body>
+</html>
