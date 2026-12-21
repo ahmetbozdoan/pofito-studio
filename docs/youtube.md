@@ -200,3 +200,13 @@ TileRiff, merge number puzzle, number puzzle, merge game, 2048, chain merge, arr
 - Başlık: `Sumshot: Number Merge Puzzle like 2048 | Tap, fly, merge`
 - Açıklamada 2048 sevenlere çağrı ve https://pofitostudio.com/en/games-like-2048/ bağlantısı var.
 - Etiketler: `Sumshot, 2048, games like 2048, 2048 puzzle, number merge puzzle, merge game, number puzzle, arrow puzzle, tile puzzle, brain game, logic puzzle, offline puzzle, android puzzle game, Pofito Studio`
+
+## Yol Durumu tanıtımları (dikey, 2026-12-21)
+
+Kaynak: `video-uretim/yol-durumu-cinetic/cikti/yol-durumu-v2-dikey*.mp4`; YouTube için 10 MB altına yeniden kodlandı (`art-src/video-out/yol/yt*.mp4`, depoda değil). Üçü de "yapay zekâ kullanıldı" (gerçekçi kişi) olarak işaretli.
+
+- EN, herkese açık: https://www.youtube.com/shorts/XIGH0VFE77Y · `Road Status: Traffic Alert | Is the road clear? Find out as you get in`
+- TR, liste dışı: https://www.youtube.com/shorts/qenqkVdcnZU · `Yol Durumu: Trafik Uyarısı | Yol açık mı? Binince öğren`
+- DE, liste dışı: https://www.youtube.com/shorts/P95Q7eZwe1c · `Straßenstatus: Staumelder | Ist die Straße frei? Beim Einsteigen wissen`
+
+Site her dilde kendi videosunu gösterir (`AppText.video`).

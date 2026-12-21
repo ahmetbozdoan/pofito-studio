@@ -254,7 +254,8 @@ export const de: Content = {
       summary: 'Beim Einsteigen prüft die App den Verkehr auf deiner täglichen Strecke und sagt es laut an. Kein Blick aufs Display nötig.',
       body: 'Sobald du ins Auto steigst, prüft die App den Verkehr auf deiner täglichen Strecke und sagt es laut: „Straße frei.“ oder „Stau.“ Du musst die App nicht öffnen und nicht aufs Display schauen.',
       facts: ['Du wählst die Strecke, die du jeden Tag fährst', 'Getrennte Zeiten für Hin- und Rückfahrt', 'Verfolgt dich nicht; kein Konto, keine Werbung'],
-      videoTitle: 'Yol Durumu: ein „Straße frei“-Schild und der Name der App',
+      videoTitle: 'Straßenstatus-Trailer: beim Einsteigen hören, ob die Straße frei ist',
+      video: 'P95Q7eZwe1c',
       stills: [
         ['Ohne aufs Display zu schauen', 'Steig ins Auto, und dein Handy sagt dir, wie die Straße ist.'],
         ['Deine eigene Strecke', 'Geprüft wird die Strecke, die du wirklich fährst, nicht bloß die schnellste.'],

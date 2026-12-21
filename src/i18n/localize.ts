@@ -10,6 +10,8 @@ export type AppText = {
   body: string;
   facts: string[];
   videoTitle: string;
+  /** Bu dilde ayrı bir YouTube videosu varsa kimliği; yoksa Türkçe kayıttaki video. */
+  video?: string;
   /** actions sırasıyla düğme yazıları. */
   actions?: string[];
   note?: string;
@@ -37,6 +39,7 @@ export function localizeApps(texts: Record<string, AppText>): App[] {
       body: t.body,
       facts: t.facts,
       videoTitle: t.videoTitle,
+      video: t.video ?? app.video,
       actions: app.actions.map((a, i) => ({...a, label: t.actions?.[i] ?? a.label})),
       note: app.note && t.note,
       join: app.join && t.join && {title: t.join.title, body: t.join.body, steps: app.join.steps.map((s, i) => ({...s, label: t.join!.steps[i][0], hint: t.join!.steps[i][1]}))},

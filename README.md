@@ -236,7 +236,7 @@ Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle s�
 - Sabah ve akşam yolculukları için ayrı saatler
 - Seni takip etmez; hesap yok, reklam yok
 
-<img src="public/media/yol/poster.jpg" width="640" alt="Yol Durumu: Yol açık tabelası ve uygulamanın adı">
+[![Yol Durumu tanıtım videosu](public/media/yol/poster.jpg)](https://www.youtube.com/shorts/qenqkVdcnZU)
 
 | Ekrana bakmadan | Kendi yolun | Kadın ya da erkek sesi |
 |---|---|---|

@@ -485,7 +485,9 @@ export const apps: App[] = [
     facts: ['Her gün gittiğin yolu sen seçersin', 'Sabah ve akşam yolculukları için ayrı saatler', 'Seni takip etmez; hesap yok, reklam yok'],
     icon: '/media/yol/icon.webp',
     poster: '/media/yol/poster.jpg',
-    videoTitle: 'Yol Durumu: “Yol açık” tabelası ve uygulamanın adı',
+    videoTitle: 'Yol Durumu tanıtım videosu: arabaya binince yol açık mı, sesle öğren',
+    video: 'qenqkVdcnZU',
+    videoDate: '2026-12-21',
     actions: [],
     stills: [
       {image: '/media/yol/kare-1.webp', title: 'Ekrana bakmadan', body: 'Arabaya binince yolun durumunu telefon söyler.'},

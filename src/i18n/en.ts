@@ -254,7 +254,8 @@ export const en: Content = {
       summary: 'When you get in the car, it checks traffic on your daily route and tells you out loud. No need to look at the screen.',
       body: 'The moment you get in the car, it checks the traffic on the route you drive every day and says it out loud: “Road clear.” or “Traffic ahead.” No need to open the app or look at the screen.',
       facts: ['You choose the route you drive every day', 'Separate times for morning and evening trips', 'Doesn’t track you; no account, no ads'],
-      videoTitle: 'Yol Durumu: a “road clear” sign and the app’s name',
+      videoTitle: 'Road Status trailer: hear whether the road is clear as you get in the car',
+      video: 'XIGH0VFE77Y',
       stills: [
         ['Eyes off the screen', 'Get in the car and your phone tells you how the road is.'],
         ['Your own route', 'It checks the road you actually drive, not just the fastest one.'],
