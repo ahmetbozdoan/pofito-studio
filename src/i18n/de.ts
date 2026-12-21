@@ -186,7 +186,7 @@ export const de: Content = {
     tileriff: {
       name: 'TileRiff: Merge Number Puzzle',
       category: 'Zahlen-Merge-Rätsel',
-      kind: 'Spiel · ANDROID',
+      kind: 'Spiel · ANDROID und iPHONE',
       tagline: 'Ein Tipp, eine Kettenreaktion.',
       summary: 'Plättchen landen im Regal, gleiche Zahlen verschmelzen in Ketten: Aus 32 16 8 4 plus 4 wird 64. 200 Level, ohne Werbung.',
       body: 'Tippe auf ein Plättchen, und es fliegt in Pfeilrichtung. Ist der Weg frei, verlässt es das Brett und landet rechts im Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter: Aus 32 16 8 4 und noch einer 4 wird in einem Zug 64. Räume das Brett, bevor das Regal voll ist. Kettenreaktionen für 2048-Fans. Das Spiel ist auf Türkisch und Englisch.',
@@ -351,7 +351,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen zehn Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
+          body: ['Zurzeit stehen zehn Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS und TileRiff gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
@@ -367,8 +367,8 @@ export const de: Content = {
       title: 'Spiele wie 2048: Zahlen-Merge-Rätsel',
       eyebrow: 'Für 2048-Fans',
       heading: 'Du mochtest 2048? Dann gefallen dir diese auch.',
-      lead: 'Sumshot und TileRiff sind zwei kostenlose Android-Zahlenrätsel, die den Spaß von 2048, gleiche Zahlen verschmelzen und wachsen lassen, mit einer neuen Regel verbinden.',
-      description: 'Suchst du Spiele wie 2048? Sumshot und TileRiff sind kostenlose Android-Zahlenrätsel für 2048-Fans.',
+      lead: 'Sumshot und TileRiff sind zwei kostenlose Zahlenrätsel, die den Spaß von 2048, gleiche Zahlen verschmelzen und wachsen lassen, mit einer neuen Regel verbinden.',
+      description: 'Suchst du Spiele wie 2048? Sumshot und TileRiff sind kostenlose Zahlenrätsel für 2048-Fans.',
       sections: [
         {
           heading: 'Warum 2048-Fans sie mögen',
@@ -401,11 +401,11 @@ export const de: Content = {
         {
           heading: 'Häufige Fragen',
           faq: [
-            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Android-Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. Sie sind gerade im geschlossenen Test bei Google Play; du installierst sie in zwei Schritten über die jeweilige Spielseite.'},
+            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. TileRiff ist fürs iPhone im App Store erschienen. Auf Android sind beide gerade im geschlossenen Test bei Google Play; du installierst sie in zwei Schritten über die jeweilige Spielseite.'},
             {q: 'Was ist der Unterschied zwischen Sumshot und 2048?', a: 'In 2048 schiebst du das Brett, und nach jedem Zug erscheint ein zufälliges Plättchen. In Sumshot tippst du auf ein einzelnes Plättchen, es fliegt in Pfeilrichtung und verschmilzt, wenn es dieselbe Zahl trifft. Die Level sind handgemacht.'},
             {q: 'Wie unterscheidet sich TileRiff von 2048?', a: 'In TileRiff wird im Regal verschmolzen, nicht auf dem Brett. Du schickst Plättchen nacheinander ins Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter.'},
             {q: 'Kann ich offline spielen?', a: 'Ja, beide Spiele funktionieren ohne Internet.'},
-            {q: 'Gibt es sie für das iPhone?', a: 'Noch nicht; sie sind nur für Android über Google Play erhältlich.'},
+            {q: 'Gibt es sie für das iPhone?', a: 'TileRiff ja, im App Store. Die iPhone-Version von Sumshot ist auf TestFlight im Test.'},
           ],
         },
       ],

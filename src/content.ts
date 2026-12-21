@@ -351,9 +351,9 @@ export const apps: App[] = [
     slug: 'tileriff',
     for: ['oyun', 'bulmaca'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
-    appStore: {status: 'testing', url: 'https://testflight.apple.com/join/TZASrTjD'},
+    appStore: {status: 'live', url: 'https://apps.apple.com/app/id6847865570'},
     name: 'TileRiff: Sayı Birleştirme',
-    kind: 'Oyun · ANDROID',
+    kind: 'Oyun · ANDROID ve iPHONE',
     tagline: 'Tek dokunuş, zincirleme birleşme.',
     summary: 'Karolar rafa iner, eşit sayılar zincirleme birleşir: 32 16 8 4 rafına bir 4 gelirse 64. 200 bölüm, reklamsız.',
     body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın. 2048 sevenler için zincirleme birleşme.',
@@ -627,7 +627,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte.'],
+        body: ['Şu an rafımızda on uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS ve TileRiff iPhone’da App Store’da da var.'],
         apps: true,
       },
       {
@@ -645,8 +645,8 @@ export const info: Info[] = [
     title: '2048 Gibi Oyunlar: Sayı Birleştirme Bulmacaları',
     eyebrow: '2048 sevenlere',
     heading: '2048’i sevdiysen bunları da seveceksin.',
-    lead: 'Sumshot ve TileRiff, 2048’deki “aynı sayıları birleştir, büyüt” keyfini yeni bir kuralla buluşturan iki ücretsiz Android sayı bulmacası.',
-    description: '2048 gibi oyun mu arıyorsun? Sumshot ve TileRiff: sayı birleştirme sevenler için ücretsiz Android bulmacaları.',
+    lead: 'Sumshot ve TileRiff, 2048’deki “aynı sayıları birleştir, büyüt” keyfini yeni bir kuralla buluşturan iki ücretsiz sayı bulmacası.',
+    description: '2048 gibi oyun mu arıyorsun? Sumshot ve TileRiff: sayı birleştirme sevenler için ücretsiz bulmacalar.',
     sections: [
       {
         heading: 'Neden 2048 sevenlere göre?',
@@ -683,11 +683,11 @@ export const info: Info[] = [
       {
         heading: 'Sık sorulan sorular',
         faq: [
-          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz Android oyunları; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. Şu an Google Play’de kapalı testteler, oyun sayfalarındaki iki adımla indirilebilirler.'},
+          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. TileRiff iPhone’da App Store’da yayında. Android’de ikisi de Google Play’de kapalı testte; oyun sayfalarındaki iki adımla indirilebilirler.'},
           {q: 'Sumshot ile 2048 arasındaki fark ne?', a: '2048’de tahtayı kaydırırsın ve her hamlede rastgele yeni karo gelir. Sumshot’ta tek bir karoya dokunursun, karo okunun yönünde uçar ve aynı sayıya çarparsa birleşir. Bölümler el yapımıdır, hedef sayıyı doğru sırayla yaparsın.'},
           {q: 'TileRiff 2048’den nasıl ayrılıyor?', a: 'TileRiff’te birleşme tahtada değil, raftadır. Karoları sırayla rafa gönderirsin; en sağdaki iki sayı eşitse birleşir ve zincir devam eder. Amaç raf dolmadan tahtayı temizlemektir.'},
           {q: 'İnternetsiz oynanır mı?', a: 'Evet, iki oyun da internet olmadan oynanır.'},
-          {q: 'iPhone’da var mı?', a: 'Şimdilik yalnız Android’de, Google Play üzerinden.'},
+          {q: 'iPhone’da var mı?', a: 'TileRiff evet, App Store’da. Sumshot’ın iPhone sürümü TestFlight’ta testte.'},
         ],
       },
     ],

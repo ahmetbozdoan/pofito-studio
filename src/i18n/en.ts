@@ -186,7 +186,7 @@ export const en: Content = {
     tileriff: {
       name: 'TileRiff: Merge Number Puzzle',
       category: 'Merge number puzzle game',
-      kind: 'Game · ANDROID',
+      kind: 'Game · ANDROID and iPHONE',
       tagline: 'One tap, a chain reaction.',
       summary: 'Tiles land on a shelf and matching numbers chain-merge: add a 4 to 32 16 8 4 and get 64. 200 levels, no ads.',
       body: 'Tap a tile and it flies the way its arrow points. If the path is clear it leaves the board and lands on the right end of the shelf; if the two right-most numbers match they merge, and the chain keeps going: a shelf of 32 16 8 4 plus one more 4 becomes 64 in a single move. Clear the board before the shelf fills up. Chain merges for 2048 fans.',
@@ -351,7 +351,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are ten apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
+          body: ['There are ten apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS and TileRiff are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
           apps: true,
         },
         {
@@ -367,8 +367,8 @@ export const en: Content = {
       title: 'Games Like 2048: Number Merge Puzzles',
       eyebrow: 'For 2048 fans',
       heading: 'Loved 2048? You’ll love these too.',
-      lead: 'Sumshot and TileRiff are two free Android number puzzles that take the “merge matching numbers, make them grow” fun of 2048 and add a fresh rule.',
-      description: 'Looking for games like 2048? Sumshot and TileRiff are free Android number merge puzzles for 2048 fans.',
+      lead: 'Sumshot and TileRiff are two free number puzzles that take the “merge matching numbers, make them grow” fun of 2048 and add a fresh rule.',
+      description: 'Looking for games like 2048? Sumshot and TileRiff are free number merge puzzles for 2048 fans.',
       sections: [
         {
           heading: 'Why 2048 fans like them',
@@ -401,11 +401,11 @@ export const en: Content = {
         {
           heading: 'Frequently asked questions',
           faq: [
-            {q: 'Is there a free game like 2048?', a: 'Yes. Sumshot and TileRiff are free Android games, and both are played by merging matching numbers to make them grow, just like 2048. They are in closed testing on Google Play right now; install them in two steps from each game’s page.'},
+            {q: 'Is there a free game like 2048?', a: 'Yes. Sumshot and TileRiff are free games, and both are played by merging matching numbers to make them grow, just like 2048. TileRiff is out on the App Store for iPhone. On Android both are in closed testing on Google Play; install them in two steps from each game’s page.'},
             {q: 'What is the difference between Sumshot and 2048?', a: 'In 2048 you slide the board and a random tile appears after every move. In Sumshot you tap a single tile, it flies the way its arrow points and merges if it hits the same number. Levels are handcrafted, and you reach the target number by playing in the right order.'},
             {q: 'How is TileRiff different from 2048?', a: 'In TileRiff, merging happens on a shelf, not on the board. You send tiles to the shelf one by one; if the two right-most numbers match they merge and the chain continues. The goal is to clear the board before the shelf fills up.'},
             {q: 'Can I play offline?', a: 'Yes, both games work without an internet connection.'},
-            {q: 'Are they on iPhone?', a: 'Not yet; they are Android only, through Google Play.'},
+            {q: 'Are they on iPhone?', a: 'TileRiff is, on the App Store. The iPhone version of Sumshot is in testing on TestFlight.'},
           ],
         },
       ],
