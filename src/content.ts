@@ -472,11 +472,11 @@ export const apps: App[] = [
   },
   {
     id: 'yol',
-    languages: ['tr'],
+    languages: ['tr', 'en', 'de', 'es', 'fr', 'pt'],
     category: {schema: 'TravelApplication', label: 'Sesli trafik uyarısı'},
     slug: 'yol-durumu',
     for: ['surucu'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/app.yoldurumu'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=app.yoldurumu'},
     name: 'Yol Durumu: Trafik Uyarısı',
     kind: 'Uygulama · ANDROID',
     tagline: 'Yol açık mı? Binince öğren.',
@@ -487,15 +487,6 @@ export const apps: App[] = [
     poster: '/media/yol/poster.jpg',
     videoTitle: 'Yol Durumu: “Yol açık” tabelası ve uygulamanın adı',
     actions: [],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Uygulama Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/app.yoldurumu'},
-      ],
-    },
     stills: [
       {image: '/media/yol/kare-1.webp', title: 'Ekrana bakmadan', body: 'Arabaya binince yolun durumunu telefon söyler.'},
       {image: '/media/yol/kare-2.webp', title: 'Kendi yolun', body: 'En hızlısına değil, senin her gün gittiğin yola bakar.'},
