@@ -43,7 +43,7 @@ export const en: Content = {
       name: 'Pofito: English Games for Kids',
       title: 'Pofito: English Games for Kids Aged 3-8',
       category: 'English learning game for kids (ages 3-8)',
-      kind: 'Game · ANDROID',
+      kind: 'Game · ANDROID and iPHONE',
       tagline: 'English words, learned through play.',
       summary: '41 spoken English games for ages 3-8; no reading needed. A parent area shows the words your child met and 3 words to try at home.',
       body: 'Pofito, our soft felt friend, and pals Mimi, Bubu and Lala turn first English words into games. Children aged 3 to 8 tap, drag, pop balloons and build towers, hearing clear English words as they play. No reading needed: instructions are spoken.',

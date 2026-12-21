@@ -43,7 +43,7 @@ export const de: Content = {
       name: 'Pofito: English Games for Kids',
       title: 'Pofito: Englisch-Spiele für Kinder (3-8 Jahre)',
       category: 'Englisch-Lernspiel für Kinder (3-8 Jahre)',
-      kind: 'Spiel · ANDROID',
+      kind: 'Spiel · ANDROID und iPHONE',
       tagline: 'Englisch lernen, ganz nebenbei beim Spielen.',
       summary: '41 gesprochene Englisch-Spiele für 3- bis 8-Jährige, ohne Lesen. Im Elternbereich: gelernte Wörter und 3 Wörter für zu Hause.',
       body: 'Pofito, unser weicher Filzfreund, und seine Freunde Mimi, Bubu und Lala machen aus den ersten englischen Wörtern ein Spiel. Kinder von 3 bis 8 Jahren tippen, ziehen, lassen Ballons platzen und bauen Türme und hören dabei klare englische Wörter. Lesen ist nicht nötig: Anleitungen werden gesprochen. Der Elternbereich ist auf Englisch oder Türkisch.',
