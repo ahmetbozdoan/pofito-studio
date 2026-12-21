@@ -143,14 +143,23 @@ function appPages(): Plugin {
 /**
  * Instagram profilindeki bağlantı: pofitostudio.com/indir/. Google Play ya da App Store'da yayında
  * olan uygulamalar; her mağaza düğmesi doğrudan mağazaya gider (TestFlight/kapalı test burada yok).
- * Uygulamanın play/appStore durumu content.ts'te 'live' yapılınca sayfa kendiliğinden güncellenir. JavaScript yok, telefonda anında açılır.
+ * Uygulamanın play/appStore durumu content.ts'te 'live' yapılınca sayfa kendiliğinden güncellenir. Arama kutusu küçük bir dış betikle (public/indir-ara.js) çalışır; betik yoksa kutu gizli kalır, sayfa yine anında açılır.
  * Arama motorlarına kapalı (noindex) ve sitemap dışında. Play bağlantısındaki referrer,
  * indirmelerin Instagram'dan geldiğini Play Console'da (edinme raporları) gösterir.
  */
-const LINK_TEXT: Record<Lang, {title: string; lead: string; get: string; soon: string; more: string; all: string}> = {
-  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play ve App Store’da. Dokun, indir.', get: 'İndir', soon: 'Yakında', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com'},
-  en: {title: 'Get our apps', lead: 'Our apps are on Google Play and the App Store. Tap to install.', get: 'Get it on', soon: 'Coming soon', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com'},
-  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play und im App Store. Tippen und installieren.', get: 'Laden bei', soon: 'Demnächst', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com'},
+const LINK_TEXT: Record<Lang, {title: string; lead: string; get: string; soon: string; more: string; all: string; search: string; none: string}> = {
+  tr: {title: 'Uygulamalarımızı indir', lead: 'Uygulamalarımız Google Play ve App Store’da. Dokun, indir.', get: 'İndir', soon: 'Yakında', more: 'Ayrıntılar ve ekran görüntüleri', all: 'Bütün uygulamalarımız: pofitostudio.com', search: 'Uygulama ara: oyun, çocuk, sınav…', none: 'Bu aramaya uyan uygulama yok.'},
+  en: {title: 'Get our apps', lead: 'Our apps are on Google Play and the App Store. Tap to install.', get: 'Get it on', soon: 'Coming soon', more: 'Details and screenshots', all: 'All our apps: pofitostudio.com', search: 'Search apps: game, kids, exam…', none: 'No app matches this search.'},
+  de: {title: 'Unsere Apps laden', lead: 'Unsere Apps gibt es bei Google Play und im App Store. Tippen und installieren.', get: 'Laden bei', soon: 'Demnächst', more: 'Details und Screenshots', all: 'Alle unsere Apps: pofitostudio.com', search: 'Apps suchen: Spiel, Kinder, Prüfung…', none: 'Keine App passt zu dieser Suche.'},
+};
+
+/** Arama kutusu için kitle etiketleri: "sınav" yazan YKS'yi, "kids" yazan Pofito'yu bulsun. */
+const SEARCH_TAGS: Record<string, string> = {
+  cocuk: 'çocuk kids kinder child',
+  sinav: 'sınav exam prüfung ders study',
+  surucu: 'sürücü trafik araba driver traffic car verkehr auto',
+  oyun: 'oyun game spiel',
+  bulmaca: 'bulmaca puzzle rätsel',
 };
 
 /** Mağaza düğmesi simgeleri (Simple Icons yolları, currentColor). */
@@ -172,7 +181,8 @@ function linkPage(lang: Lang) {
     .map((a) => {
       const play = a.play.status === 'live' ? `${a.play.url}${a.play.url.includes('?') ? '&' : '?'}referrer=${referrer}` : '';
       const apple = a.appStore?.status === 'live' ? a.appStore.url : '';
-      return `<li class="card">
+      const q = [a.name, a.summary, a.category.label, a.kind, ...a.for.map((f) => SEARCH_TAGS[f])].join(' ');
+      return `<li class="card" data-q="${esc(q)}">
         <img src="${a.icon}" width="64" height="64" alt="" />
         <div class="txt">
           <h2>${esc(a.name)}</h2>
@@ -206,6 +216,7 @@ function linkPage(lang: Lang) {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <script src="/olcum.js" defer></script>
+    <script src="/indir-ara.js" defer></script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
@@ -216,6 +227,15 @@ function linkPage(lang: Lang) {
       header img{width:76px;height:76px;border-radius:20px}
       h1{font:600 1.35rem/1.2 Unbounded,"Arial Black",sans-serif;color:#fff;letter-spacing:.02em;margin-top:12px}
       header p{color:#8f88a6;margin-top:6px;font-size:.95rem}
+      .ara{position:relative;margin-bottom:16px}
+      .ara[hidden],.yok[hidden],.card[hidden],.ara button[hidden]{display:none}
+      .ara svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#8f88a6;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+      .ara input{width:100%;font:inherit;font-size:1rem;color:#fff;background:#151226;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:13px 46px 13px 44px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+      .ara input::placeholder{color:#6f6987}
+      .ara input:focus{border-color:#ffc46b;box-shadow:0 0 0 4px rgba(255,196,107,.14)}
+      .ara input::-webkit-search-cancel-button{-webkit-appearance:none}
+      .ara button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#d8d2e6;font-size:1.1rem;line-height:1;cursor:pointer}
+      .yok{text-align:center;color:#8f88a6;padding:22px 0}
       ul{list-style:none;padding:0;display:grid;gap:14px}
       .card{background:#151226;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:12px 14px;align-items:start}
       .card img{border-radius:15px}
@@ -245,9 +265,15 @@ function linkPage(lang: Lang) {
         <h1>${esc(brand.name)}</h1>
         <p>${t.lead}</p>
       </header>
+      <div class="ara" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" autocomplete="off" enterkeyhint="search" />
+        <button type="button" aria-label="×" hidden>×</button>
+      </div>
       <ul>
       ${cards}
       </ul>
+      <p class="yok" hidden>${esc(t.none)}</p>
       <footer>
         <p><a href="${homePath(lang)}">${t.all}</a></p>
         <p class="langs">${switcher}</p>
