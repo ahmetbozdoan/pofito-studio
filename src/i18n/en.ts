@@ -175,6 +175,7 @@ export const en: Content = {
       body: 'Tap a letter and it flies where its arrow points. If it is next in the word, it slots in; if you need it later, it waits on the shelf or in a mug. Tap a blocked letter and it crashes, so find the right order. Play in English or Turkish.',
       facts: ['120 levels, 12 worlds', 'New rules as you go: waiting mugs, ice, locked letters', 'A cozy cat café: a dessert display and daily stamps', 'A new word every day', 'Levels play offline'],
       videoTitle: 'Wordfling trailer',
+      video: 'cdwQqOUIl6M',
       note,
       join: gameJoin('game'),
       stills: [

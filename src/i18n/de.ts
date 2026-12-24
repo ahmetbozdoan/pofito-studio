@@ -175,6 +175,7 @@ export const de: Content = {
       body: 'Tippe auf einen Buchstaben, und er fliegt in Pfeilrichtung. Ist er als Nächstes dran, rastet er im Wort ein; wird er später gebraucht, wartet er im Regal oder in einer Tasse. Tippst du auf einen blockierten Buchstaben, prallt er ab, also finde die richtige Reihenfolge. Spielbar auf Englisch und Türkisch.',
       facts: ['120 Level, 12 Welten', 'Nach und nach neue Regeln: Wartetassen, Eis, gesperrte Buchstaben', 'Ein gemütliches Katzencafé mit Dessertvitrine und Tagesstempeln', 'Jeden Tag ein neues Wort', 'Level offline spielbar'],
       videoTitle: 'Wordfling Trailer',
+      video: 'cdwQqOUIl6M',
       note,
       join: join('Das Spiel'),
       stills: [

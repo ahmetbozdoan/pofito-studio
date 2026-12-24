@@ -6,7 +6,9 @@ Kanal: https://www.youtube.com/@PofitoStudio
 - YKS Konu Takip tanıtımı: https://www.youtube.com/watch?v=uwNremHrxBc (liste dışı, 11 Ara 2026)
 - Sumshot tanıtımı (İngilizce, 0.4.0 koyu tema): https://www.youtube.com/watch?v=andNRVWL8rY (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra ile kurgulandı, kapanış "Free on App Store & Google Play")
 - Önceki Sumshot tanıtımı (0.3.0 arayüzü): https://www.youtube.com/watch?v=68Tn6k5hLcU (herkese açık bırakıldı, 10 Ara 2026; daha eski fvJ77z0NsKE eski arayüzü gösterir)
-- Wordfling tanıtımı (İngilizce, Mırıl Kafe teması): https://www.youtube.com/watch?v=EEE3c5yeuJM (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra kurguladı: AI ile üretilen hareketli eller, ekranda gerçek oynanış, dokunuşlar senkron; eski Türkçe oXrUxfUh8J0 liste dışı)
+- Wordfling oynanış videosu (İngilizce, 0.5.0 arayüzü): https://www.youtube.com/watch?v=cdwQqOUIl6M (herkese açık, 24 Ara 2026; gerçek oynanış, Play en-US + site EN/DE; kaynak `art-src/video-out/wordfling4/`)
+- Wordfling oynanış videosu (Türkçe, 0.5.0 arayüzü): https://www.youtube.com/watch?v=vCIMqK0tVyQ (liste dışı, 24 Ara 2026; Play tr-TR + site TR)
+- Önceki Wordfling tanıtımı (İngilizce, Mırıl Kafe teması): https://www.youtube.com/watch?v=EEE3c5yeuJM (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra kurguladı: AI ile üretilen hareketli eller, ekranda gerçek oynanış, dokunuşlar senkron; eski Türkçe oXrUxfUh8J0 liste dışı)
 - TileRiff tanıtımı (İngilizce, combo kurgusu): https://www.youtube.com/watch?v=n-jaFH5hESQ (herkese açık, 20 Ara 2026; Codex gpt-6.3-astra kurguladı: hızlı gerçek oynanış, art arda combolar, MEGA CHAIN ×5)
 - Önceki TileRiff tanıtımı (İngilizce): https://www.youtube.com/watch?v=UNNiRTmdMYE (herkese açık, 9 Ara 2026)
 
