@@ -2,11 +2,9 @@ import {useEffect} from 'react';
 import {AppPage} from './components/AppPage';
 import {Ask} from './components/Ask';
 import {InfoPage} from './components/InfoPage';
-import {Footer, Header} from './components/Chrome';
-import {Moonrise} from './components/Moonrise';
+import {Footer, Header, HomeHeader} from './components/Chrome';
 import {Next} from './components/Next';
-import {Rack} from './components/Rack';
-import {Reel} from './components/Reel';
+import {Wall} from './components/Wall';
 import {useReducedMotion} from './hooks/useReducedMotion';
 import {followLocationHash, startScroll} from './lib/scroll';
 
@@ -19,19 +17,21 @@ import type {PageRef} from './i18n';
  */
 export default function App({page, info = null}: {page: AppInfo | null; info?: Info | null}) {
   const reduced = useReducedMotion();
+  const home = !page && !info;
   useEffect(() => {
-    const stop = startScroll(reduced);
+    // Ana sayfa bir liste: tarayıcının kendi kaydırması, yumuşatma yok.
+    const stop = startScroll(reduced || home);
     const unfollow = followLocationHash();
     return () => {
       unfollow();
       stop();
     };
-  }, [reduced]);
+  }, [reduced, home]);
 
   const ref: PageRef = info ? {kind: 'info', key: info.key} : page ? {kind: 'app', slug: page.slug} : {kind: 'home'};
   return (
     <>
-      <Header home={!page && !info} page={ref} />
+      {home ? <HomeHeader /> : <Header page={ref} />}
       <main>
         {info ? (
           <InfoPage info={info} />
@@ -39,15 +39,13 @@ export default function App({page, info = null}: {page: AppInfo | null; info?: I
           <AppPage app={page} />
         ) : (
           <>
-            <Moonrise />
-            <Rack />
-            <Reel />
+            <Wall />
             <Ask />
           </>
         )}
-        {!info && <Next />}
+        {!info && <Next home={home} />}
       </main>
-      <Footer />
+      <Footer home={home} />
     </>
   );
 }

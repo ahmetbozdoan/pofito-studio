@@ -1,14 +1,13 @@
 import {useRef, useState} from 'react';
-import {type App, type Audience} from '../content';
+import {type App} from '../content';
 import {appPath, useContent, useLang} from '../i18n';
-import {useReveals} from '../hooks/useReveals';
 import {device} from '../lib/device';
 
 /**
  * Kartın üstüne fareyle gelince oynayan döngü videosu. Yalnız fareli cihazda ve "hareketi azalt"
  * kapalıyken; video ilk gelişte yüklenir. Dikey video kapağın ortasında telefon boyutunda açılır.
  */
-function useHoverClip(app: App) {
+export function useHoverClip(app: App) {
   const ref = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
   const can = () => !!app.clip && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,63 +86,5 @@ export function AppCard({app, compact = false}: {app: App; compact?: boolean}) {
         </div>
       </div>
     </article>
-  );
-}
-
-/** Ana sayfanın uygulama rafı: "Kim için?" seçicisi ve uygulama kartları. */
-export function Rack() {
-  const ref = useReveals<HTMLElement>();
-  const [who, setWho] = useState<'hepsi' | Audience>('hepsi');
-  const {apps, audiences, shelf} = useContent();
-  const shown = apps.filter((a) => who === 'hepsi' || a.for.includes(who));
-  return (
-    <section ref={ref} id="uygulamalar" aria-labelledby="uygulamalar-title" className="relative bg-void px-4 pt-24 pb-28 sm:px-6 md:px-[6vw] md:pt-32 md:pb-40">
-      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
-        <div>
-          <p className="font-mono text-label text-moon uppercase">{shelf.eyebrow}</p>
-          <h2 id="uygulamalar-title" className="mt-4 font-display text-display font-medium text-white">
-            {shelf.heading}
-          </h2>
-          <p className="mt-5 max-w-[34rem] text-body text-mist/70">{shelf.body}</p>
-        </div>
-        <p className="font-mono text-label text-mist/65 uppercase" aria-live="polite">
-          {shelf.count(shown.length)}
-        </p>
-      </div>
-
-      <div className="mt-10 md:mt-14" data-reveal>
-        <p id="kim-icin" className="font-mono text-label text-mist/60 uppercase">
-          {shelf.filter}
-        </p>
-        <div role="group" aria-labelledby="kim-icin" className="mt-3 flex flex-wrap gap-2">
-          {audiences.map((a) => {
-            const on = who === a.id;
-            return (
-              <button
-                key={a.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setWho(a.id)}
-                className={`rounded-full px-4 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-200 ${
-                  on ? 'bg-moon text-void' : 'text-white ring-1 ring-white/20 hover:bg-white/10'
-                }`}
-              >
-                {a.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-10 md:gap-6">
-        {shown.map((app) => (
-          <li key={app.id} className="flex">
-            <div className="flex w-full flex-col [&>article]:flex-1">
-              <AppCard app={app} />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

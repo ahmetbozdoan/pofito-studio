@@ -3,7 +3,7 @@
  *
  * YENİ UYGULAMA EKLEMEK: `apps` dizisine bir kayıt ekle, görsellerini
  * `public/media/<id>/` altına koy (icon.webp, poster.jpg, kare-*.webp).
- * Sayfanın geri kalanı (vitrin, kareler şeridi, sayaçlar) kendiliğinden güncellenir.
+ * Sayfanın geri kalanı (afiş duvarı, /indir/) kendiliğinden güncellenir.
  */
 
 export const brand = {
@@ -26,32 +26,21 @@ export const links = {
 
 export const nav = [
   {label: 'Uygulamalar', href: '#uygulamalar'},
-  {label: 'Kareler', href: '#kareler'},
+  {label: 'Sorular', href: '#sorular'},
   {label: 'Sırada', href: '#sirada'},
 ];
 
-export const hero = {
-  title: 'POFITO',
-  kicker: 'STUDIO · uygulamalar ve oyunlar',
-  veil: 'Bulutları aralamak için kaydır',
-  clockLabel: 'Tepede akşam',
-  moonLabel: 'Ufkun üstünde',
-  scroll: 'Kaydır',
-  cta: 'Uygulamalara bak',
-};
-
 export type Still = {image: string; title: string; body: string; wide?: boolean};
 
-/** Ana sayfadaki "Kim için?" seçicisinin seçenekleri. */
+/** Ana sayfadaki kategori düğmeleri. */
 export type AudienceId = 'hepsi' | 'cocuk' | 'sinav' | 'surucu' | 'oyun' | 'bulmaca';
 export type Audience = Exclude<AudienceId, 'hepsi'>;
 export const audiences: {id: AudienceId; label: string}[] = [
   {id: 'hepsi', label: 'Hepsi'},
-  {id: 'cocuk', label: 'Çocuğum için'},
-  {id: 'sinav', label: 'Sınava hazırlanıyorum'},
-  {id: 'surucu', label: 'Her gün araba kullanıyorum'},
-  {id: 'oyun', label: 'Oyun oynamak istiyorum'},
-  {id: 'bulmaca', label: 'Bulmaca çözmeyi seviyorum'},
+  {id: 'cocuk', label: 'Çocuk ve aile'},
+  {id: 'oyun', label: 'Bulmaca ve oyun'},
+  {id: 'sinav', label: 'Sınav'},
+  {id: 'surucu', label: 'Günlük'},
 ];
 
 export type App = {
@@ -479,14 +468,17 @@ export const apps: App[] = [
   },
 ];
 
+/** Ana sayfadaki afiş sırası (ilk ikisi büyük). Burada olmayan uygulama sona eklenir. */
+export const wallOrder = ['pofito', 'bocukroll', 'yks', 'sumshot', 'tileriff', 'kpss', 'yol', 'wordfling', 'tadaroo', 'tallytracks'];
+
 export const shelf = {
-  eyebrow: 'Uygulamalar',
-  heading: 'Hangisi sana göre?',
-  body: 'Pofito Studio küçük bir stüdyo. Her uygulamayı kendimiz kullanmak isteyeceğimiz kadar özenle yapıyoruz.',
-  filter: 'Kim için?',
+  heading: 'Oyunlar ve uygulamalar',
+  filter: 'Kategori',
   count: (n: number) => `${n} uygulama`,
   open: 'İncele',
   play: 'Oynat',
+  see: 'Uygulamalara bak',
+  test: 'Teste katıl',
   status: {live: 'Google Play’de', testing: 'Kapalı testte', soon: 'Yakında'},
 };
 
@@ -509,12 +501,6 @@ export const download = {
   facts: 'Kısaca',
   factRows: {maker: 'Geliştirici', kind: 'Tür', platform: 'Platform', status: 'Durum', language: 'Dil'},
   faq: 'Sık sorulan sorular',
-};
-
-export const reel = {
-  eyebrow: 'Kareler',
-  heading: 'İçeriden görüntüler.',
-  body: 'Oyunlardan ve uygulamalardan gerçek ekranlar. Beğendiğin kareye dokun, o uygulamanın sayfası açılsın.',
 };
 
 export const next = {
@@ -907,13 +893,9 @@ export const ui = {
   updated: 'Son güncelleme',
   email: 'E-posta',
   writeEmail: 'E-posta yaz',
-  moonrise: 'ay doğuşu',
-  heroSr: 'Studio: Android oyunları ve uygulamaları',
-  moon: 'Ay',
   mascotAlt: 'El sallayan Pofito, stüdyonun maskotu',
   play: 'oynat',
   qrAlt: (name: string) => `${name} sayfasının QR kodu`,
-  goTo: (title: string, app: string) => `${title}: ${app} sayfasına git`,
   langSwitch: 'Dil',
   langNames: {tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', es: 'İspanyolca', fr: 'Fransızca', it: 'İtalyanca', pt: 'Portekizce', ru: 'Rusça', ja: 'Japonca', ko: 'Korece', id: 'Endonezce'} as Record<string, string>,
   languages: (codes: string[]) => (codes.length > 4 ? `${codes.length} dil (Türkçe, İngilizce, Almanca…)` : codes.map((c) => ui.langNames[c]).join(', ')),
@@ -930,5 +912,5 @@ export const meta = {
 };
 
 /** Bir dilin bütün sözleri. Türkçe paket buradaki değerlerdir; diğerleri src/i18n altında. */
-export const tr = {nav, hero, audiences, apps, shelf, download, reel, ask, next, footer, info, ui, meta};
+export const tr = {nav, audiences, apps, shelf, download, ask, next, footer, info, ui, meta};
 export type Content = typeof tr;

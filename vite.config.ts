@@ -71,7 +71,7 @@ function appPages(): Plugin {
       const sitemap: string[] = [];
 
       /** Sayfanın başı: dil, başlık, açıklama, paylaşım metni, canonical ve hreflang. */
-      const head = (lang: Lang, ref: PageRef, o: {title: string; description: string; ogDescription: string; image?: string; stage: boolean}) => {
+      const head = (lang: Lang, ref: PageRef, o: {title: string; description: string; ogDescription: string; image?: string; home?: boolean}) => {
         const path = pathFor(ref, lang);
         const url = `${SITE}${path}`;
         const alt = alternates(ref);
@@ -90,8 +90,9 @@ function appPages(): Plugin {
           .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
           .replace('<meta property="og:type"', `<meta property="og:locale" content="${LOCALE[lang]}" />\n    ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}" />`).join('\n    ')}\n    <meta property="og:type"`);
         if (o.image) html = html.replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}${o.image}`);
-        // Ay doğuşu yalnız ana sayfada: diğer sayfalarda sahne görsellerini önceden yükleme.
-        if (!o.stage) html = html.replace(/\s*<link rel="preload" as="image" href="\/layers\/[^>]*>/g, '');
+        // Ana sayfa açık renkli ve ilk afişi önceden yükler; diğer sayfalar koyu.
+        if (o.home) html = html.replace('<html ', '<html data-theme="light" ').replace('<meta name="theme-color" content="#0c0a17"', '<meta name="theme-color" content="#ffffff"');
+        else html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '');
         return {html, path};
       };
       const inject = (html: string, body: string, ld: object) =>
@@ -106,15 +107,15 @@ function appPages(): Plugin {
 
       for (const lang of LANGS) {
         const c = bundles[lang];
-        write(head(lang, {kind: 'home'}, {title: c.meta.title, description: c.meta.description, ogDescription: c.meta.ogDescription, stage: true}), homeLd(c, lang));
+        write(head(lang, {kind: 'home'}, {title: c.meta.title, description: c.meta.description, ogDescription: c.meta.ogDescription, home: true}), homeLd(c, lang));
         for (const app of c.apps) {
           write(
-            head(lang, {kind: 'app', slug: app.slug}, {title: pageTitle(app), description: clip(`${app.tagline} ${app.body}`), ogDescription: app.tagline, image: app.poster, stage: false}),
+            head(lang, {kind: 'app', slug: app.slug}, {title: pageTitle(app), description: clip(`${app.tagline} ${app.body}`), ogDescription: app.tagline, image: app.poster}),
             appLd(c, lang, app),
           );
         }
         for (const page of c.info) {
-          write(head(lang, {kind: 'info', key: page.key}, {title: infoTitle(page), description: page.description, ogDescription: page.description, stage: false}), infoLd(c, lang, page));
+          write(head(lang, {kind: 'info', key: page.key}, {title: infoTitle(page), description: page.description, ogDescription: page.description}), infoLd(c, lang, page));
         }
       }
       await vite.close();

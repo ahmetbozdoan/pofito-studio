@@ -77,6 +77,23 @@ html.lenis body {
   }
 }
 
+/* Ana sayfa açık renkli: aynı renk adları burada ters çevrilir (white = yazı, void = zemin,
+   moon = vurgu), etiketler de mono büyük harf yerine düz metin olur. */
+html[data-theme="light"] {
+  --color-void: #ffffff;
+  --color-void-2: #f6f4fd;
+  --color-mist: #1c1638;
+  --color-white: #1c1638;
+  --color-moon: #5a3fd0;
+  --font-mono: var(--font-sans);
+  --text-label: 0.875rem;
+  --text-label--letter-spacing: 0;
+}
+html[data-theme="light"] .font-mono {
+  font-weight: 600;
+  text-transform: none;
+}
+
 @layer utilities {
   .h-screen-s {
     height: 100svh;

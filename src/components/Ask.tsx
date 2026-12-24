@@ -12,14 +12,14 @@ export function Ask() {
   const app = apps.find((a) => a.id === 'pofito')!;
   const guide = info.find((p) => p.key === 'kidsEnglish')!;
   return (
-    <section ref={ref} id="sorular" aria-labelledby="sorular-title" className="relative bg-void px-4 py-24 sm:px-6 md:px-[6vw] md:py-32">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-12">
+    <section ref={ref} id="sorular" aria-labelledby="sorular-title" className="relative bg-void px-4 py-16 md:px-8 md:py-20">
+      <div className="mx-auto grid max-w-[71rem] gap-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-5" data-reveal>
           <p className="font-mono text-label text-moon uppercase">{ask.eyebrow}</p>
-          <h2 id="sorular-title" className="mt-4 font-display text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.02em] text-white">
+          <h2 id="sorular-title" className="mt-4 font-display text-[1.3125rem] leading-[1.15] md:text-[1.75rem] font-medium tracking-[-0.02em] text-white">
             {ask.heading}
           </h2>
-          <p className="mt-5 max-w-[30rem] text-lead text-mist/75">{ask.body}</p>
+          <p className="mt-5 max-w-[30rem] text-body text-mist/75">{ask.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={appPath(app, lang)} className="rounded-full bg-moon px-6 py-3.5 font-mono text-label text-void uppercase transition-colors duration-200 hover:bg-white">
               {ask.app}

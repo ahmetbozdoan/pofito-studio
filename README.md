@@ -242,10 +242,7 @@ Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle s�
 
 ## Site
 
-<p>
-  <img src="onizleme/desktop-045.png" width="49%" alt="Uygulama vitrini">
-  <img src="onizleme/desktop-065.png" width="49%" alt="Kareler şeridi">
-</p>
+Ana sayfa bir uygulama mağazası gibi: kategori düğmeleri ve afiş duvarı. Mağaza düğmeleri telefonda o telefonun mağazasını, bilgisayarda yayında olan mağazaları gösterir.
 
 **Kullanılanlar:** React 19, TypeScript, Vite 6, Tailwind CSS 4, yumuşak kaydırma için Lenis.
 
@@ -263,8 +260,8 @@ npm run build    # dist/ klasörüne derler
 | Yol | İçerik |
 |---|---|
 | `src/content.ts` | Sayfadaki bütün yazılar, bağlantılar ve uygulama listesi |
-| `src/components/` | Sahne (`Moonrise`), vitrin (`Apps`), kareler şeridi (`Reel`), `Next`, üst/alt çubuk (`Chrome`) |
-| `public/layers/` | Açılış sahnesinin katmanları; masaüstü (`d/`) ve mobil (`m/`) |
+| `src/components/` | Ana sayfadaki afiş duvarı (`Wall`), sorular (`Ask`), `Next`, uygulama sayfası (`AppPage`), üst/alt çubuk (`Chrome`) |
+| `public/layers/` | Eski açılış sahnesinin katmanları; site artık kullanmıyor |
 | `public/media/<id>/` | Her uygulamanın simgesi, video kapağı ve ekran kareleri |
 | `art-src/` | Katman ve medya görsellerinin kaynakları ile onları hazırlayan betikler |
 | `tools/yayinla.sh` | Siteyi derleyip FTPS ile sunucuya yükler (giriş bilgisi depo dışında durur) |
@@ -273,7 +270,7 @@ npm run build    # dist/ klasörüne derler
 
 1. `src/content.ts` içindeki `apps` dizisine bir kayıt ekle.
 2. Görsellerini `public/media/<id>/` altına koy: `icon.webp`, `poster.jpg`, `kare-1.webp`…
-3. Vitrin, kareler şeridi ve sayaçlar kendiliğinden güncellenir.
+3. Ana sayfa ve `/indir/` kendiliğinden güncellenir. Ana sayfadaki sıra: `content.ts` içindeki `wallOrder`.
 
 ---
 
