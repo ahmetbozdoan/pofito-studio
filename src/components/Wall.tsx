@@ -27,7 +27,8 @@ const shortName = (app: App) => app.name.split(':')[0].replace(' Çizelgesi', ''
 
 /**
  * Mağaza düğmeleri. Telefonda yalnız o telefonun mağazası, tek düğme; bilgisayarda yayında olduğu
- * mağazaların simgeleri. Yayında değilse testteki uygulamanın sayfasındaki adımlara gider.
+ * mağazaların simgeleri. Yayında değilse testteki uygulamanın sayfasındaki adımlara gider; Android'de
+ * testteyken App Store'da yayındaysa o simge de altında durur, uygulama hiç yayında değil sanılmasın.
  */
 function Stores({app}: {app: App}) {
   const {download, shelf} = useContent();
@@ -41,6 +42,11 @@ function Stores({app}: {app: App}) {
       {shelf.test}
     </a>
   );
+  const appleLink = apple && (
+    <a href={apple} target="_blank" rel="noopener" title="App Store" aria-label={`${name}: ${download.appStore}`} className={`${SOLID} w-11`}>
+      {APPLE_ICON}
+    </a>
+  );
   if (own) {
     return (
       <a href={own} target="_blank" rel="noopener" aria-label={`${name}: ${device === 'ios' ? download.appStore : download.play}`} className={`${SOLID} px-5`}>
@@ -48,7 +54,15 @@ function Stores({app}: {app: App}) {
       </a>
     );
   }
-  if (device === 'android' && app.play.status === 'testing') return test;
+  if (device === 'android' && app.play.status === 'testing')
+    return appleLink ? (
+      <span className="flex flex-col items-end gap-2">
+        {test}
+        {appleLink}
+      </span>
+    ) : (
+      test
+    );
   if (device === 'ios' && app.appStore?.status === 'testing') return test;
   if (!play && !apple) return app.play.status === 'testing' && device !== 'ios' ? test : <span className="text-[0.875rem] font-semibold text-ink/70">{shelf.status.soon}</span>;
   return (
@@ -58,11 +72,7 @@ function Stores({app}: {app: App}) {
           {PLAY_ICON}
         </a>
       )}
-      {apple && (
-        <a href={apple} target="_blank" rel="noopener" title="App Store" aria-label={`${name}: ${download.appStore}`} className={`${SOLID} w-11`}>
-          {APPLE_ICON}
-        </a>
-      )}
+      {appleLink}
     </span>
   );
 }
