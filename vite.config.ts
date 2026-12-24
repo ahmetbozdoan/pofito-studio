@@ -215,7 +215,7 @@ function linkPage(lang: Lang) {
     <meta property="og:url" content="${SITE}${prefix(lang)}/indir/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
-    <script src="/olcum.js" defer></script>
+    <script src="/olcum.js?v=2" defer></script>
     <script src="/indir-ara.js" defer></script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
