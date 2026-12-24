@@ -257,7 +257,7 @@ export const apps: App[] = [
     tagline: 'Dokun, uçsun, birleşsin.',
     summary: 'Karoya dokun, okunun yönüne uçsun; aynı sayıya çarparsa birleşir. 150 el yapımı bölüm, 2048 sevenler için.',
     body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.',
-    facts: ['150 el yapımı bölüm, 6 dünya', 'Kayalar ve buzlu karolar; can sistemi yok', 'Her gün yeni bir günün bulmacası', 'Geri al, İpucu ve Çekiç; internetsiz oynanır'],
+    facts: ['150 el yapımı bölüm, 6 dünya', 'Kayalar ve buzlu karolar; can sistemi yok', 'Her gün yeni bir günün bulmacası', 'Haftalık kupa ve dünya sıralaması (internet ister)', 'Geri al, İpucu ve Çekiç; internetsiz oynanır'],
     icon: '/media/sumshot/icon.webp',
     poster: '/media/sumshot/poster.jpg?v=4',
     video: 'andNRVWL8rY',

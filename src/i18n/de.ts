@@ -140,7 +140,7 @@ export const de: Content = {
       tagline: 'Tippen, fliegen, verschmelzen.',
       summary: 'Tippe auf ein Plättchen, es fliegt in Pfeilrichtung; trifft es dieselbe Zahl, verschmelzen sie. 150 Level für 2048-Fans.',
       body: 'Jedes Plättchen hat einen Pfeil; tippst du darauf, fliegt es in diese Richtung. Trifft es dieselbe Zahl, verschmelzen beide und verdoppeln sich; trifft es etwas anderes, prallt es ohne Strafe zurück. Finde die richtige Reihenfolge und erreiche die Zielzahl. Für Fans von 2048 und Zahlen-Merge-Spielen.',
-      facts: ['150 handgemachte Level, 6 Welten', 'Felsen und Eisplättchen; keine Leben', 'Jeden Tag ein neues Tagesrätsel', 'Rückgängig, Tipp und Hammer; offline spielbar'],
+      facts: ['150 handgemachte Level, 6 Welten', 'Felsen und Eisplättchen; keine Leben', 'Jeden Tag ein neues Tagesrätsel', 'Wochenpokal und Weltrangliste (mit Internet)', 'Rückgängig, Tipp und Hammer; offline spielbar'],
       videoTitle: 'Sumshot Trailer',
       stills: [
         ['Tippen und fliegen', 'Das Plättchen fliegt in Pfeilrichtung und verschmilzt mit derselben Zahl.'],

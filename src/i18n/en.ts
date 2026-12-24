@@ -140,7 +140,7 @@ export const en: Content = {
       tagline: 'Tap, fling, merge.',
       summary: 'Tap a tile and it flies the way its arrow points; hit the same number and they merge. 150 handcrafted levels for 2048 fans.',
       body: 'Every tile has an arrow; tap it and it flies that way. If it hits the same number, the two merge and double; if it hits anything else, it bounces back with no penalty. Find the right order and make the target number. Made for fans of 2048 and number merge games.',
-      facts: ['150 handcrafted levels, 6 worlds', 'Rocks and icy tiles; no lives', 'A new daily puzzle every day', 'Undo, Hint and Hammer; plays offline'],
+      facts: ['150 handcrafted levels, 6 worlds', 'Rocks and icy tiles; no lives', 'A new daily puzzle every day', 'Weekly cup and world ranking (needs internet)', 'Undo, Hint and Hammer; plays offline'],
       videoTitle: 'Sumshot trailer',
       stills: [
         ['Tap and fling', 'A tile flies where its arrow points and merges with the same number.'],
