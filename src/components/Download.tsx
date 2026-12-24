@@ -60,7 +60,7 @@ export function AppStoreButton({app}: {app: App}) {
 
 /**
  * Uygulama sayfasındaki indirme kutusu (#indir). Cihaza göre:
- * Android'de düğme ya da test adımları, bilgisayarda QR kod, iPhone'da not.
+ * Android'de düğme ya da test adımları (App Store'da yayındaysa o düğme de), bilgisayarda QR kod, iPhone'da not.
  */
 export function Download({app}: {app: App}) {
   const play = app.play;
@@ -78,6 +78,8 @@ export function Download({app}: {app: App}) {
   return (
     <div id="indir" className="scroll-mt-6 space-y-4">
       {device === 'android' && (testing ? <JoinSteps app={app} /> : <PlayButton url={play.url} />)}
+      {/* Android sürümü testteyken App Store'da yayındaysa o bağlantı da görünsün. */}
+      {device === 'android' && testing && app.appStore?.status === 'live' && <AppStoreButton app={app} />}
 
       {device === 'desktop' && (
         <>
