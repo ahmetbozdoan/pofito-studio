@@ -121,7 +121,7 @@ export const apps: App[] = [
     teaches: 'İngilizce kelimeler: renkler, sayılar, şekiller, hayvanlar, meyveler, duygular, günlük işler',
     slug: 'pofito',
     for: ['cocuk', 'oyun'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofitostudio.playtime'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.pofitostudio.playtime'},
     appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6848578557'},
     name: 'Pofito: İngilizce Oyunlar',
     kind: 'Oyun · ANDROID ve iPHONE',
@@ -142,15 +142,6 @@ export const apps: App[] = [
     videoTitle: 'Pofito: İngilizce Oyunlar tanıtım videosu',
     clip: {src: '/media/pofito/dongu', date: '2026-12-07'},
     actions: [{label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=e4tOIWOCTlo', external: true}],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.pofitostudio.playtime'},
-      ],
-    },
     stills: [
       {image: '/media/pofito/kare-1.webp', title: 'Büyük Yarış', body: 'Doğru kartı seç, koşu sürsün.', wide: true},
       {image: '/media/pofito/kare-2.webp', title: 'Bahçe', body: 'Ek, sula, büyüt; her şeyin İngilizcesini duy.', wide: true},
@@ -196,7 +187,7 @@ export const apps: App[] = [
         list: [
           '5 başlangıç oyunu her zaman ücretsiz ve sınırsız; diğer oyunlardan her gün 3 ücretsiz oyun hakkı.',
           'Pofito Plus aylık ya da yıllık abonelik, 7 gün ücretsiz deneme; 41 oyunun hepsini açar.',
-          'Satın alma yalnız ebeveyn kapısının arkasında, Google Play üzerinden yapılır; abonelik Google Play’den istendiği an iptal edilir.',
+          'Satın alma yalnız ebeveyn kapısının arkasında, Google Play ya da App Store üzerinden yapılır; abonelik aynı mağazadan istendiği an iptal edilir.',
           'Reklam yok; hesap, sohbet ve izleme yok. Çocuk hakkında veri toplanmaz; ilerleme yalnız telefonda saklanır.',
         ],
       },
@@ -208,7 +199,7 @@ export const apps: App[] = [
       {q: 'Ücretsiz mi?', a: '5 başlangıç oyunu her zaman ücretsizdir ve diğer oyunlardan her gün 3 ücretsiz oyun hakkı vardır. İsteğe bağlı Pofito Plus aboneliği (7 gün ücretsiz deneme) 41 oyunun hepsini açar.'},
       {q: 'Çocuğumun ne öğrendiğini görebilir miyim?', a: 'Evet. Ebeveyn alanındaki Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Bir kelime, iki ayrı oturumda ilk denemede bilindiğinde “tanıyor” sayılır.'},
       {q: 'Evde nasıl destek olabilirim?', a: 'Ebeveyn alanındaki “Evde birlikte deneyin” bölümü her gün 3 kelime ve her biri için tek cümlelik bir ev önerisi verir, örneğin mutfakta elmayı gösterip “Look, apple!” demek. Kelimenin doğru söylenişi oradan dinlenebilir.'},
-      {q: 'iPhone’da var mı?', a: 'Şimdilik yalnız Android’de. Google Play’de kapalı testte; bu sayfadaki iki adımla indirilebilir.'},
+      {q: 'iPhone’da var mı?', a: 'Evet, App Store’da. Android sürümü de Google Play’de.'},
     ],
   },
   {
@@ -278,7 +269,7 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Sayı bulmaca oyunu'},
     slug: 'sumshot',
     for: ['oyun', 'bulmaca'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.sumshot.game'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.sumshot.game'},
     appStore: {status: 'testing', url: 'https://testflight.apple.com/join/rXDqPKF5'},
     name: 'Sumshot: Sayı Bulmaca Oyunu',
     kind: 'Oyun · ANDROID',
@@ -293,15 +284,6 @@ export const apps: App[] = [
     videoTitle: 'Sumshot tanıtım videosu',
     clip: {src: '/media/sumshot/dongu', date: '2026-12-20', tall: true},
     actions: [],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.sumshot.game'},
-      ],
-    },
     stills: [
       {image: '/media/sumshot/kare-1.webp?v=4', title: 'Dokun, uçsun', body: 'Karo okun yönüne uçar, aynı sayıyla birleşir.'},
       {image: '/media/sumshot/kare-2.webp?v=4', title: 'Kayalar ve zor bölümler', body: 'Kaya kımıldamaz; zor bölümlerde hedef sayı büyür.'},
@@ -448,9 +430,9 @@ export const apps: App[] = [
     slug: 'kpss-ags-takip',
     for: ['sinav'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.kpssagstakip'},
-    appStore: {status: 'testing', url: 'https://testflight.apple.com/join/sx1CK1MS'},
+    appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6847859465'},
     name: 'KPSS & AGS Takip Çizelgesi',
-    kind: 'Uygulama · ANDROID',
+    kind: 'Uygulama · ANDROID ve iPHONE',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
     summary: 'Güncel KPSS ve AGS konularını tek listede takip et: çalıştım, soru çözdüm, tekrar yaptım.',
     body: 'Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çözdüm, tekrar yaptım. Hangi konu bitti, hangisi yarım kaldı, tek bakışta gör.',
@@ -552,7 +534,7 @@ export const ask = {
   body: 'Pofito: İngilizce Oyunlar 3-8 yaş için yapıldı. En çok sorulanların kısa cevapları:',
   items: [
     {q: 'Çocuğuma İngilizceyi nasıl öğretirim?', a: '3-8 yaşta İngilizce kulaktan ve oyunla başlar: günde 10-15 dakikalık oyun ve gün içinde birkaç kelime tekrarı yeterli bir başlangıçtır. Pofito’nun ebeveyn alanı her gün evde birlikte denenecek 3 kelime önerir.'},
-    {q: '3-8 yaş için reklamsız bir İngilizce oyunu var mı?', a: 'Pofito: İngilizce Oyunlar 41 küçük oyundan oluşur; reklam yoktur, çocuk hakkında veri toplanmaz ve internetsiz çalışır. Android’de, Google Play’de kapalı testte.'},
+    {q: '3-8 yaş için reklamsız bir İngilizce oyunu var mı?', a: 'Pofito: İngilizce Oyunlar 41 küçük oyundan oluşur; reklam yoktur, çocuk hakkında veri toplanmaz ve internetsiz çalışır. Google Play’de ve App Store’da.'},
     {q: 'Okuma bilmeyen çocuk oynayabilir mi?', a: 'Evet. Çocuk ekranlarında yazı yoktur; yönergeler sesli verilir ve her kelime resimle, net bir sesle gelir.'},
     {q: 'Çocuğumun ne öğrendiğini görebilir miyim?', a: 'Ebeveyn alanındaki Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Puan, sınav ve kıyas yoktur.'},
   ],
@@ -627,7 +609,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS ve TileRiff iPhone’da App Store’da da var.'],
+        body: ['Şu an rafımızda on uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito ve TileRiff iPhone’da App Store’da da var.'],
         apps: true,
       },
       {
@@ -683,7 +665,7 @@ export const info: Info[] = [
       {
         heading: 'Sık sorulan sorular',
         faq: [
-          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. TileRiff iPhone’da App Store’da yayında. Android’de ikisi de Google Play’de kapalı testte; oyun sayfalarındaki iki adımla indirilebilirler.'},
+          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. TileRiff iPhone’da App Store’da yayında. Sumshot Android’de Google Play’de yayında. TileRiff’in Android sürümü kapalı testte; oyun sayfasındaki iki adımla indirilebilir.'},
           {q: 'Sumshot ile 2048 arasındaki fark ne?', a: '2048’de tahtayı kaydırırsın ve her hamlede rastgele yeni karo gelir. Sumshot’ta tek bir karoya dokunursun, karo okunun yönünde uçar ve aynı sayıya çarparsa birleşir. Bölümler el yapımıdır, hedef sayıyı doğru sırayla yaparsın.'},
           {q: 'TileRiff 2048’den nasıl ayrılıyor?', a: 'TileRiff’te birleşme tahtada değil, raftadır. Karoları sırayla rafa gönderirsin; en sağdaki iki sayı eşitse birleşir ve zincir devam eder. Amaç raf dolmadan tahtayı temizlemektir.'},
           {q: 'İnternetsiz oynanır mı?', a: 'Evet, iki oyun da internet olmadan oynanır.'},
@@ -758,7 +740,7 @@ export const info: Info[] = [
       {
         heading: 'Pofito: İngilizce Oyunlar',
         body: [
-          'Pofito: İngilizce Oyunlar, Pofito Studio’nun 3-8 yaş için yaptığı Android uygulamasıdır: 41 küçük oyun, keçe oyuncak dünyası, sesli yönergeler. Reklam yoktur, çocuk hakkında veri toplanmaz, internetsiz çalışır. 5 başlangıç oyunu her zaman ücretsizdir; Pofito Plus aboneliği (7 gün ücretsiz deneme) hepsini açar. Şu an Google Play’de kapalı testte.',
+          'Pofito: İngilizce Oyunlar, Pofito Studio’nun 3-8 yaş için yaptığı Android ve iPhone uygulamasıdır: 41 küçük oyun, keçe oyuncak dünyası, sesli yönergeler. Reklam yoktur, çocuk hakkında veri toplanmaz, internetsiz çalışır. 5 başlangıç oyunu her zaman ücretsizdir; Pofito Plus aboneliği (7 gün ücretsiz deneme) hepsini açar. Google Play’de ve App Store’da.',
         ],
         apps: ['pofito'],
       },
@@ -767,7 +749,7 @@ export const info: Info[] = [
         faq: [
           {q: 'Çocuğuma İngilizce öğretmeye kaç yaşında başlamalıyım?', a: 'Kesin bir yaş yok; 3 yaş civarında kulaktan tanışma başlayabilir. Bu yaşta amaç ders değil, oyun ve günlük konuşma içinde sesleri ve sık kelimeleri duymaktır.'},
           {q: 'İngilizce bilmiyorum, çocuğuma yardım edebilir miyim?', a: 'Evet. Kelimeleri birlikte dinleyip gün içinde tekrar etmeniz yeter. Pofito’nun ebeveyn alanında her kelimenin doğru söylenişi dinlenir; “Evde birlikte deneyin” önerileri tek cümlelik ve kolaydır.'},
-          {q: '3-8 yaş için reklamsız İngilizce oyun var mı?', a: 'Pofito: İngilizce Oyunlar, 3-8 yaş için 41 küçük oyundan oluşan, reklamsız ve internetsiz çalışan bir Android uygulaması. Çocuk hakkında veri toplanmaz; şu an Google Play’de kapalı testte.'},
+          {q: '3-8 yaş için reklamsız İngilizce oyun var mı?', a: 'Pofito: İngilizce Oyunlar, 3-8 yaş için 41 küçük oyundan oluşan, reklamsız ve internetsiz çalışan bir Android ve iPhone uygulaması. Çocuk hakkında veri toplanmaz; Google Play’de ve App Store’da.'},
           {q: 'Okuma bilmeyen çocuk için hangi İngilizce uygulaması uygun?', a: 'Yönergeleri sesli olan ve kelimeyi resimle birlikte söyleyen uygulamalar. Pofito’da çocuk ekranlarında okunacak yazı yoktur; yazı yalnız ebeveyn alanındadır.'},
           {q: 'Çocuğumun İngilizce ilerlemesini nasıl takip ederim?', a: 'Uygulamanın size ne öğrenildiğini göstermesi gerekir. Pofito’nun Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyulan ve tanınmaya başlanan kelimeleri, konu konu kelime kartlarıyla gösterir.'},
           {q: 'Günde ne kadar süre yeterli?', a: 'Bu yaşta günde 10-15 dakikalık kısa bir oyun ve gün içinde birkaç kelime tekrarı iyi bir başlangıçtır. Düzenli ve kısa, uzun ve seyrekten iyidir.'},
@@ -843,7 +825,7 @@ export const info: Info[] = [
       {
         heading: 'Uygulamalar hangi verileri işler?',
         list: [
-          'Pofito: İngilizce Oyunlar: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play üzerinden alınır.',
+          'Pofito: İngilizce Oyunlar: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play ya da App Store üzerinden alınır.',
           'Sumshot: yalnız oyuncu isteyince açılan ödüllü Google AdMob reklamları (alt şerit yok), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, güçlendirici, reklam ve satın alma olayları). Altın paketleri Google Play üzerinden satılır.',
           'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
           'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',

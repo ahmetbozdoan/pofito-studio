@@ -44,10 +44,7 @@ Ebeveynler için rehber sayfası: [Çocuğuma İngilizce nasıl öğretirim?](ht
 | <img src="public/media/pofito/kare-1.webp" width="240" alt="Büyük Yarış"> | <img src="public/media/pofito/kare-2.webp" width="240" alt="Bahçe"> | <img src="public/media/pofito/kare-3.webp" width="240" alt="Bubu nasıl hissediyor?"> |
 | Doğru kartı seç, koşu sürsün. | Ek, sula, büyüt; her şeyin İngilizcesini duy. | Mutlu, üzgün, şaşkın: duyguları sesle ve yüzle tanı. |
 
-**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
-
-1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
-2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.pofitostudio.playtime): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.pofitostudio.playtime) · [App Store'dan indir](https://apps.apple.com/tr/app/id6848578557)
 
 ---
 
@@ -71,10 +68,7 @@ Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizi
 | <img src="public/media/bocuk/kare-1.webp" width="260" alt="Mahalle peşinde"> | <img src="public/media/bocuk/kare-2.webp" width="260" alt="Tam isabet"> | <img src="public/media/bocuk/kare-3.webp" width="260" alt="Rögara kaç"> |
 | Muhtar, teyze, tüpçü: herkesin elinde bir terlik var. | İsabet eden terlik ekranı sarsar, böcük yuvarlanır. | Bitiş çizgisini geç, kapağı açık rögara dal. |
 
-**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
-
-1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
-2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.bocuk.roll): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.bocuk.roll)
 
 ---
 
@@ -120,10 +114,7 @@ Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarpar
 | <img src="public/media/sumshot/kare-1.webp" width="200" alt="Dokun, uçsun"> | <img src="public/media/sumshot/kare-2.webp" width="200" alt="Kayalar ve buz"> | <img src="public/media/sumshot/kare-3.webp" width="200" alt="150 bölüm, 6 dünya"> |
 | Karo okun yönüne uçar, aynı sayıyla birleşir. | Kaya kımıldamaz, buz yanında birleşme olunca erir. | Haritada ilerle; zor bölümler ve dünya finalleri seni bekliyor. |
 
-**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
-
-1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
-2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.sumshot.game): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.sumshot.game)
 
 ---
 
@@ -217,7 +208,7 @@ Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çöz
 
 <a href="https://www.youtube.com/watch?v=8wU_IGJkuOg"><img src="public/media/kpss/poster.jpg" width="640" alt="KPSS & AGS Takip Çizelgesi tanıtım videosu (YouTube)"></a>
 
-▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=8wU_IGJkuOg) · 📲 [Google Play'den indir](https://play.google.com/store/apps/details?id=com.kpssagstakip)
+▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=8wU_IGJkuOg) · 📲 [Google Play'den indir](https://play.google.com/store/apps/details?id=com.kpssagstakip) · [App Store'dan indir](https://apps.apple.com/tr/app/id6847859465)
 
 | Tek liste | Soru kaydı | AGS dersleri |
 |---|---|---|

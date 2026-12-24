@@ -57,8 +57,6 @@ export const de: Content = {
       teaches: 'Englischer Wortschatz: Farben, Zahlen, Formen, Tiere, Obst, Gefühle, Alltag',
       videoTitle: 'Pofito: English Games for Kids Trailer',
       actions: ['Trailer auf YouTube ansehen'],
-      note,
-      join: join('Das Spiel'),
       stills: [
         ['Das große Rennen', 'Wähle die richtige Karte, und das Rennen geht weiter.'],
         ['Garten', 'Säen, gießen, wachsen lassen und alles auf Englisch hören.'],
@@ -104,7 +102,7 @@ export const de: Content = {
           list: [
             '5 Startspiele sind immer kostenlos und unbegrenzt; dazu jeden Tag 3 kostenlose Spiele aus den übrigen.',
             'Pofito Plus, ein Monats- oder Jahresabo mit 7 Tagen Gratistest, schaltet alle 41 Spiele frei.',
-            'Käufe nur hinter der Elternsperre, über Google Play; jederzeit in Google Play kündbar.',
+            'Käufe nur hinter der Elternsperre, über Google Play oder den App Store; jederzeit im selben Store kündbar.',
             'Keine Werbung, kein Konto, kein Chat, kein Tracking. Über dein Kind wird nichts gesammelt; der Fortschritt bleibt auf dem Handy.',
           ],
         },
@@ -116,7 +114,7 @@ export const de: Content = {
         {q: 'Ist es kostenlos?', a: '5 Startspiele sind immer kostenlos, dazu 3 kostenlose Spiele pro Tag aus den übrigen. Das optionale Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle 41 Spiele frei.'},
         {q: 'Kann ich sehen, was mein Kind gelernt hat?', a: 'Ja. Die Seite Gelernt im Elternbereich zeigt die Wörter, die dein Kind in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört hat und zu erkennen beginnt. Ein Wort gilt als erkannt, wenn es in zwei getrennten Sitzungen beim ersten Versuch gewusst wird.'},
         {q: 'Gibt es die App auf Deutsch?', a: 'Die Spiele sind auf Englisch, Anleitungen werden gesprochen; der Elternbereich ist auf Englisch oder Türkisch, je nach Sprache des Handys. Eine deutsche Oberfläche gibt es noch nicht.'},
-        {q: 'Gibt es Pofito fürs iPhone?', a: 'Noch nicht; nur für Android. Die App ist bei Google Play im geschlossenen Test und lässt sich mit zwei Schritten auf dieser Seite installieren.'},
+        {q: 'Gibt es Pofito fürs iPhone?', a: 'Ja, im App Store. Die Android-Version gibt es bei Google Play.'},
       ],
     },
     bocukroll: {
@@ -159,8 +157,6 @@ export const de: Content = {
       body: 'Jedes Plättchen hat einen Pfeil; tippst du darauf, fliegt es in diese Richtung. Trifft es dieselbe Zahl, verschmelzen beide und verdoppeln sich; trifft es etwas anderes, prallt es ohne Strafe zurück. Finde die richtige Reihenfolge und erreiche die Zielzahl. Für Fans von 2048 und Zahlen-Merge-Spielen.',
       facts: ['150 handgemachte Level, 6 Welten', 'Felsen und Eisplättchen; keine Leben', 'Jeden Tag ein neues Tagesrätsel', 'Rückgängig, Tipp und Hammer; offline spielbar'],
       videoTitle: 'Sumshot Trailer',
-      note,
-      join: join('Das Spiel'),
       stills: [
         ['Tippen und fliegen', 'Das Plättchen fliegt in Pfeilrichtung und verschmilzt mit derselben Zahl.'],
         ['Felsen und schwere Level', 'Felsen bewegen sich nie; schwere Level haben eine höhere Zielzahl.'],
@@ -235,7 +231,7 @@ export const de: Content = {
     },
     kpss: {
       category: 'Lerntracker für KPSS und AGS',
-      kind: 'App · ANDROID',
+      kind: 'App · ANDROID und iPHONE',
       tagline: 'Fertig gelernt oder nur angefangen?',
       summary: 'Verfolge aktuelle KPSS- und AGS-Themen in einer Liste: gelernt, geübt, wiederholt.',
       body: 'Hake die aktuellen KPSS- und AGS-Themen auf einer Liste ab: gelernt, geübt, wiederholt. Sieh auf einen Blick, welche Themen fertig und welche halb erledigt sind. Die KPSS ist die türkische Prüfung für den öffentlichen Dienst, die AGS die Auswahlprüfung für Lehrkräfte.',
@@ -304,7 +300,7 @@ export const de: Content = {
     body: 'Pofito: English Games for Kids ist für 3- bis 8-Jährige gemacht. Kurze Antworten auf die häufigsten Fragen:',
     items: [
       {q: 'Wie bringe ich meinem Kind Englisch bei?', a: 'Mit 3 bis 8 Jahren beginnt Englisch über das Hören und im Spiel: 10 bis 15 Minuten Spiel am Tag und ein paar Wörter im Alltag sind ein guter Anfang. Der Elternbereich von Pofito schlägt jeden Tag 3 Wörter zum gemeinsamen Üben vor.'},
-      {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids hat 41 kleine Spiele, keine Werbung, sammelt nichts über dein Kind und funktioniert offline. Für Android, im geschlossenen Test bei Google Play.'},
+      {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids hat 41 kleine Spiele, keine Werbung, sammelt nichts über dein Kind und funktioniert offline. Bei Google Play und im App Store.'},
       {q: 'Kann ein Kind spielen, das noch nicht lesen kann?', a: 'Ja. Auf den Kinderbildschirmen gibt es keinen Text; Anleitungen werden gesprochen, jedes Wort kommt mit Bild und klarer Stimme.'},
       {q: 'Kann ich sehen, was mein Kind gelernt hat?', a: 'Die Seite Gelernt im Elternbereich zeigt die Wörter, die in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört und zu erkennen begonnen wurden. Keine Punkte, Tests oder Vergleiche.'},
     ],
@@ -352,7 +348,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen zehn Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS und TileRiff gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
+          body: ['Zurzeit stehen zehn Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito und TileRiff gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
@@ -402,7 +398,7 @@ export const de: Content = {
         {
           heading: 'Häufige Fragen',
           faq: [
-            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. TileRiff ist fürs iPhone im App Store erschienen. Auf Android sind beide gerade im geschlossenen Test bei Google Play; du installierst sie in zwei Schritten über die jeweilige Spielseite.'},
+            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. TileRiff ist fürs iPhone im App Store erschienen. Sumshot ist für Android bei Google Play erschienen. Die Android-Version von TileRiff ist im geschlossenen Test; du installierst sie in zwei Schritten über die Spielseite.'},
             {q: 'Was ist der Unterschied zwischen Sumshot und 2048?', a: 'In 2048 schiebst du das Brett, und nach jedem Zug erscheint ein zufälliges Plättchen. In Sumshot tippst du auf ein einzelnes Plättchen, es fliegt in Pfeilrichtung und verschmilzt, wenn es dieselbe Zahl trifft. Die Level sind handgemacht.'},
             {q: 'Wie unterscheidet sich TileRiff von 2048?', a: 'In TileRiff wird im Regal verschmolzen, nicht auf dem Brett. Du schickst Plättchen nacheinander ins Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter.'},
             {q: 'Kann ich offline spielen?', a: 'Ja, beide Spiele funktionieren ohne Internet.'},
@@ -477,7 +473,7 @@ export const de: Content = {
         {
           heading: 'Pofito: English Games for Kids',
           body: [
-            'Pofito: English Games for Kids ist die Android-App von Pofito Studio für 3- bis 8-Jährige: 41 kleine Spiele in einer Filz-Spielzeugwelt mit gesprochenen Anleitungen. Keine Werbung, keine Datensammlung über dein Kind, funktioniert offline. 5 Startspiele sind immer kostenlos; das Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle frei. Die App ist derzeit bei Google Play im geschlossenen Test.',
+            'Pofito: English Games for Kids ist die Android- und iPhone-App von Pofito Studio für 3- bis 8-Jährige: 41 kleine Spiele in einer Filz-Spielzeugwelt mit gesprochenen Anleitungen. Keine Werbung, keine Datensammlung über dein Kind, funktioniert offline. 5 Startspiele sind immer kostenlos; das Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle frei. Die App gibt es bei Google Play und im App Store.',
           ],
           apps: ['pofito'],
         },
@@ -486,7 +482,7 @@ export const de: Content = {
           faq: [
             {q: 'Ab welchem Alter sollte mein Kind Englisch lernen?', a: 'Es gibt kein festes Alter; das Kennenlernen über das Hören kann um 3 Jahre beginnen. In diesem Alter geht es nicht um Unterricht, sondern darum, Laute und häufige Wörter im Spiel und im Alltag zu hören.'},
             {q: 'Ich spreche kein Englisch. Kann ich trotzdem helfen?', a: 'Ja. Hört die Wörter gemeinsam an und wiederholt sie im Laufe des Tages. Im Elternbereich von Pofito lässt sich die Aussprache jedes Wortes anhören, und die Ideen für zu Hause sind je eine Zeile.'},
-            {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids ist eine Android-App mit 41 kleinen Spielen für 3- bis 8-Jährige, ohne Werbung, offline nutzbar und ohne Datensammlung über das Kind; derzeit im geschlossenen Test bei Google Play.'},
+            {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids ist eine Android- und iPhone-App mit 41 kleinen Spielen für 3- bis 8-Jährige, ohne Werbung, offline nutzbar und ohne Datensammlung über das Kind; erhältlich bei Google Play und im App Store.'},
             {q: 'Welche Englisch-App passt zu einem Kind, das noch nicht liest?', a: 'Eine mit gesprochenen Anleitungen, die jedes Wort mit Bild sagt. In Pofito gibt es auf den Kinderbildschirmen keinen Text; Text steht nur im Elternbereich.'},
             {q: 'Wie verfolge ich den Englisch-Fortschritt meines Kindes?', a: 'Die App sollte zeigen, was gelernt wurde. Die Seite Gelernt in Pofito listet die Wörter, die in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört und zu erkennen begonnen wurden, mit Wortkarten nach Themen.'},
             {q: 'Wie viel Zeit am Tag reicht?', a: 'In diesem Alter sind 10 bis 15 Minuten Spiel am Tag und ein paar wiederholte Wörter im Alltag ein guter Anfang. Kurz und regelmäßig ist besser als lang und selten.'},
@@ -554,7 +550,7 @@ export const de: Content = {
         {
           heading: 'Welche Daten verarbeiten die Apps?',
           list: [
-            'Pofito: English Games for Kids: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play abgeschlossen, hinter einer Elternsperre.',
+            'Pofito: English Games for Kids: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play oder den App Store abgeschlossen, hinter einer Elternsperre.',
             'Sumshot: Belohnungswerbung über Google AdMob nur auf Wunsch der Spielenden (kein Banner), Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Booster-, Werbe- und Kaufereignisse). Münzpakete werden über Google Play verkauft.',
             'Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
             'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
