@@ -131,12 +131,12 @@ Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarpar
 
 **Oyun · Android** · *Harfleri uçur, kelimeyi tamamla.*
 
-Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir, değilse rafta bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.
+Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir, sonra lazımsa rafta ya da fincanda bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.
 
-- 120 el yapımı bölüm, 12 dünya
-- Her dünyada yeni bir kural: kaya, buz, kilitli harf
+- 120 bölüm, 12 dünya
+- İlerledikçe yeni kurallar: bekleme fincanı, buz, kilitli harf
 - Her gün yeni bir kelime
-- İnternetsiz oynanır
+- Bölümler internetsiz oynanır
 
 **Google Play sürümü kapalı testte.** Telefonuna indirmek için:
 
@@ -147,10 +147,10 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 
 ▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=EEE3c5yeuJM)
 
-| Harfe dokun, uçsun | Rafta beklesin | Buzlu harfler, kayalar |
+| Harfe dokun, uçsun | Fincanda beklesin | Haritada ilerle |
 |---|---|---|
-| <img src="public/media/wordfling/kare-1.webp" width="200" alt="Harfe dokun, uçsun"> | <img src="public/media/wordfling/kare-2.webp" width="200" alt="Rafta beklesin"> | <img src="public/media/wordfling/kare-3.webp" width="200" alt="Buzlu harfler, kayalar"> |
-| Harf okun yönüne uçar, kelimede yerini bulur. | Sırası gelmeyen harf rafta bekler. | Her dünyada yeni bir kural; 12 dünya, 120 bölüm. |
+| <img src="public/media/wordfling/kare-1.webp" width="200" alt="Harfe dokun, uçsun"> | <img src="public/media/wordfling/kare-2.webp" width="200" alt="Fincanda beklesin"> | <img src="public/media/wordfling/kare-3.webp" width="200" alt="Haritada ilerle"> |
+| Harf okun yönüne uçar, kelimede yerini bulur. | Sırası gelmeyen harf rafta ya da fincanda bekler. | İlerledikçe yeni kurallar; 12 dünya, 120 bölüm. |
 
 **Yakında Google Play'de.**
 
