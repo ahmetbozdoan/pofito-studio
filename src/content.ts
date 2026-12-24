@@ -314,7 +314,7 @@ export const apps: App[] = [
     slug: 'tileriff',
     for: ['oyun', 'bulmaca'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
-    appStore: {status: 'live', url: 'https://apps.apple.com/app/id6847865570'},
+    appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6847865570'},
     name: 'TileRiff: Sayı Birleştirme',
     kind: 'Oyun · Android ve iPhone',
     tagline: 'Tek dokunuş, zincirleme birleşme.',

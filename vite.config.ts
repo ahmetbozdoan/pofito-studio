@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import QRCode from 'qrcode';
+import {globalStoreUrl} from './src/i18n/localize';
 import {createServer, defineConfig, type Plugin} from 'vite';
 import {createHash} from 'node:crypto';
 import {brand, infoTitle, links, pageTitle, tr, type App, type Content, type Info} from './src/content';
@@ -25,10 +26,10 @@ const alternates = (ref: PageRef) => LANGS.map((l) => ({lang: l, url: `${SITE}${
 function storeRedirect(app: App): string {
   const page = `/${app.slug}/#indir`;
   const android = app.play.status === 'live' ? app.play.url : page;
-  const ios = app.appStore ? app.appStore.url : page;
+  const ios = app.appStore ? globalStoreUrl(app.appStore.url) : page;
   const links = [
     app.play.status !== 'soon' && `<a href="${esc(app.play.url)}">Google Play</a>`,
-    app.appStore && `<a href="${esc(app.appStore.url)}">${app.appStore.status === 'live' ? 'App Store' : 'TestFlight (iPhone)'}</a>`,
+    app.appStore && `<a href="${esc(ios)}">${app.appStore.status === 'live' ? 'App Store' : 'TestFlight (iPhone)'}</a>`,
     `<a href="${page}">pofitostudio.com</a>`,
   ].filter(Boolean).join(' · ');
   return `<!doctype html>

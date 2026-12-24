@@ -24,6 +24,9 @@ export type AppText = {
   faq?: Faq[];
 };
 
+/** App Store bağlantısının ülkesiz hâli: herkesi kendi ülkesinin mağazasına götürür (/tr/ yalnız Türkçe sayfalarda). */
+export const globalStoreUrl = (url: string) => url.replace('apps.apple.com/tr/', 'apps.apple.com/');
+
 export function localizeApps(texts: Record<string, AppText>): App[] {
   return tr.apps.map((app) => {
     const t = texts[app.id];
@@ -31,6 +34,7 @@ export function localizeApps(texts: Record<string, AppText>): App[] {
     if (t.stills.length !== app.stills.length || !!app.sections !== !!t.sections || !!app.faq !== !!t.faq) throw new Error(`Çeviri eksik ya da fazla: ${app.id}`);
     return {
       ...app,
+      appStore: app.appStore && {...app.appStore, url: globalStoreUrl(app.appStore.url)},
       name: t.name ?? app.name,
       category: {...app.category, label: t.category},
       kind: t.kind,
