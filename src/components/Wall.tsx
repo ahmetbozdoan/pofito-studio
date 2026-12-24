@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {brand, wallOrder, type App, type AudienceId} from '../content';
 import {appPath, useContent, useLang} from '../i18n';
 import {device} from '../lib/device';
-import {useHoverClip} from './Rack';
+import {useHoverClip} from '../hooks/useHoverClip';
 
 const PLAY_ICON = (
   <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[1.125rem]">
@@ -19,8 +19,8 @@ const APPLE_ICON = (
 );
 
 const PILL = 'inline-flex h-11 items-center justify-center rounded-full text-[0.875rem] font-bold whitespace-nowrap transition-colors duration-200';
-const SOLID = `${PILL} bg-[#ece8fb] text-white hover:bg-[#dcd5f8]`;
-const OUTLINE = `${PILL} px-4 text-mist/75 ring-[1.5px] ring-inset ring-mist/40 hover:bg-void-2`;
+const SOLID = `${PILL} bg-lilac text-ink hover:bg-lilac-2`;
+const OUTLINE = `${PILL} px-4 text-ink/75 ring-[1.5px] ring-inset ring-ink/40 hover:bg-panel`;
 
 /** Kartta ve raf düzeninde kısa ad: "Sumshot: Sayı Bulmaca Oyunu" → "Sumshot". */
 const shortName = (app: App) => app.name.split(':')[0].replace(' Çizelgesi', '');
@@ -50,7 +50,7 @@ function Stores({app}: {app: App}) {
   }
   if (device === 'android' && app.play.status === 'testing') return test;
   if (device === 'ios' && app.appStore?.status === 'testing') return test;
-  if (!play && !apple) return app.play.status === 'testing' && device !== 'ios' ? test : <span className="text-[0.875rem] font-semibold text-mist/70">{shelf.status.soon}</span>;
+  if (!play && !apple) return app.play.status === 'testing' && device !== 'ios' ? test : <span className="text-[0.875rem] font-semibold text-ink/70">{shelf.status.soon}</span>;
   return (
     <span className="flex gap-2">
       {play && (
@@ -64,6 +64,23 @@ function Stores({app}: {app: App}) {
         </a>
       )}
     </span>
+  );
+}
+
+/** Simge, ad, tek cümle ve mağaza düğmeleri: afişlerin altında ve iç sayfalardaki uygulama listelerinde. */
+export function AppRow({app, as: Name = 'h3'}: {app: App; as?: 'h2' | 'h3'}) {
+  const lang = useLang();
+  return (
+    <div className="flex items-start gap-3">
+      <img src={app.icon} alt="" width={256} height={256} loading="lazy" decoding="async" className="size-12 shrink-0 rounded-[11px]" />
+      <a href={appPath(app, lang)} className="min-w-0 flex-1">
+        <Name className="text-[1rem] leading-[1.3] font-bold text-ink">{shortName(app)}</Name>
+        <p className="text-[0.84375rem] leading-[1.35] text-ink/75">{app.tagline}</p>
+      </a>
+      <div className="shrink-0">
+        <Stores app={app} />
+      </div>
+    </div>
   );
 }
 
@@ -94,7 +111,7 @@ function Poster({app, large, first, eager}: {app: App; large: boolean; first: bo
     <li className={large ? 'md:col-span-3' : 'md:col-span-2'}>
       <article onMouseEnter={loop ? undefined : hover.enter} onMouseLeave={loop ? undefined : hover.leave}>
         {/* Alttaki ad da aynı sayfaya gider; klavyeyle iki kez durulmasın. */}
-        <a href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-video overflow-hidden rounded-[18px] bg-void-2">
+        <a href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-video overflow-hidden rounded-[18px] bg-panel">
           {loop ? (
             <LoopClip src={loop} />
           ) : (
@@ -104,15 +121,8 @@ function Poster({app, large, first, eager}: {app: App; large: boolean; first: bo
             </>
           )}
         </a>
-        <div className="mt-3 flex items-start gap-3">
-          <img src={app.icon} alt="" width={256} height={256} loading="lazy" decoding="async" className="size-12 shrink-0 rounded-[11px]" />
-          <a href={href} className="min-w-0 flex-1">
-            <h2 className="text-[1rem] leading-[1.3] font-bold text-white">{shortName(app)}</h2>
-            <p className="text-[0.84375rem] leading-[1.35] text-mist/75">{app.tagline}</p>
-          </a>
-          <div className="shrink-0">
-            <Stores app={app} />
-          </div>
+        <div className="mt-3">
+          <AppRow app={app} as="h2" />
         </div>
       </article>
     </li>
@@ -139,7 +149,7 @@ export function Wall() {
   return (
     <section id="uygulamalar" aria-labelledby="uygulamalar-title" className="mx-auto max-w-[75rem] px-[1.125rem] pt-2 pb-16 md:px-8 md:pt-4 md:pb-20">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-        <h1 id="uygulamalar-title" className="font-display text-[1.3125rem] leading-[1.15] font-semibold tracking-[-0.02em] text-white md:text-[1.75rem]">
+        <h1 id="uygulamalar-title" className="font-display text-[1.3125rem] leading-[1.15] font-semibold tracking-[-0.02em] text-ink md:text-[1.75rem]">
           <span className="sr-only">{brand.name}: </span>
           {shelf.heading}
         </h1>
@@ -150,7 +160,7 @@ export function Wall() {
               type="button"
               aria-pressed={who === a.id}
               onClick={() => setWho(a.id)}
-              className={`${PILL} shrink-0 cursor-pointer px-[1.0625rem] ${who === a.id ? 'bg-white text-void' : 'bg-[#f1eefc] text-white hover:bg-[#e4defa]'}`}
+              className={`${PILL} shrink-0 cursor-pointer px-[1.0625rem] ${who === a.id ? 'bg-ink text-paper' : 'bg-lilac text-ink hover:bg-lilac-2'}`}
             >
               {a.label}
             </button>

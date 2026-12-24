@@ -16,11 +16,6 @@ const note = 'Google-Play-Version im geschlossenen Test';
 const langNames: Record<string, string> = {tr: 'Türkisch', en: 'Englisch', de: 'Deutsch', es: 'Spanisch', fr: 'Französisch', it: 'Italienisch', pt: 'Portugiesisch', ru: 'Russisch', ja: 'Japanisch', ko: 'Koreanisch', id: 'Indonesisch'};
 
 export const de: Content = {
-  nav: [
-    {label: 'Apps', href: '#uygulamalar'},
-    {label: 'Fragen', href: '#sorular'},
-    {label: 'Demnächst', href: '#sirada'},
-  ],
   audiences: [
     {id: 'hepsi', label: 'Alle'},
     {id: 'cocuk', label: 'Kinder und Familie'},
@@ -33,7 +28,7 @@ export const de: Content = {
       name: 'Pofito: English Games for Kids',
       title: 'Pofito: Englisch-Spiele für Kinder (3-8 Jahre)',
       category: 'Englisch-Lernspiel für Kinder (3-8 Jahre)',
-      kind: 'Spiel · ANDROID und iPHONE',
+      kind: 'Spiel · Android und iPhone',
       tagline: 'Englisch lernen, ganz nebenbei beim Spielen.',
       summary: '41 gesprochene Englisch-Spiele für 3- bis 8-Jährige, ohne Lesen. Im Elternbereich: gelernte Wörter und 3 Wörter für zu Hause.',
       body: 'Pofito, unser weicher Filzfreund, und seine Freunde Mimi, Bubu und Lala machen aus den ersten englischen Wörtern ein Spiel. Kinder von 3 bis 8 Jahren tippen, ziehen, lassen Ballons platzen und bauen Türme und hören dabei klare englische Wörter. Lesen ist nicht nötig: Anleitungen werden gesprochen. Der Elternbereich ist auf Englisch oder Türkisch.',
@@ -109,7 +104,7 @@ export const de: Content = {
     },
     bocukroll: {
       category: 'Action- und Rennspiel',
-      kind: 'Spiel · ANDROID und Browser',
+      kind: 'Spiel · Android und Browser',
       tagline: 'Die ganze Nachbarschaft jagt dich mit dem Hausschuh.',
       summary: 'Flieh als Kakerlake bergab oder jag sie mit dem Hausschuh. Mit Raumcode gegen Freunde, auf dem Handy oder im Browser.',
       body: 'Du bist eine Kakerlake, und dein einziger Ausweg ist der Gully unten am Hang. Eine physikbasierte Verfolgungsjagd zum Lachen: Fallen, Rollen und Überschlagen sind das Beste daran.',
@@ -124,7 +119,7 @@ export const de: Content = {
     },
     tadaroo: {
       category: 'Bewegungsspiel für Familien mit der Kamera',
-      kind: 'Spiel · ANDROID',
+      kind: 'Spiel · Android',
       tagline: 'Dein Körper ist der Controller.',
       summary: 'Stell das Handy unter den Fernseher, tritt zurück und spiel mit deinem Körper: X ausweichen, durch die Wand schlüpfen, Pose machen. Kein Controller, kein Zusatzgerät.',
       body: 'Tadaroo sieht deine Bewegungen über die Frontkamera des Handys und macht dein Wohnzimmer zum Spielzimmer. Stell das Handy unter den Fernseher oder auf ein Regal, übertrage den Bildschirm auf den Fernseher und tritt ein, zwei Schritte zurück. Weiche den roten X aus, forme die Figur in der heranrollenden Wand, lauf weg, bevor die Kamera dich knipst. Ein oder zwei Spieler gleichzeitig, Eltern und Kind spielen zusammen. Die Spielsprache ist Englisch.',
@@ -141,7 +136,7 @@ export const de: Content = {
     sumshot: {
       name: 'Sumshot: Zahlenrätsel',
       category: 'Zahlenrätselspiel',
-      kind: 'Spiel · ANDROID',
+      kind: 'Spiel · Android',
       tagline: 'Tippen, fliegen, verschmelzen.',
       summary: 'Tippe auf ein Plättchen, es fliegt in Pfeilrichtung; trifft es dieselbe Zahl, verschmelzen sie. 150 Level für 2048-Fans.',
       body: 'Jedes Plättchen hat einen Pfeil; tippst du darauf, fliegt es in diese Richtung. Trifft es dieselbe Zahl, verschmelzen beide und verdoppeln sich; trifft es etwas anderes, prallt es ohne Strafe zurück. Finde die richtige Reihenfolge und erreiche die Zielzahl. Für Fans von 2048 und Zahlen-Merge-Spielen.',
@@ -155,7 +150,7 @@ export const de: Content = {
     },
     wordfling: {
       category: 'Worträtselspiel (Englisch und Türkisch)',
-      kind: 'Spiel · ANDROID',
+      kind: 'Spiel · Android',
       tagline: 'Buchstaben fliegen lassen, Wort vervollständigen.',
       summary: 'Tippe auf einen Buchstaben, er fliegt in Pfeilrichtung; in der richtigen Reihenfolge entsteht das Wort. Ein Worträtsel auf Englisch und Türkisch.',
       body: 'Tippe auf einen Buchstaben, und er fliegt in Pfeilrichtung. Ist er als Nächstes dran, rastet er im Wort ein; wird er später gebraucht, wartet er im Regal oder in einer Tasse. Tippst du auf einen blockierten Buchstaben, prallt er ab, also finde die richtige Reihenfolge. Spielbar auf Englisch und Türkisch.',
@@ -173,7 +168,7 @@ export const de: Content = {
     tileriff: {
       name: 'TileRiff: Merge Number Puzzle',
       category: 'Zahlen-Merge-Rätsel',
-      kind: 'Spiel · ANDROID und iPHONE',
+      kind: 'Spiel · Android und iPhone',
       tagline: 'Ein Tipp, eine Kettenreaktion.',
       summary: 'Plättchen landen im Regal, gleiche Zahlen verschmelzen in Ketten: Aus 32 16 8 4 plus 4 wird 64. 200 Level, ohne Werbung.',
       body: 'Tippe auf ein Plättchen, und es fliegt in Pfeilrichtung. Ist der Weg frei, verlässt es das Brett und landet rechts im Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter: Aus 32 16 8 4 und noch einer 4 wird in einem Zug 64. Räume das Brett, bevor das Regal voll ist. Kettenreaktionen für 2048-Fans. Das Spiel ist auf Türkisch und Englisch.',
@@ -190,7 +185,7 @@ export const de: Content = {
     tallytracks: {
       name: 'Tally Tracks: Zug-Rätsel',
       category: 'Sechseck-Zug- und Zahlenrätsel',
-      kind: 'Spiel · ANDROID',
+      kind: 'Spiel · Android',
       tagline: 'Leg die Strecke, schick den Zug los.',
       summary: 'Zieh Sechseckteile und ordne Zahlen derselben Farbe 1, 2, 3; ist das Brett voll, fährt eine Spielzeugbahn deine Strecke.',
       body: 'Zieh eines der drei Teile aus der Ablage aufs Sechseck-Brett. Zahlen derselben Farbe müssen der Reihe nach Nachbarn sein: 1, 2, 3 … Fülle jedes Feld, und die Spielzeugbahn fährt über die Schienen, die du gelegt hast. Jedes Level hat genau eine Lösung. Kein Timer, keine Leben, verlieren geht nicht; Rückgängig ist immer kostenlos.',
@@ -206,7 +201,7 @@ export const de: Content = {
     },
     yks: {
       category: 'Lerntracker für die YKS (TYT/AYT)',
-      kind: 'App · ANDROID und iPHONE',
+      kind: 'App · Android und iPhone',
       tagline: 'Schluss mit dem Notizheft.',
       summary: 'Hake TYT- und AYT-Themen Fach für Fach ab, zähle gelöste Aufgaben und sieh deinen Stand auf einen Blick.',
       body: 'Verfolge die TYT- und AYT-Themen Fach für Fach, notiere gelöste Aufgaben und sieh auf einen Blick, wo du stehst. Für Schülerinnen und Schüler, die sich auf die YKS vorbereiten, die türkische Hochschulaufnahmeprüfung.',
@@ -221,7 +216,7 @@ export const de: Content = {
     },
     kpss: {
       category: 'Lerntracker für KPSS und AGS',
-      kind: 'App · ANDROID und iPHONE',
+      kind: 'App · Android und iPhone',
       tagline: 'Fertig gelernt oder nur angefangen?',
       summary: 'Verfolge aktuelle KPSS- und AGS-Themen in einer Liste: gelernt, geübt, wiederholt.',
       body: 'Hake die aktuellen KPSS- und AGS-Themen auf einer Liste ab: gelernt, geübt, wiederholt. Sieh auf einen Blick, welche Themen fertig und welche halb erledigt sind. Die KPSS ist die türkische Prüfung für den öffentlichen Dienst, die AGS die Auswahlprüfung für Lehrkräfte.',
@@ -236,7 +231,7 @@ export const de: Content = {
     },
     yol: {
       category: 'Gesprochene Verkehrswarnung',
-      kind: 'App · ANDROID',
+      kind: 'App · Android',
       tagline: 'Ist die Straße frei? Du erfährst es beim Einsteigen.',
       summary: 'Beim Einsteigen prüft die App den Verkehr auf deiner täglichen Strecke und sagt es laut an. Kein Blick aufs Display nötig.',
       body: 'Sobald du ins Auto steigst, prüft die App den Verkehr auf deiner täglichen Strecke und sagt es laut: „Straße frei.“ oder „Stau.“ Du musst die App nicht öffnen und nicht aufs Display schauen.',
@@ -254,11 +249,9 @@ export const de: Content = {
     heading: 'Spiele und Apps',
     filter: 'Kategorie',
     count: (n: number) => `${n} ${n === 1 ? 'App' : 'Apps'}`,
-    open: 'Ansehen',
     play: 'Abspielen',
-    see: 'Zu den Apps',
     test: 'Mittesten',
-    status: {live: 'Bei Google Play', testing: 'Im geschlossenen Test', soon: 'Demnächst'},
+    status: {live: 'Bei Google Play', apple: 'Im App Store', testing: 'Im geschlossenen Test', soon: 'Demnächst'},
   },
   download: {
     eyebrow: 'Download',
@@ -297,7 +290,7 @@ export const de: Content = {
     heading: 'Das Regal ist noch nicht voll.',
     body: 'Neue Apps sind unterwegs und erscheinen hier, sobald sie verfügbar sind. Bis dahin: Probier sie alle aus.',
     links: [
-      {label: 'POFITO STUDIO bei Google Play', href: links.play},
+      {label: 'Pofito Studio bei Google Play', href: links.play},
       {label: 'YouTube-Kanal', href: links.youtube},
     ],
   },
@@ -598,11 +591,7 @@ export const de: Content = {
     },
   ],
   ui: {
-    toTop: 'nach oben',
     homeLabel: 'Startseite',
-    mainMenu: 'Hauptmenü',
-    menu: 'Menü',
-    close: 'Schließen',
     studioNav: 'Studio',
     studioPages: 'Studio-Seiten',
     home: 'Startseite',

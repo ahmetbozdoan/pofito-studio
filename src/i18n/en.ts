@@ -16,11 +16,6 @@ const note = 'Google Play version in closed testing';
 const langNames: Record<string, string> = {tr: 'Turkish', en: 'English', de: 'German', es: 'Spanish', fr: 'French', it: 'Italian', pt: 'Portuguese', ru: 'Russian', ja: 'Japanese', ko: 'Korean', id: 'Indonesian'};
 
 export const en: Content = {
-  nav: [
-    {label: 'Apps', href: '#uygulamalar'},
-    {label: 'Questions', href: '#sorular'},
-    {label: 'Coming up', href: '#sirada'},
-  ],
   audiences: [
     {id: 'hepsi', label: 'All'},
     {id: 'cocuk', label: 'Kids and family'},
@@ -33,7 +28,7 @@ export const en: Content = {
       name: 'Pofito: English Games for Kids',
       title: 'Pofito: English Games for Kids Aged 3-8',
       category: 'English learning game for kids (ages 3-8)',
-      kind: 'Game · ANDROID and iPHONE',
+      kind: 'Game · Android and iPhone',
       tagline: 'English words, learned through play.',
       summary: '41 spoken English games for ages 3-8; no reading needed. A parent area shows the words your child met and 3 words to try at home.',
       body: 'Pofito, our soft felt friend, and pals Mimi, Bubu and Lala turn first English words into games. Children aged 3 to 8 tap, drag, pop balloons and build towers, hearing clear English words as they play. No reading needed: instructions are spoken.',
@@ -109,7 +104,7 @@ export const en: Content = {
     },
     bocukroll: {
       category: 'Action racing game',
-      kind: 'Game · ANDROID and browser',
+      kind: 'Game · Android and browser',
       tagline: 'The whole neighbourhood is after you with a slipper.',
       summary: 'Be the cockroach fleeing downhill, or chase it with a slipper. Race friends with a room code, on your phone or in the browser.',
       body: 'You are a cockroach, and your only way out is the drain at the bottom of the hill. A physics-driven, laugh-out-loud chase: falling, rolling and flipping are the best part.',
@@ -124,7 +119,7 @@ export const en: Content = {
     },
     tadaroo: {
       category: 'Family motion game played with the camera',
-      kind: 'Game · ANDROID',
+      kind: 'Game · Android',
       tagline: 'Your body is the controller.',
       summary: 'Put your phone under the TV, step back and play with your body: dodge the X’s, slip through the wall, strike a pose. No controller, no extra device.',
       body: 'Tadaroo sees your moves through the phone’s front camera and turns your living room into a game room. Put the phone under the TV or on a shelf, cast the screen to the TV and take a step or two back. Dodge the red X’s, make the shape in the incoming wall, run before the camera snaps your picture. One or two players at the same time, so a parent and a child can play together.',
@@ -141,7 +136,7 @@ export const en: Content = {
     sumshot: {
       name: 'Sumshot: Number Merge Puzzle',
       category: 'Number puzzle game',
-      kind: 'Game · ANDROID',
+      kind: 'Game · Android',
       tagline: 'Tap, fling, merge.',
       summary: 'Tap a tile and it flies the way its arrow points; hit the same number and they merge. 150 handcrafted levels for 2048 fans.',
       body: 'Every tile has an arrow; tap it and it flies that way. If it hits the same number, the two merge and double; if it hits anything else, it bounces back with no penalty. Find the right order and make the target number. Made for fans of 2048 and number merge games.',
@@ -155,7 +150,7 @@ export const en: Content = {
     },
     wordfling: {
       category: 'Word puzzle game (English and Turkish)',
-      kind: 'Game · ANDROID',
+      kind: 'Game · Android',
       tagline: 'Fling the letters, finish the word.',
       summary: 'Tap a letter and it flies the way its arrow points; throw them in order to finish the word. A word puzzle in English and Turkish.',
       body: 'Tap a letter and it flies where its arrow points. If it is next in the word, it slots in; if you need it later, it waits on the shelf or in a mug. Tap a blocked letter and it crashes, so find the right order. Play in English or Turkish.',
@@ -173,7 +168,7 @@ export const en: Content = {
     tileriff: {
       name: 'TileRiff: Merge Number Puzzle',
       category: 'Merge number puzzle game',
-      kind: 'Game · ANDROID and iPHONE',
+      kind: 'Game · Android and iPhone',
       tagline: 'One tap, a chain reaction.',
       summary: 'Tiles land on a shelf and matching numbers chain-merge: add a 4 to 32 16 8 4 and get 64. 200 levels, no ads.',
       body: 'Tap a tile and it flies the way its arrow points. If the path is clear it leaves the board and lands on the right end of the shelf; if the two right-most numbers match they merge, and the chain keeps going: a shelf of 32 16 8 4 plus one more 4 becomes 64 in a single move. Clear the board before the shelf fills up. Chain merges for 2048 fans.',
@@ -190,7 +185,7 @@ export const en: Content = {
     tallytracks: {
       name: 'Tally Tracks: Train Puzzle',
       category: 'Hex train and number puzzle',
-      kind: 'Game · ANDROID',
+      kind: 'Game · Android',
       tagline: 'Lay your line, send the train.',
       summary: 'Drag hex pieces and line up same-color numbers 1, 2, 3; when the board is full, a toy train rides your track.',
       body: 'Drag one of the three pieces from your tray onto the hex board. Numbers of the same color must be neighbors in order: 1, 2, 3… Fill every cell, and the toy train rides the tracks you laid. Each level has exactly one solution. No timer, no lives, no way to lose; undo is always free.',
@@ -206,7 +201,7 @@ export const en: Content = {
     },
     yks: {
       category: 'YKS (TYT/AYT) study tracker',
-      kind: 'App · ANDROID and iPHONE',
+      kind: 'App · Android and iPhone',
       tagline: 'Ditch the notebook.',
       summary: 'Tick off TYT and AYT topics subject by subject, count the questions you solve, and see where you stand on one screen.',
       body: 'Track TYT and AYT topics subject by subject, log the questions you solve and see where you left off at a glance. Made for students preparing for YKS, Türkiye’s university entrance exam.',
@@ -221,7 +216,7 @@ export const en: Content = {
     },
     kpss: {
       category: 'KPSS and AGS study tracker',
-      kind: 'App · ANDROID and iPHONE',
+      kind: 'App · Android and iPhone',
       tagline: 'Did you finish it, or just study it?',
       summary: 'Track current KPSS and AGS topics in one list: studied, practised, revised.',
       body: 'Tick off current KPSS and AGS topics on one list: studied, practised, revised. See which topics are done and which are half-finished at a glance. KPSS is Türkiye’s public service exam; AGS is the teacher selection exam.',
@@ -236,7 +231,7 @@ export const en: Content = {
     },
     yol: {
       category: 'Spoken traffic alert',
-      kind: 'App · ANDROID',
+      kind: 'App · Android',
       tagline: 'Is the road clear? Find out as you get in.',
       summary: 'When you get in the car, it checks traffic on your daily route and tells you out loud. No need to look at the screen.',
       body: 'The moment you get in the car, it checks the traffic on the route you drive every day and says it out loud: “Road clear.” or “Traffic ahead.” No need to open the app or look at the screen.',
@@ -254,11 +249,9 @@ export const en: Content = {
     heading: 'Games and apps',
     filter: 'Category',
     count: (n: number) => `${n} app${n === 1 ? '' : 's'}`,
-    open: 'View',
     play: 'Play',
-    see: 'See the apps',
     test: 'Join the test',
-    status: {live: 'On Google Play', testing: 'In closed testing', soon: 'Coming soon'},
+    status: {live: 'On Google Play', apple: 'On the App Store', testing: 'In closed testing', soon: 'Coming soon'},
   },
   download: {
     eyebrow: 'Download',
@@ -297,7 +290,7 @@ export const en: Content = {
     heading: 'The shelf isn’t full yet.',
     body: 'New apps are on the way and will appear here as they launch. Until then, try them all.',
     links: [
-      {label: 'POFITO STUDIO on Google Play', href: links.play},
+      {label: 'Pofito Studio on Google Play', href: links.play},
       {label: 'YouTube channel', href: links.youtube},
     ],
   },
@@ -598,11 +591,7 @@ export const en: Content = {
     },
   ],
   ui: {
-    toTop: 'back to top',
     homeLabel: 'home',
-    mainMenu: 'Main menu',
-    menu: 'Menu',
-    close: 'Close',
     studioNav: 'Studio',
     studioPages: 'Studio pages',
     home: 'Home',

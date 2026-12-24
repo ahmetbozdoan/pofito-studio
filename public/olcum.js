@@ -54,14 +54,14 @@
     bar = document.createElement('div');
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', t[3]);
-    bar.style.cssText = 'position:fixed;z-index:2147483000;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:0 auto;max-width:560px;padding:14px 16px;border-radius:16px;background:rgba(21,18,38,.96);color:#f4efe6;box-shadow:0 10px 40px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);font:14px/1.45 Manrope,system-ui,sans-serif';
+    bar.style.cssText = 'position:fixed;z-index:2147483000;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:0 auto;max-width:560px;padding:14px 16px;border-radius:16px;background:#fff;color:#1c1638;box-shadow:0 10px 40px rgba(28,22,56,.22);border:1px solid #dcd5f8;font:14px/1.45 Manrope,system-ui,sans-serif';
     var p = document.createElement('p');
     p.style.cssText = 'margin:0 0 12px';
     p.textContent = t[0] + ' ';
     var more = document.createElement('a');
     more.href = t[4];
     more.textContent = t[3];
-    more.style.cssText = 'color:#ffc46b';
+    more.style.cssText = 'color:#5a3fd0';
     p.appendChild(more);
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end';
@@ -69,7 +69,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = label;
-      b.style.cssText = 'cursor:pointer;border-radius:999px;padding:9px 18px;font:600 14px Manrope,system-ui,sans-serif;' + (primary ? 'background:#ffc46b;color:#0c0a17;border:0' : 'background:transparent;color:#f4efe6;border:1px solid rgba(255,255,255,.3)');
+      b.style.cssText = 'cursor:pointer;border-radius:999px;padding:9px 18px;font:600 14px Manrope,system-ui,sans-serif;' + (primary ? 'background:#5a3fd0;color:#fff;border:0' : 'background:transparent;color:#1c1638;border:1px solid #a9a3c0');
       b.addEventListener('click', function () {
         write(value);
         bar.remove();

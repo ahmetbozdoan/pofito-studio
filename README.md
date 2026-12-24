@@ -244,7 +244,7 @@ Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle s�
 
 Ana sayfa bir uygulama mağazası gibi: kategori düğmeleri ve afiş duvarı. Mağaza düğmeleri telefonda o telefonun mağazasını, bilgisayarda yayında olan mağazaları gösterir.
 
-**Kullanılanlar:** React 19, TypeScript, Vite 6, Tailwind CSS 4, yumuşak kaydırma için Lenis.
+**Kullanılanlar:** React 19, TypeScript, Vite 6, Tailwind CSS 4.
 
 ### Çalıştırma
 

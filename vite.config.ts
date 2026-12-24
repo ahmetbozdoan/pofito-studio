@@ -37,7 +37,7 @@ function storeRedirect(app: App): string {
 <link rel="canonical" href="${SITE}/${app.slug}/" />
 <script>(function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
 location.replace(/Android/i.test(u)?${JSON.stringify(android)}:ios?${JSON.stringify(ios)}:${JSON.stringify(page)});})();</script>
-<style>body{font:16px/1.5 system-ui,sans-serif;background:#0c0a17;color:#e8e6f0;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#f5d76e}</style>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#fff;color:#1c1638;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#5a3fd0}</style>
 </head><body><main><p>${esc(app.name)}</p><p>${links}</p></main></body></html>
 `;
 }
@@ -90,9 +90,8 @@ function appPages(): Plugin {
           .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
           .replace('<meta property="og:type"', `<meta property="og:locale" content="${LOCALE[lang]}" />\n    ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}" />`).join('\n    ')}\n    <meta property="og:type"`);
         if (o.image) html = html.replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}${o.image}`);
-        // Ana sayfa açık renkli ve ilk afişi önceden yükler; diğer sayfalar koyu.
-        if (o.home) html = html.replace('<html ', '<html data-theme="light" ').replace('<meta name="theme-color" content="#0c0a17"', '<meta name="theme-color" content="#ffffff"');
-        else html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '');
+        // İlk afiş yalnız ana sayfada: diğer sayfalarda önceden yükleme.
+        if (!o.home) html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '');
         return {html, path};
       };
       const inject = (html: string, body: string, ld: object) =>
@@ -207,7 +206,7 @@ function linkPage(lang: Lang) {
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#0c0a17" />
+    <meta name="theme-color" content="#ffffff" />
     <title>${t.title} · ${esc(brand.name)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta property="og:title" content="${t.title} · ${esc(brand.name)}" />
@@ -222,41 +221,40 @@ function linkPage(lang: Lang) {
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
       *{box-sizing:border-box;margin:0}
-      body{background:#0c0a17;color:#d8d2e6;font:16px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+      body{background:#fff;color:#1c1638;font:16px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
       main{max-width:440px;margin:0 auto}
       header{text-align:center;margin-bottom:24px}
       header img{width:76px;height:76px;border-radius:20px}
-      h1{font:600 1.35rem/1.2 Unbounded,"Arial Black",sans-serif;color:#fff;letter-spacing:.02em;margin-top:12px}
-      header p{color:#8f88a6;margin-top:6px;font-size:.95rem}
+      h1{font:600 1.35rem/1.2 Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;margin-top:12px}
+      header p{color:#5d557d;margin-top:6px;font-size:.95rem}
       .ara{position:relative;margin-bottom:16px}
       .ara[hidden],.yok[hidden],.card[hidden],.ara button[hidden]{display:none}
-      .ara svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#8f88a6;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
-      .ara input{width:100%;font:inherit;font-size:1rem;color:#fff;background:#151226;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:13px 46px 13px 44px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
-      .ara input::placeholder{color:#6f6987}
-      .ara input:focus{border-color:#ffc46b;box-shadow:0 0 0 4px rgba(255,196,107,.14)}
+      .ara svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#5d557d;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+      .ara input{width:100%;font:inherit;font-size:1rem;color:#1c1638;background:#f6f4fd;border:1px solid #dcd5f8;border-radius:999px;padding:13px 46px 13px 44px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+      .ara input::placeholder{color:#5d557d}
+      .ara input:focus{border-color:#5a3fd0;box-shadow:0 0 0 4px rgba(90,63,208,.15)}
       .ara input::-webkit-search-cancel-button{-webkit-appearance:none}
-      .ara button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#d8d2e6;font-size:1.1rem;line-height:1;cursor:pointer}
-      .yok{text-align:center;color:#8f88a6;padding:22px 0}
+      .ara button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:#ece8fb;color:#1c1638;font-size:1.1rem;line-height:1;cursor:pointer}
+      .yok{text-align:center;color:#5d557d;padding:22px 0}
       ul{list-style:none;padding:0;display:grid;gap:14px}
-      .card{background:#151226;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:12px 14px;align-items:start}
+      .card{background:#f6f4fd;border-radius:18px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:12px 14px;align-items:start}
       .card img{border-radius:15px}
-      h2{font-size:1.05rem;line-height:1.3;color:#fff;font-weight:700}
-      .txt p{font-size:.9rem;color:#b9b2cc;margin-top:4px}
+      h2{font-size:1.05rem;line-height:1.3;font-weight:700}
+      .txt p{font-size:.9rem;color:#5d557d;margin-top:4px}
       .stores{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      .btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#ffc46b;color:#0c0a17;text-decoration:none;border-radius:16px;padding:9px 10px;min-height:54px}
+      .btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#e4defa;color:#1c1638;text-decoration:none;border-radius:16px;padding:9px 10px;min-height:54px}
       .btn:active{transform:scale(.97)}
-      .btn.apple{background:#fff}
       .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
       .btn span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
       .btn small{font-size:.68rem;font-weight:600;opacity:.75}
       .btn b{font-size:.98rem;font-weight:700;white-space:nowrap}
-      .btn.off{background:transparent;color:#6f6987;border:1px dashed rgba(255,255,255,.18)}
-      .more{grid-column:1/-1;text-align:center;color:#8f88a6;font-size:.85rem;text-decoration:none;margin-top:-4px}
-      footer{text-align:center;margin-top:26px;font-size:.85rem;color:#8f88a6}
-      footer a{color:#d8d2e6}
+      .btn.off{background:transparent;color:#5d557d;border:1px dashed #b9b0dc}
+      .more{grid-column:1/-1;text-align:center;color:#5d557d;font-size:.85rem;text-decoration:none;margin-top:-4px}
+      footer{text-align:center;margin-top:26px;font-size:.85rem;color:#5d557d}
+      footer a{color:#1c1638}
       .langs{margin-top:14px;letter-spacing:.08em}
-      .langs a{color:#8f88a6;text-decoration:none}
-      .langs b{color:#ffc46b}
+      .langs a{color:#5d557d;text-decoration:none}
+      .langs b{color:#5a3fd0}
     </style>
   </head>
   <body>
@@ -438,15 +436,15 @@ function notFound(base: string) {
   const list = tr.apps.map((a) => `<li><a href="/${a.slug}/">${esc(a.name)}</a> <span>${esc(a.category.label)}</span></li>`).join('\n        ');
   return `${head}
     <style>
-      body{margin:0;min-height:100vh;background:#0c0a17;color:#d8d2e6;font-family:Manrope,system-ui,sans-serif;display:grid;place-items:center}
+      body{margin:0;min-height:100vh;background:#fff;color:#1c1638;font-family:Manrope,system-ui,sans-serif;display:grid;place-items:center}
       main{max-width:36rem;padding:3rem 1.5rem}
-      h1{font-family:Unbounded,system-ui,sans-serif;font-size:clamp(1.75rem,5vw,2.5rem);margin:.5rem 0 1rem;color:#fff}
-      p{line-height:1.6;color:#c9c4dd}
-      .eyebrow{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:#ffc46b}
-      a{color:#fff}
-      .home{display:inline-block;margin:1rem 0 2rem;padding:.7rem 1.3rem;border-radius:999px;background:#ffc46b;color:#0c0a17;font-weight:600;text-decoration:none}
+      h1{font-family:Unbounded,system-ui,sans-serif;font-size:clamp(1.75rem,5vw,2.5rem);margin:.5rem 0 1rem;color:#1c1638}
+      p{line-height:1.6;color:#5d557d}
+      .eyebrow{font-weight:600;font-size:.875rem;color:#5a3fd0}
+      a{color:#1c1638}
+      .home{display:inline-block;margin:1rem 0 2rem;padding:.7rem 1.3rem;border-radius:999px;background:#5a3fd0;color:#fff;font-weight:600;text-decoration:none}
       ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
-      li span{color:#a39dbb;font-size:.875rem}
+      li span{color:#5d557d;font-size:.875rem}
     </style>
   </head>
   <body>

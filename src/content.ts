@@ -8,8 +8,6 @@
 
 export const brand = {
   name: 'Pofito Studio',
-  /** Büyük harfle basılan yerler için: Türkçe sayfada CSS 'i'yi 'İ' yapar. */
-  caps: 'POFITO STUDIO',
   wordmark: 'POFITO',
   suffix: 'STUDIO',
   site: 'pofitostudio.com',
@@ -23,12 +21,6 @@ export const links = {
   play: 'https://play.google.com/store/apps/developer?id=Pofito+Studio',
   youtube: 'https://www.youtube.com/@PofitoStudio',
 };
-
-export const nav = [
-  {label: 'Uygulamalar', href: '#uygulamalar'},
-  {label: 'Sorular', href: '#sorular'},
-  {label: 'Sırada', href: '#sirada'},
-];
 
 export type Still = {image: string; title: string; body: string; wide?: boolean};
 
@@ -113,7 +105,7 @@ export const apps: App[] = [
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.pofitostudio.playtime'},
     appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6848578557'},
     name: 'Pofito: İngilizce Oyunlar',
-    kind: 'Oyun · ANDROID ve iPHONE',
+    kind: 'Oyun · Android ve iPhone',
     tagline: 'Oynarken İngilizce kulağına yerleşir.',
     summary: '3-8 yaş için 41 sesli İngilizce oyun; okuma gerekmez. Ebeveyn alanında öğrendiği kelimeler ve evde birlikte denenecek 3 kelime.',
     body: 'Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. 3-8 yaş çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeleri duyar. Okuma bilmek gerekmez: yönergeler sesli verilir.',
@@ -199,7 +191,7 @@ export const apps: App[] = [
     for: ['oyun'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.bocuk.roll'},
     name: 'Böcük Roll',
-    kind: 'Oyun · ANDROID ve tarayıcı',
+    kind: 'Oyun · Android ve tarayıcı',
     tagline: 'Bütün mahalle terlikle peşinde.',
     summary: 'Hamam böceği olup yokuştan kaç ya da terlikle kovala. Oda koduyla arkadaşlarınla aynı yarışta; telefonda ya da tarayıcıda.',
     body: 'Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizikle çalışan, bol kahkahalı bir kovalamaca: düşmek, yuvarlanmak, takla atmak işin en eğlenceli kısmı.',
@@ -228,7 +220,7 @@ export const apps: App[] = [
     for: ['cocuk', 'oyun'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.tadaroo.app'},
     name: 'Tadaroo: Family Motion Games',
-    kind: 'Oyun · ANDROID',
+    kind: 'Oyun · Android',
     tagline: 'Kumanda sensin.',
     summary: 'Telefonu TV’nin altına koy, geri çekil ve vücudunla oyna: çarpılardan kaç, duvardaki şekle gir, poz ver. Kumanda yok, ek cihaz yok.',
     body: 'Tadaroo, telefonun ön kamerasıyla hareketlerini görür ve oturma odanı oyun alanına çevirir. Telefonu TV’nin altına ya da bir rafa koy, ekranı TV’ye yansıt, bir iki adım geri çekil. Kırmızı çarpılardan kaç, yaklaşan duvardaki şekle gir, kamera kareyi yakalamadan kaç. Bir ya da iki kişi aynı anda oynar; anne baba ve çocuk birlikte. Oyunun dili İngilizce.',
@@ -261,7 +253,7 @@ export const apps: App[] = [
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.sumshot.game'},
     appStore: {status: 'testing', url: 'https://testflight.apple.com/join/rXDqPKF5'},
     name: 'Sumshot: Sayı Bulmaca Oyunu',
-    kind: 'Oyun · ANDROID',
+    kind: 'Oyun · Android',
     tagline: 'Dokun, uçsun, birleşsin.',
     summary: 'Karoya dokun, okunun yönüne uçsun; aynı sayıya çarparsa birleşir. 150 el yapımı bölüm, 2048 sevenler için.',
     body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.',
@@ -288,7 +280,7 @@ export const apps: App[] = [
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.wordfling.game'},
     appStore: {status: 'testing', url: 'https://testflight.apple.com/join/WQ9PSrhZ'},
     name: 'Wordfling: Uçan Harf Bulmacası',
-    kind: 'Oyun · ANDROID',
+    kind: 'Oyun · Android',
     tagline: 'Harfleri uçur, kelimeyi tamamla.',
     summary: 'Harfe dokun, okunun yönüne uçsun; doğru sırayla atıp kelimeyi tamamla. Türkçe ve İngilizce kelime bulmacası.',
     body: 'Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yerleşir; sonra lazımsa rafta ya da fincanda bekler. Önü kapalı harfe dokunursan çarpar; doğru sırayı bul.',
@@ -324,7 +316,7 @@ export const apps: App[] = [
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
     appStore: {status: 'live', url: 'https://apps.apple.com/app/id6847865570'},
     name: 'TileRiff: Sayı Birleştirme',
-    kind: 'Oyun · ANDROID ve iPHONE',
+    kind: 'Oyun · Android ve iPhone',
     tagline: 'Tek dokunuş, zincirleme birleşme.',
     summary: 'Karolar rafa iner, eşit sayılar zincirleme birleşir: 32 16 8 4 rafına bir 4 gelirse 64. 200 bölüm, reklamsız.',
     body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın. 2048 sevenler için zincirleme birleşme.',
@@ -359,7 +351,7 @@ export const apps: App[] = [
     for: ['oyun', 'bulmaca'],
     play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tallytracks'},
     name: 'Tally Tracks: Tren Bulmacası',
-    kind: 'Oyun · ANDROID',
+    kind: 'Oyun · Android',
     tagline: 'Hattını kur, tren yola çıksın.',
     summary: 'Altıgen parçaları sürükle, aynı renkteki sayıları 1, 2, 3 diye yan yana diz; tahta dolunca oyuncak tren senin hattından geçer.',
     body: 'Raftaki üç parçadan birini altıgen tahtaya sürükle. Aynı renkteki sayılar sırayla komşu olmalı: 1, 2, 3… Tahtanın her hücresini doldur; hat tamamlanınca oyuncak tren döşediğin raylardan geçer. Her bölümün tek bir çözümü var. Süre sayacı yok, can yok, kaybetmek yok; geri almak her zaman ücretsiz.',
@@ -392,7 +384,7 @@ export const apps: App[] = [
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.ykstakip'},
     appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6847835007'},
     name: 'YKS Konu Takip Çizelgesi',
-    kind: 'Uygulama · ANDROID ve iPHONE',
+    kind: 'Uygulama · Android ve iPhone',
     tagline: 'Defter tutmayı bırak.',
     summary: 'TYT ve AYT konularını ders ders işaretle, çözdüğün soruları say; nerede kaldığını tek ekranda gör.',
     body: 'TYT ve AYT konularını ders ders takip et, çözdüğün soruları kaydet, nerede kaldığını tek bakışta gör. Çalışma düzenin telefonunda dursun.',
@@ -421,7 +413,7 @@ export const apps: App[] = [
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.kpssagstakip'},
     appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6847859465'},
     name: 'KPSS & AGS Takip Çizelgesi',
-    kind: 'Uygulama · ANDROID ve iPHONE',
+    kind: 'Uygulama · Android ve iPhone',
     tagline: 'Bitirdin mi, yoksa sadece çalıştın mı?',
     summary: 'Güncel KPSS ve AGS konularını tek listede takip et: çalıştım, soru çözdüm, tekrar yaptım.',
     body: 'Güncel KPSS ve AGS konularını tek listede işaretle: çalıştım, soru çözdüm, tekrar yaptım. Hangi konu bitti, hangisi yarım kaldı, tek bakışta gör.',
@@ -449,7 +441,7 @@ export const apps: App[] = [
     for: ['surucu'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=app.yoldurumu'},
     name: 'Yol Durumu: Trafik Uyarısı',
-    kind: 'Uygulama · ANDROID',
+    kind: 'Uygulama · Android',
     tagline: 'Yol açık mı? Binince öğren.',
     summary: 'Arabaya binince her gün kullandığın yolun trafiğine bakar ve sesle söyler. Ekrana bakman gerekmez.',
     body: 'Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle söyler: “Yol açık.” ya da “Trafik var.” Uygulamayı açman, ekrana bakman gerekmez.',
@@ -475,11 +467,9 @@ export const shelf = {
   heading: 'Oyunlar ve uygulamalar',
   filter: 'Kategori',
   count: (n: number) => `${n} uygulama`,
-  open: 'İncele',
   play: 'Oynat',
-  see: 'Uygulamalara bak',
   test: 'Teste katıl',
-  status: {live: 'Google Play’de', testing: 'Kapalı testte', soon: 'Yakında'},
+  status: {live: 'Google Play’de', apple: 'App Store’da', testing: 'Kapalı testte', soon: 'Yakında'},
 };
 
 /** İndirme kutusu: ziyaretçinin cihazına göre değişir. */
@@ -508,7 +498,7 @@ export const next = {
   heading: 'Raf daha dolmadı.',
   body: 'Yeni uygulamalar yolda. Yayına girdikçe bu sayfaya eklenecek; o zamana kadar hepsini denemek serbest.',
   links: [
-    {label: 'Google Play’de POFITO STUDIO', href: links.play},
+    {label: 'Google Play’de Pofito Studio', href: links.play},
     {label: 'YouTube kanalı', href: links.youtube},
   ],
 };
@@ -882,11 +872,7 @@ export const infoTitle = (page: Info) => `${page.title ?? page.label} · ${brand
 
 /** Bileşenlerdeki küçük yazılar: menü, erişilebilirlik etiketleri, dil adları. */
 export const ui = {
-  toTop: 'başa dön',
   homeLabel: 'ana sayfa',
-  mainMenu: 'Ana menü',
-  menu: 'Menü',
-  close: 'Kapat',
   studioNav: 'Stüdyo',
   studioPages: 'Stüdyo sayfaları',
   home: 'Ana sayfa',
@@ -912,5 +898,5 @@ export const meta = {
 };
 
 /** Bir dilin bütün sözleri. Türkçe paket buradaki değerlerdir; diğerleri src/i18n altında. */
-export const tr = {nav, audiences, apps, shelf, download, ask, next, footer, info, ui, meta};
+export const tr = {audiences, apps, shelf, download, ask, next, footer, info, ui, meta};
 export type Content = typeof tr;
