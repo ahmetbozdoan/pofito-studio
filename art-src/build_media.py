@@ -170,8 +170,8 @@ def trio_poster(shots, bg, glow_rgb):
     return im
 
 
-SUM = PUZ / "sumshot" / "build" / "store"
-Image.open(SUM / "icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sumshot/icon.webp"), "WEBP", quality=90)
+SUM = PUZ / "sumshot" / "godot" / "art"
+Image.open(SUM / "store_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sumshot/icon.webp"), "WEBP", quality=90)
 # 0.4.0 arayüzü (19 Aralık 2026, koyu "Atış Hattı" teması): oyundan çekilen temiz kareler (Türkçe arayüz);
 # 1 bölüm 12, 2 zor bölüm 45, 3 ana ekran, 4 yüzeyler. Döngü videosu da aynı klasörde (dongu.mp4/.jpg).
 SUM3 = SRC / "video-out" / "sumshot3"
