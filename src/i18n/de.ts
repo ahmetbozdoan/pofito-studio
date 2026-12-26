@@ -199,6 +199,23 @@ export const de: Content = {
         ['Sammle deine Lieblingswagen', 'Mit jedem Kapitel kommen neue Loks und Ladungen dazu.'],
       ],
     },
+    sondolmus: {
+      name: 'Son Dolmuş: Night Bus Horror',
+      category: 'Nächtlicher Minibus-Horror aus der Ich-Perspektive',
+      kind: 'Spiel · Android',
+      tagline: 'Mensch? Einsteigen lassen. Sonst Tür zu.',
+      summary: 'Du fährst den letzten Minibus der Nacht. Schau, wer wartet: Menschen lässt du einsteigen, bei allen anderen schließt du die Tür. Manche verwandeln sich unterwegs. Nicht für Kinder unter 13 Jahren.',
+      body: 'Son Dolmuş (The Last Minibus) ist ein kurzes Horrorspiel. An der Haltestelle wartet jemand. Vielleicht ist ein Arm zu lang, der Hals hängt zur Seite oder die Augen sind ganz weiß; reagierst du zu spät, kommt es herein. Lässt du einen Menschen stehen, gibt es eine Beschwerde; nach drei Beschwerden verlierst du die Linie. Manche steigen als Menschen ein und verwandeln sich unterwegs: Zuerst husten sie. Finde im Spiegel, wer hustet, und setz die Person ab, wenn sich ihr Gesicht verändert. Kein Blut; es gibt Schreckmomente und flackerndes Licht, bei lichtempfindlicher Epilepsie ist Vorsicht geboten.',
+      facts: ['Fünf Nächte, jede mit einer neuen Regel, und ein Finale', 'Kurze Fahrten, mit einer Hand spielbar', 'Weitere Modi: Ansturm, Gewitter, Einer von uns, Fahrt des Tages', 'Keine Werbung; Schmuckteile für den Minibus bringen keinen Vorteil', 'Auch offline spielbar (außer im Chat-Modus)', 'Spielsprachen: Türkisch und Englisch', 'Nicht für Kinder unter 13 Jahren: enthält Schreckmomente und flackerndes Licht'],
+      videoTitle: 'Son Dolmuş Store-Bilder: ein Fahrgast an der nächtlichen Haltestelle und das Innere des Minibusses',
+      note,
+      join: join('Das Spiel'),
+      stills: [
+        ['Mensch oder nicht?', 'Schau genau hin, wer wartet: Tür offen lassen oder schließen?'],
+        ['Finde das Husten im Spiegel', 'Verändert sich das Gesicht, halte die Sitznummer gedrückt und setz die Person ab.'],
+        ['Fünf Nächte, eine Endstation', 'Jede Nacht beginnt mit einer neuen Regel.'],
+      ],
+    },
     yks: {
       category: 'Lerntracker für die YKS (TYT/AYT)',
       kind: 'App · Android und iPhone',
@@ -326,7 +343,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen zehn Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito und TileRiff gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
+          body: ['Zurzeit stehen elf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito und TileRiff gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
@@ -500,7 +517,7 @@ export const de: Content = {
       heading: 'Datenschutzerklärung',
       lead: 'Welche Daten verarbeiten die Website und die Apps von Pofito Studio, wozu und mit wem? Kurz gesagt: keine Konten, deine Daten bleiben auf deinem Handy, Werbung und Analyse nur so weit wie nötig.',
       description: 'Datenschutzerklärung von Pofito Studio: welche Daten Website und Android-Apps verarbeiten, Werbung, Analyse und deine Rechte.',
-      updated: '15. Dezember 2026',
+      updated: '26. Dezember 2026',
       updatedIso: '2026-12-15',
       sections: [
         {
@@ -533,6 +550,7 @@ export const de: Content = {
             'Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
             'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
             'Tadaroo: keine Werbung, keine Messung und keine Internetberechtigung. Die Kamera dient nur dazu, Bewegungen beim Spielen zu erkennen; die Bilder werden auf dem Handy verarbeitet, nie gespeichert und nirgendwohin gesendet. Spieleinstellungen bleiben auf deinem Handy.',
+            'Son Dolmuş: keine Werbung. Ab Version 0.15 Messung mit GameAnalytics (zufällige Kennung, gespielte Nächte, Ausgang der Fahrt, Garagenbildschirm und Münzkäufe, Sitzungsdauer, Bildrate, Fehler, Spiel- und Betriebssystemversion); in den Einstellungen des Spiels abschaltbar. Im Chat-Modus verbindet sich das Spiel mit dem öffentlichen Chat des Twitch-Kanals, den du eingibst; Nachrichten werden nicht gespeichert. Der Spielstand bleibt auf dem Handy; Münzpakete werden über Google Play verkauft.',
             'Böcük Roll: Belohnungswerbung nur auf Wunsch der Spielenden; diese Anfragen sind als an Kinder gerichtet gekennzeichnet, nicht personalisiert und nutzen keine Werbe-ID. GameAnalytics-Messung wird verwendet. Im Online-Spiel werden Spitzname, Outfit und Spielzüge an die anderen Spielenden im Raum übertragen; der Server speichert sie nicht, einen Chat gibt es nicht.',
             'YKS Konu Takip Çizelgesi und KPSS & AGS Takip Çizelgesi: Werbung über Google AdMob und Messung mit GameAnalytics (zufällige Kennung, Gerät und Android-Version, Bildschirm- und Nutzungsereignisse, App-Fehler). Lerneinträge bleiben auf dem Handy; tägliche Erinnerungen werden auf dem Handy geplant. Sicherungen sind nur Dateien, die du selbst teilst.',
             'Yol Durumu: keine Werbung, keine Analyse. Wenn sich das Handy mit dem Autoradio verbindet, liest die App einmal den Standort und vergleicht ihn auf dem Handy. Für die Routenabfrage werden Start- und Zielpunkt, Zwischenstopps und Adresssuchen über unseren Server an Dienste von Google Maps weitergegeben; unser Server speichert sie nicht. Gespeicherte Orte, Fahrten und der Bluetooth-Name des Autoradios bleiben auf dem Handy.',
@@ -577,6 +595,7 @@ export const de: Content = {
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
             {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
           {label: 'Tally Tracks', href: 'https://pofitostudio.com/tallytracks/gizlilik.html'},
+            {label: 'Son Dolmuş', href: 'https://pofitostudio.com/sondolmus/gizlilik.html#en'},
             {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},

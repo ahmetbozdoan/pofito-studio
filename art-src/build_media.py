@@ -210,6 +210,15 @@ trio_poster([tt_shots[2], tt_shots[1], tt_shots[3]], (244, 228, 226), (226, 180,
 for i, n in enumerate((1, 2, 4), start=1):
     cover(tt_shots[n], 840, 1120, 0.0).save(out(f"media/tallytracks/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- Son Dolmuş (games/son-dolmus) ----------------------------------------------------------
+# Site çocuklara da açık: yakın plan korkunç yüzlü 2, 4 ve 6 numaralı ekranlar kullanılmaz.
+SD = ROOT.parent / "games" / "son-dolmus" / "docs" / "magaza"
+Image.open(SD / "ikon/play_icon_512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/sondolmus/icon.webp"), "WEBP", quality=90)
+sd_shots = {n: Image.open(SD / f"tr/{n}.jpg").convert("RGB") for n in (1, 3, 5, 8)}
+trio_poster([sd_shots[3], sd_shots[1], sd_shots[8]], (24, 20, 22), (150, 60, 36)).save(out("media/sondolmus/poster.jpg"), quality=86)
+for i, n in enumerate((1, 5, 8), start=1):
+    cover(sd_shots[n], 840, 1120, 0.0).save(out(f"media/sondolmus/kare-{i}.webp"), "WEBP", quality=84)
+
 # ---- Tadaroo (games/hareket-oyunu) ----------------------------------------------------------
 # Yatay (TV) Play ekranları: kapak ana menü, kareler 5:4 (1 pose wall, 2 dodge the x, 5 learn & play).
 TAD = ROOT.parent / "games" / "hareket-oyunu"

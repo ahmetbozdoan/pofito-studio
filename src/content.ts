@@ -376,6 +376,38 @@ export const apps: App[] = [
     ],
   },
   {
+    id: 'sondolmus',
+    languages: ['tr', 'en'],
+    category: {schema: 'GameApplication', label: 'Birinci şahıs gece dolmuşu korkusu'},
+    slug: 'sondolmus',
+    for: ['oyun'],
+    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.sondolmus.oyun'},
+    name: 'Son Dolmuş: Gece Korkusu',
+    kind: 'Oyun · Android',
+    tagline: 'İnsansa al. Değilse kapıyı kapat.',
+    summary: 'Gece hattının son dolmuşunu sen sürüyorsun. Durakta bekleyene bak: insansa al, değilse kapıyı kapat. Bazıları da yolda dönüşür. 13 yaş altı için değildir.',
+    body: 'Gece hattının son dolmuşundasın, durakta biri bekliyor. Kolu fazla uzun, boynu yana düşmüş ya da gözü bembeyaz olabilir; geç kalırsan içeri girer. Bir insanı yolda bırakırsan şikâyet yazılır, üç şikâyette hattan alınırsın. Bazıları insan olarak biner ve yolda dönüşür: önce öksürürler. Aynadan öksüreni bul, yüzü değişiyorsa indir. Kan ve parçalanma yok; ani korkutmalar ve yanıp sönen ışık var, ışığa duyarlı epilepsisi olanlar dikkatli olmalı.',
+    facts: ['Beş gece; her gece yeni bir kural, sonunda bir final', 'Dakikalar süren kısa seferler, tek elle oynanır', 'Ek modlar: Akın, Fırtına, Aramızdan biri, Günün seferi', 'Reklam yok; dolmuşu süsleyen parçalar oyunu kolaylaştırmaz', 'İnternetsiz de oynanır (Sohbet sürer modu hariç)', '13 yaş altı için değildir: ani korkutma ve yanıp sönen ışık içerir'],
+    icon: '/media/sondolmus/icon.webp',
+    poster: '/media/sondolmus/poster.jpg',
+    videoTitle: 'Son Dolmuş mağaza ekranları: gece durakta bekleyen yolcu ve dolmuşun içi',
+    actions: [],
+    note: 'Google Play sürümü kapalı testte',
+    join: {
+      title: 'Test grubumuza katıl',
+      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
+      steps: [
+        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
+        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.sondolmus.oyun'},
+      ],
+    },
+    stills: [
+      {image: '/media/sondolmus/kare-1.webp', title: 'İnsan mı, değil mi?', body: 'Durakta bekleyene iyi bak: kapıyı açık mı bırakacaksın, kapatacak mısın?'},
+      {image: '/media/sondolmus/kare-2.webp', title: 'Öksüreni aynada bul', body: 'Yüzü değişiyorsa koltuk numarasına basılı tut, indir.'},
+      {image: '/media/sondolmus/kare-3.webp', title: 'Beş gece, tek son durak', body: 'Her gece yeni bir kuralla başlar.'},
+    ],
+  },
+  {
     id: 'yks',
     languages: ['tr'],
     category: {schema: 'EducationalApplication', label: 'YKS (TYT/AYT) çalışma takibi'},
@@ -461,7 +493,7 @@ export const apps: App[] = [
 ];
 
 /** Ana sayfadaki afiş sırası (ilk ikisi büyük). Burada olmayan uygulama sona eklenir. */
-export const wallOrder = ['pofito', 'bocukroll', 'yks', 'sumshot', 'tileriff', 'kpss', 'yol', 'wordfling', 'tadaroo', 'tallytracks'];
+export const wallOrder = ['pofito', 'bocukroll', 'yks', 'sumshot', 'tileriff', 'kpss', 'yol', 'wordfling', 'tadaroo', 'tallytracks', 'sondolmus'];
 
 export const shelf = {
   heading: 'Oyunlar ve uygulamalar',
@@ -585,7 +617,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito ve TileRiff iPhone’da App Store’da da var.'],
+        body: ['Şu an rafımızda on bir uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito ve TileRiff iPhone’da App Store’da da var.'],
         apps: true,
       },
       {
@@ -773,7 +805,7 @@ export const info: Info[] = [
     heading: 'Gizlilik politikası',
     lead: 'Pofito Studio’nun sitesi ve uygulamaları hangi verileri, neden ve kimlerle işler? Kısa cevap: hesap yok, verilerin telefonunda; reklam ve ölçüm ancak gerektiği kadar.',
     description: 'Pofito Studio gizlilik politikası: site ve Android uygulamaları hangi verileri işler, reklam, ölçüm ve hakların.',
-    updated: '15 Aralık 2026',
+    updated: '26 Aralık 2026',
     updatedIso: '2026-12-15',
     sections: [
       {
@@ -806,6 +838,7 @@ export const info: Info[] = [
           'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
           'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',
           'Tadaroo: reklam, ölçüm ve internet izni yok. Kamera yalnız oyun sırasında hareketleri algılamak için kullanılır; görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Oyun ayarları yalnız telefonda durur.',
+          'Son Dolmuş: reklam yok. 0.15 sürümünden itibaren GameAnalytics ölçümü var (rastgele kimlik, oynanan geceler, seferin sonucu, modifiye ekranı ve jeton alımı, oturum süresi, kare hızı, hatalar, oyun ve işletim sistemi sürümü); oyunun Ayarlar bölümünden kapatılır. Sohbet sürer modunda oyun, yazdığın Twitch kanalının herkese açık sohbetine bağlanır; mesajlar kaydedilmez. Oyun kaydı telefonda durur; jeton paketleri Google Play üzerinden satılır.',
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
           'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',
           'Yol Durumu: reklam ve ölçüm yok. Telefon arabanın ses sistemine bağlanınca konumu bir kez okur ve telefonda karşılaştırır. Rota sorgusu için başlangıç ve varış noktaları, ara duraklar ve adres aramaları sunucumuz üzerinden Google Haritalar hizmetlerine iletilir; sunucumuz bunları saklamaz. Kayıtlı yerler, yolculuklar ve ses sisteminin Bluetooth adı telefonda kalır.',
@@ -852,6 +885,7 @@ export const info: Info[] = [
           {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
           {label: 'Tally Tracks', href: 'https://pofitostudio.com/tallytracks/gizlilik.html'},
+          {label: 'Son Dolmuş', href: 'https://pofitostudio.com/sondolmus/gizlilik.html'},
           {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
           {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/gizlilik'},

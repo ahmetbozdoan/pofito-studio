@@ -199,6 +199,23 @@ export const en: Content = {
         ['Collect the wagons you love', 'New locomotives and cargos unlock as you finish chapters.'],
       ],
     },
+    sondolmus: {
+      name: 'Son Dolmuş: Night Bus Horror',
+      category: 'First-person night minibus horror',
+      kind: 'Game · Android',
+      tagline: 'Human? Let them in. If not, shut the door.',
+      summary: 'You drive the last minibus of the night. Look at who is waiting: if human, let them in; if not, shut the door. Some of them turn on the way. Not for children under 13.',
+      body: 'Son Dolmuş (The Last Minibus) is a short horror game. Someone is waiting at the stop. An arm may be too long, a neck may hang sideways, the eyes may be blank white; act too late and it gets inside. Leave a human behind and you get a complaint; three complaints and you lose the route. Some board as humans and turn on the way: first they cough. Find who is coughing in the mirror, and if the face is changing, put them off. No blood and no gore; there are jump scares and flashing light, so players with photosensitive epilepsy should take care.',
+      facts: ['Five nights, a new rule each night, and a finale', 'Short runs you can play with one hand', 'Extra modes: Rush, Storm, One of us, Today’s route', 'No ads; parts that decorate your minibus give no advantage', 'Works offline (except Chat drives mode)', 'Not for children under 13: contains jump scares and flashing light'],
+      videoTitle: 'Son Dolmuş store screens: a passenger waiting at a night stop and the inside of the minibus',
+      note,
+      join: gameJoin('game'),
+      stills: [
+        ['Human or not?', 'Look closely at who is waiting: leave the door open, or shut it?'],
+        ['Find the cough in the mirror', 'If the face is changing, hold the seat number to put them off.'],
+        ['Five nights, one last stop', 'Every night starts with a new rule.'],
+      ],
+    },
     yks: {
       category: 'YKS (TYT/AYT) study tracker',
       kind: 'App · Android and iPhone',
@@ -326,7 +343,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are ten apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito and TileRiff are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
+          body: ['There are eleven apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito and TileRiff are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
           apps: true,
         },
         {
@@ -500,7 +517,7 @@ export const en: Content = {
       heading: 'Privacy policy',
       lead: 'What data do Pofito Studio’s website and apps process, why, and with whom? In short: no accounts, your data stays on your phone, and ads and analytics only as far as needed.',
       description: 'Pofito Studio privacy policy: what data the website and Android apps process, ads, analytics and your rights.',
-      updated: '15 December 2026',
+      updated: '26 December 2026',
       updatedIso: '2026-12-15',
       sections: [
         {
@@ -533,6 +550,7 @@ export const en: Content = {
             'Wordfling: Google AdMob ads (a bottom banner and optional rewarded videos) and GameAnalytics measurement (random ID, device model, Android version, level progress, hint, ad and purchase events). The ad-free version and hint pack are sold through Google Play.',
             'TileRiff: no ads, no measurement and no internet permission. Progress and settings stay on your phone.',
             'Tadaroo: no ads, no measurement and no internet permission. The camera is used only to detect movement during play; images are processed on the phone, never saved and never sent anywhere. Game settings stay on your phone.',
+            'Son Dolmuş: no ads. From version 0.15 it uses GameAnalytics measurement (random ID, nights played, how a run ends, garage screen and coin purchases, session length, frame rate, errors, game and operating system versions); you can turn it off in the game’s Settings. In Chat drives mode the game connects to the public chat of the Twitch channel you type in; messages are not saved. Your save stays on the phone; coin packs are sold through Google Play.',
             'Böcük Roll: rewarded ads that open only when the player asks; these ad requests are flagged as child-directed, are not personalised and do not use the advertising ID. GameAnalytics measurement is used. In online play, your nickname, outfit and moves are shared with the other players in the room; the server doesn’t store them, and there is no chat.',
             'YKS Konu Takip Çizelgesi and KPSS & AGS Takip Çizelgesi: Google AdMob ads and GameAnalytics measurement (random ID, device and Android version, screen and usage events, app errors). Study records stay on the phone; daily reminders are scheduled on the phone. Backups are only files you share yourself.',
             'Yol Durumu: no ads, no analytics. When the phone connects to the car stereo, it reads the location once and compares it on the phone. For route checks, start and destination points, stops and address searches are passed through our server to Google Maps services; our server doesn’t store them. Saved places, trips and the stereo’s Bluetooth name stay on the phone.',
@@ -577,6 +595,7 @@ export const en: Content = {
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},
             {label: 'TileRiff', href: 'https://pofitostudio.com/tileriff/gizlilik.html'},
           {label: 'Tally Tracks', href: 'https://pofitostudio.com/tallytracks/gizlilik.html'},
+            {label: 'Son Dolmuş', href: 'https://pofitostudio.com/sondolmus/gizlilik.html#en'},
             {label: 'Tadaroo', href: 'https://tadaroo.ahmetbozdoan.workers.dev/privacy'},
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
