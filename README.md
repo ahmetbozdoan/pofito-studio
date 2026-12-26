@@ -27,7 +27,7 @@ Bu depo, Pofito Studio'nun tanıtım sitesinin kaynak kodudur. Sayfa kaydırdık
 
 Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İngilizce kelimeler oyuna dönüşüyor. 3-8 yaş çocuklar dokunur, sürükler, balon patlatır, kule kurar; oynarken net İngilizce kelimeler duyar. Okuma gerekmez: yönergeler sesli.
 
-- 3-8 yaş için 41 küçük oyun; okuma gerekmez, yönergeler sesli
+- 3-8 yaş için onlarca küçük oyun, yenileri ekleniyor; okuma gerekmez, yönergeler sesli
 - Renkler, sayılar, şekiller, hayvanlar, duygular, günlük işler ve daha fazlası
 - Ebeveyn alanı: öğrendiği kelimeler (son 7/14/28 gün), "Evde birlikte deneyin" (her gün 3 kelime), günlük oyun süresi
 - Sınav, puan, ceza yok; yanlışa dostça bir "bir daha dene"

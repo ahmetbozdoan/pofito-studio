@@ -478,7 +478,7 @@ function llmsTxt() {
 ## Çocuklar için İngilizce: Pofito
 - [${pof.name}](${SITE}/${pof.slug}/): ${pof.body}
 - [${guide(tr).title}](${SITE}/${guide(tr).slug}/): ${guide(tr).description}
-- Yaş: ${pof.ages![0]}-${pof.ages![1]}; 41 küçük oyun; Android; ${status[pof.play.status]} (paket com.pofitostudio.playtime)
+- Yaş: ${pof.ages![0]}-${pof.ages![1]}; onlarca küçük oyun, yenileri ekleniyor; Android: ${status[pof.play.status]} (paket com.pofitostudio.playtime); iPhone: App Store’da yayında
 ${pof.facts.map((f) => `- ${f}`).join('\n')}
 ${(pof.sections ?? []).flatMap((x) => x.list ?? []).map((f) => `- ${f}`).join('\n')}
 - Gizlilik politikası: https://pofito.ahmetbozdoan.workers.dev/gizlilik
