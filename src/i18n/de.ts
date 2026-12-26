@@ -1,7 +1,7 @@
 import {brand, links, type Content} from '../content';
 import {localizeApps, type AppText} from './localize';
 
-/** Deutsch. Produktnamen wie bei Google Play; nur auf Türkisch gelistete Apps behalten ihren türkischen Namen. */
+/** Deutsch. Produktnamen wie in den Stores (Pofito: Name im App Store); nur auf Türkisch gelistete Apps behalten ihren türkischen Namen. */
 
 const join = (what: 'Das Spiel' | 'Die App'): AppText['join'] => ({
   title: 'Werde Teil unserer Testgruppe',
@@ -25,8 +25,8 @@ export const de: Content = {
   ],
   apps: localizeApps({
     pofito: {
-      name: 'Pofito: English Games for Kids',
-      title: 'Pofito: Englisch-Spiele für Kinder (3-8 Jahre)',
+      name: 'Pofito: First English Words',
+      title: 'Pofito: First English Words, Englisch für Kinder (3-8)',
       category: 'Englisch-Lernspiel für Kinder (3-8 Jahre)',
       kind: 'Spiel · Android und iPhone',
       tagline: 'Englisch lernen, ganz nebenbei beim Spielen.',
@@ -40,7 +40,7 @@ export const de: Content = {
         'Keine Werbung, keine Datensammlung; einmal geladen, offline spielbar',
       ],
       teaches: 'Englischer Wortschatz: Farben, Zahlen, Formen, Tiere, Obst, Gefühle, Alltag',
-      videoTitle: 'Pofito: English Games for Kids Trailer',
+      videoTitle: 'Pofito: First English Words Trailer',
       actions: ['Trailer auf YouTube ansehen'],
       stills: [
         ['Das große Rennen', 'Wähle die richtige Karte, und das Rennen geht weiter.'],
@@ -93,7 +93,7 @@ export const de: Content = {
         },
       ],
       faq: [
-        {q: 'Für welches Alter ist Pofito?', a: 'Pofito: English Games for Kids ist für Kinder von 3 bis 8 Jahren. Beim ersten Start wird das Alter gefragt (auch 8+ ist wählbar); es lässt sich später im Elternbereich ändern.'},
+        {q: 'Für welches Alter ist Pofito?', a: 'Pofito: First English Words ist für Kinder von 3 bis 8 Jahren. Beim ersten Start wird das Alter gefragt (auch 8+ ist wählbar); es lässt sich später im Elternbereich ändern.'},
         {q: 'Kann ein Kind spielen, das noch nicht lesen kann?', a: 'Ja. Auf den Kinderbildschirmen gibt es keinen Text; Anleitungen werden gesprochen, und jedes Wort kommt mit Bild und klarer Stimme. Text gibt es nur im Elternbereich.'},
         {q: 'Gibt es Werbung? Werden Daten meines Kindes gesammelt?', a: 'Es gibt keine Werbung. Kein Konto, kein Chat, kein Tracking; über dein Kind wird nichts gesammelt. Fortschritt und Einstellungen bleiben auf dem Handy.'},
         {q: 'Funktioniert es offline?', a: 'Ja. Die Startspiele sind in der App enthalten und laufen ohne Internet. Die übrigen Spiele laden ihre Bilder und Töne beim ersten Öffnen einmal herunter und sind danach offline spielbar.'},
@@ -293,10 +293,10 @@ export const de: Content = {
   ask: {
     eyebrow: 'Eltern fragen',
     heading: 'Ich suche ein Englisch-Spiel für mein Kind.',
-    body: 'Pofito: English Games for Kids ist für 3- bis 8-Jährige gemacht. Kurze Antworten auf die häufigsten Fragen:',
+    body: 'Pofito: First English Words ist für 3- bis 8-Jährige gemacht. Kurze Antworten auf die häufigsten Fragen:',
     items: [
       {q: 'Wie bringe ich meinem Kind Englisch bei?', a: 'Mit 3 bis 8 Jahren beginnt Englisch über das Hören und im Spiel: 10 bis 15 Minuten Spiel am Tag und ein paar Wörter im Alltag sind ein guter Anfang. Der Elternbereich von Pofito schlägt jeden Tag 3 Wörter zum gemeinsamen Üben vor.'},
-      {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids hat Dutzende kleine Spiele, neue kommen dazu, keine Werbung und sammelt nichts über dein Kind. Einmal geladen, sind die Spiele offline spielbar. Bei Google Play und im App Store.'},
+      {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: First English Words hat Dutzende kleine Spiele, neue kommen dazu, keine Werbung und sammelt nichts über dein Kind. Einmal geladen, sind die Spiele offline spielbar. Bei Google Play und im App Store.'},
       {q: 'Kann ein Kind spielen, das noch nicht lesen kann?', a: 'Ja. Auf den Kinderbildschirmen gibt es keinen Text; Anleitungen werden gesprochen, jedes Wort kommt mit Bild und klarer Stimme.'},
       {q: 'Kann ich sehen, was mein Kind gelernt hat?', a: 'Die Seite Gelernt im Elternbereich zeigt die Wörter, die in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört und zu erkennen begonnen wurden. Keine Punkte, Tests oder Vergleiche.'},
     ],
@@ -339,7 +339,7 @@ export const de: Content = {
             'Weniger, aber fertig: Eine App erscheint erst, wenn sie von Anfang bis Ende benutzbar ist.',
             'Erst testen: Neue Spiele laufen bei Google Play im geschlossenen Test und werden mit dem Feedback verbessert.',
             'Respekt vor deinen Daten: Keine unserer Apps verlangt ein Konto; dein Fortschritt wird auf deinem Handy gespeichert.',
-            'Besondere Sorgfalt für Kinder: Pofito: English Games for Kids hat keine Werbung und sammelt nichts über dein Kind.',
+            'Besondere Sorgfalt für Kinder: Pofito: First English Words hat keine Werbung und sammelt nichts über dein Kind.',
           ],
         },
         {
@@ -349,7 +349,7 @@ export const de: Content = {
         },
         {
           heading: 'Unser Maskottchen Pofito',
-          body: ['Pofito, nach dem das Studio benannt ist, ist das Maskottchen, das dir auf dieser Website und in Pofito: English Games for Kids begegnet. Die Szenen- und Maskottchen-Grafiken dieser Website wurden mit Hilfe von KI erstellt.'],
+          body: ['Pofito, nach dem das Studio benannt ist, ist das Maskottchen, das dir auf dieser Website und in Pofito: First English Words begegnet. Die Szenen- und Maskottchen-Grafiken dieser Website wurden mit Hilfe von KI erstellt.'],
         },
       ],
     },
@@ -443,7 +443,7 @@ export const de: Content = {
         {
           heading: '„Zu Hause gemeinsam üben“ in Pofito',
           body: [
-            'Der Elternbereich von Pofito: English Games for Kids bereitet diese Übung jeden Tag vor: 3 Wörter aus verschiedenen Themen, jedes mit einer einzeiligen Idee für zu Hause, und die Aussprache zum Anhören. Zum Beispiel: „Apple: In der Küche darauf zeigen und sagen: Look, apple!“',
+            'Der Elternbereich von Pofito: First English Words bereitet diese Übung jeden Tag vor: 3 Wörter aus verschiedenen Themen, jedes mit einer einzeiligen Idee für zu Hause, und die Aussprache zum Anhören. Zum Beispiel: „Apple: In der Küche darauf zeigen und sagen: Look, apple!“',
             'Die Seite Gelernt im selben Bereich zeigt die Wörter, die dein Kind in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört hat und zu erkennen beginnt. Ein Wort gilt als erkannt, wenn es in zwei getrennten Sitzungen beim ersten Versuch gewusst wird; Punkte und Vergleiche gibt es nicht.',
           ],
         },
@@ -467,9 +467,9 @@ export const de: Content = {
           ],
         },
         {
-          heading: 'Pofito: English Games for Kids',
+          heading: 'Pofito: First English Words',
           body: [
-            'Pofito: English Games for Kids ist die Android- und iPhone-App von Pofito Studio für 3- bis 8-Jährige: Dutzende kleine Spiele in einer Filz-Spielzeugwelt mit gesprochenen Anleitungen. Keine Werbung, keine Datensammlung über dein Kind; einmal geladen, sind die Spiele offline spielbar. Die Startspiele sind immer kostenlos; das Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle frei. Die App gibt es bei Google Play und im App Store.',
+            'Pofito: First English Words ist die Android- und iPhone-App von Pofito Studio für 3- bis 8-Jährige: Dutzende kleine Spiele in einer Filz-Spielzeugwelt mit gesprochenen Anleitungen. Keine Werbung, keine Datensammlung über dein Kind; einmal geladen, sind die Spiele offline spielbar. Die Startspiele sind immer kostenlos; das Pofito-Plus-Abo (7 Tage Gratistest) schaltet alle frei. Die App gibt es bei Google Play und im App Store.',
           ],
           apps: ['pofito'],
         },
@@ -478,7 +478,7 @@ export const de: Content = {
           faq: [
             {q: 'Ab welchem Alter sollte mein Kind Englisch lernen?', a: 'Es gibt kein festes Alter; das Kennenlernen über das Hören kann um 3 Jahre beginnen. In diesem Alter geht es nicht um Unterricht, sondern darum, Laute und häufige Wörter im Spiel und im Alltag zu hören.'},
             {q: 'Ich spreche kein Englisch. Kann ich trotzdem helfen?', a: 'Ja. Hört die Wörter gemeinsam an und wiederholt sie im Laufe des Tages. Im Elternbereich von Pofito lässt sich die Aussprache jedes Wortes anhören, und die Ideen für zu Hause sind je eine Zeile.'},
-            {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: English Games for Kids ist eine Android- und iPhone-App mit Dutzenden kleinen Spielen für 3- bis 8-Jährige, ohne Werbung und ohne Datensammlung über das Kind; einmal geladen, offline spielbar; erhältlich bei Google Play und im App Store.'},
+            {q: 'Gibt es ein werbefreies Englisch-Spiel für 3 bis 8 Jahre?', a: 'Pofito: First English Words ist eine Android- und iPhone-App mit Dutzenden kleinen Spielen für 3- bis 8-Jährige, ohne Werbung und ohne Datensammlung über das Kind; einmal geladen, offline spielbar; erhältlich bei Google Play und im App Store.'},
             {q: 'Welche Englisch-App passt zu einem Kind, das noch nicht liest?', a: 'Eine mit gesprochenen Anleitungen, die jedes Wort mit Bild sagt. In Pofito gibt es auf den Kinderbildschirmen keinen Text; Text steht nur im Elternbereich.'},
             {q: 'Wie verfolge ich den Englisch-Fortschritt meines Kindes?', a: 'Die App sollte zeigen, was gelernt wurde. Die Seite Gelernt in Pofito listet die Wörter, die in den letzten 7, 14 oder 28 Tagen zum ersten Mal gehört und zu erkennen begonnen wurden, mit Wortkarten nach Themen.'},
             {q: 'Wie viel Zeit am Tag reicht?', a: 'In diesem Alter sind 10 bis 15 Minuten Spiel am Tag und ein paar wiederholte Wörter im Alltag ein guter Anfang. Kurz und regelmäßig ist besser als lang und selten.'},
@@ -546,7 +546,7 @@ export const de: Content = {
         {
           heading: 'Welche Daten verarbeiten die Apps?',
           list: [
-            'Pofito: English Games for Kids: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play oder den App Store abgeschlossen, hinter einer Elternsperre.',
+            'Pofito: First English Words: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play oder den App Store abgeschlossen, hinter einer Elternsperre.',
             'Sumshot: Belohnungswerbung über Google AdMob nur auf Wunsch der Spielenden (kein Banner), Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Booster-, Werbe- und Kaufereignisse). Münzpakete werden über Google Play verkauft.',
             'Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
             'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
@@ -578,7 +578,7 @@ export const de: Content = {
         },
         {
           heading: 'Kinder',
-          body: ['Pofito: English Games for Kids ist für Kinder gemacht: keine Werbung, keine Analyse, keine Abfrage persönlicher Daten von Kindern, und Käufe liegen hinter einer Elternsperre. Tadaroo ist für Familien und kleine Kinder gemacht, gespielt mit einem Erwachsenen in der Nähe; es sammelt von niemandem persönliche Daten. Unsere anderen Apps sind nicht für Kinder unter 13 Jahren gedacht.'],
+          body: ['Pofito: First English Words ist für Kinder gemacht: keine Werbung, keine Analyse, keine Abfrage persönlicher Daten von Kindern, und Käufe liegen hinter einer Elternsperre. Tadaroo ist für Familien und kleine Kinder gemacht, gespielt mit einem Erwachsenen in der Nähe; es sammelt von niemandem persönliche Daten. Unsere anderen Apps sind nicht für Kinder unter 13 Jahren gedacht.'],
         },
         {
           heading: 'Deine Rechte',
@@ -590,7 +590,7 @@ export const de: Content = {
           heading: 'Datenschutzerklärungen der einzelnen Apps',
           body: ['Zusätzlich gilt die ausführliche Erklärung jeder App, die bei Google Play verlinkt ist:'],
           links: [
-            {label: 'Pofito: English Games for Kids', href: 'https://pofito.ahmetbozdoan.workers.dev/privacy'},
+            {label: 'Pofito: First English Words', href: 'https://pofito.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Böcük Roll', href: 'https://bocuk-roll-relay.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/privacy'},
             {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},

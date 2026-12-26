@@ -21,7 +21,7 @@ Bu depo, Pofito Studio'nun tanıtım sitesinin kaynak kodudur. Sayfa kaydırdık
 
 ## Uygulamalar
 
-### <img src="public/media/pofito/icon.webp" width="32" align="top" alt=""> Pofito: İngilizce Oyunlar
+### <img src="public/media/pofito/icon.webp" width="32" align="top" alt=""> Pofito: Okul Öncesi İngilizce
 
 **Oyun · Android** · *Oynarken İngilizce kulağına yerleşir.*
 
@@ -35,7 +35,7 @@ Yumuşacık keçe dostumuz Pofito ve arkadaşları Mimi, Bubu ve Lala ile ilk İ
 
 Ebeveynler için rehber sayfası: [Çocuğuma İngilizce nasıl öğretirim?](https://pofitostudio.com/cocuklar-icin-ingilizce/) (İngilizce `/en/english-for-kids/`, Almanca `/de/englisch-fuer-kinder/`).
 
-<a href="https://www.youtube.com/watch?v=e4tOIWOCTlo"><img src="public/media/pofito/poster.jpg" width="640" alt="Pofito: İngilizce Oyunlar tanıtım videosu (YouTube)"></a>
+<a href="https://www.youtube.com/watch?v=e4tOIWOCTlo"><img src="public/media/pofito/poster.jpg" width="640" alt="Pofito: Okul Öncesi İngilizce tanıtım videosu (YouTube)"></a>
 
 ▶ [Tanıtım videosunu YouTube'da izle](https://www.youtube.com/watch?v=e4tOIWOCTlo)
 

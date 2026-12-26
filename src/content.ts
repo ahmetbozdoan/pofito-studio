@@ -98,13 +98,13 @@ export const apps: App[] = [
     languages: ['tr', 'en'],
     category: {schema: 'EducationalApplication', label: 'Çocuklar için İngilizce oyunu (3-8 yaş)'},
     ages: [3, 8],
-    title: 'Pofito: Çocuklar İçin İngilizce Oyunlar (3-8 Yaş)',
+    title: 'Pofito: Okul Öncesi İngilizce, 3-8 Yaş Oyunları',
     teaches: 'İngilizce kelimeler: renkler, sayılar, şekiller, hayvanlar, meyveler, duygular, günlük işler',
     slug: 'pofito',
     for: ['cocuk', 'oyun'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.pofitostudio.playtime'},
     appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6848578557'},
-    name: 'Pofito: İngilizce Oyunlar',
+    name: 'Pofito: Okul Öncesi İngilizce',
     kind: 'Oyun · Android ve iPhone',
     tagline: 'Oynarken İngilizce kulağına yerleşir.',
     summary: '3-8 yaş için onlarca sesli İngilizce oyun, yenileri ekleniyor; okuma gerekmez. Ebeveyn alanında öğrendiği kelimeler ve evde birlikte denenecek 3 kelime.',
@@ -120,7 +120,7 @@ export const apps: App[] = [
     poster: '/media/pofito/poster.jpg',
     video: 'e4tOIWOCTlo',
     videoDate: '2026-12-07',
-    videoTitle: 'Pofito: İngilizce Oyunlar tanıtım videosu',
+    videoTitle: 'Pofito: Okul Öncesi İngilizce tanıtım videosu',
     clip: {src: '/media/pofito/dongu', date: '2026-12-07'},
     actions: [{label: 'Tanıtımı YouTube’da aç', href: 'https://www.youtube.com/watch?v=e4tOIWOCTlo', external: true}],
     stills: [
@@ -174,7 +174,7 @@ export const apps: App[] = [
       },
     ],
     faq: [
-      {q: 'Pofito kaç yaş için?', a: 'Pofito: İngilizce Oyunlar 3-8 yaş çocuklar için. İlk açılışta çocuğun yaşı sorulur (8 yaş ve üstü için de bir seçenek var); yaş daha sonra ebeveyn alanından değiştirilebilir.'},
+      {q: 'Pofito kaç yaş için?', a: 'Pofito: Okul Öncesi İngilizce 3-8 yaş çocuklar için. İlk açılışta çocuğun yaşı sorulur (8 yaş ve üstü için de bir seçenek var); yaş daha sonra ebeveyn alanından değiştirilebilir.'},
       {q: 'Okuma bilmeyen çocuk oynayabilir mi?', a: 'Evet. Çocuk ekranlarında okunacak yazı yoktur; yönergeler sesli verilir, kelimeler resimle ve net bir sesle gelir. Yazı yalnız ebeveyn alanındadır.'},
       {q: 'Reklam var mı, çocuğumun verisini topluyor mu?', a: 'Reklam yoktur. Hesap açılmaz, sohbet ve izleme yoktur; çocuk hakkında veri toplanmaz. İlerleme ve ayarlar yalnız telefonda saklanır.'},
       {q: 'İnternetsiz oynanır mı?', a: 'Evet. Başlangıç oyunları uygulamanın içindedir ve internetsiz çalışır. Diğer oyunlar ilk açılışta görsel ve seslerini bir kez indirir, sonra internetsiz oynanır.'},
@@ -540,10 +540,10 @@ export const next = {
 export const ask = {
   eyebrow: 'Ebeveynler soruyor',
   heading: 'Çocuğum için İngilizce oyun arıyorum.',
-  body: 'Pofito: İngilizce Oyunlar 3-8 yaş için yapıldı. En çok sorulanların kısa cevapları:',
+  body: 'Pofito: Okul Öncesi İngilizce 3-8 yaş için yapıldı. En çok sorulanların kısa cevapları:',
   items: [
     {q: 'Çocuğuma İngilizceyi nasıl öğretirim?', a: '3-8 yaşta İngilizce kulaktan ve oyunla başlar: günde 10-15 dakikalık oyun ve gün içinde birkaç kelime tekrarı yeterli bir başlangıçtır. Pofito’nun ebeveyn alanı her gün evde birlikte denenecek 3 kelime önerir.'},
-    {q: '3-8 yaş için reklamsız bir İngilizce oyunu var mı?', a: 'Pofito: İngilizce Oyunlar onlarca küçük oyundan oluşur, yenileri ekleniyor; reklam yoktur, çocuk hakkında veri toplanmaz. Oyunlar bir kez inince internetsiz oynanır. Google Play’de ve App Store’da.'},
+    {q: '3-8 yaş için reklamsız bir İngilizce oyunu var mı?', a: 'Pofito: Okul Öncesi İngilizce onlarca küçük oyundan oluşur, yenileri ekleniyor; reklam yoktur, çocuk hakkında veri toplanmaz. Oyunlar bir kez inince internetsiz oynanır. Google Play’de ve App Store’da.'},
     {q: 'Okuma bilmeyen çocuk oynayabilir mi?', a: 'Evet. Çocuk ekranlarında yazı yoktur; yönergeler sesli verilir ve her kelime resimle, net bir sesle gelir.'},
     {q: 'Çocuğumun ne öğrendiğini görebilir miyim?', a: 'Ebeveyn alanındaki Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Puan, sınav ve kıyas yoktur.'},
   ],
@@ -613,7 +613,7 @@ export const info: Info[] = [
           'Az ama bitmiş iş: bir uygulama, ancak baştan sona kullanılabilir olduğunda yayına çıkar.',
           'Önce test: yeni oyunlar Google Play’de kapalı testte denenir, gelen geri bildirimle düzeltilir.',
           'Verine saygı: uygulamalarımızda hesap açman gerekmez; ilerlemen telefonunda saklanır.',
-          'Çocuklar için ayrı özen: Pofito: İngilizce Oyunlar reklamsızdır ve internet olmadan çalışır.',
+          'Çocuklar için ayrı özen: Pofito: Okul Öncesi İngilizce reklamsızdır, çocuk hakkında veri toplamaz.',
         ],
       },
       {
@@ -624,7 +624,7 @@ export const info: Info[] = [
       {
         heading: 'Maskotumuz Pofito',
         body: [
-          'Stüdyoya adını veren Pofito, sitede ve Pofito: İngilizce Oyunlar’da karşına çıkan maskotumuz. Sitedeki sahne ve maskot çizimleri yapay zekâ yardımıyla üretildi.',
+          'Stüdyoya adını veren Pofito, sitede ve Pofito: Okul Öncesi İngilizce’de karşına çıkan maskotumuz. Sitedeki sahne ve maskot çizimleri yapay zekâ yardımıyla üretildi.',
         ],
       },
     ],
@@ -723,7 +723,7 @@ export const info: Info[] = [
       {
         heading: 'Pofito’da “Evde birlikte deneyin”',
         body: [
-          'Pofito: İngilizce Oyunlar’ın ebeveyn alanı bu tekrarı her gün hazırlar. “Evde birlikte deneyin” bölümünde farklı konulardan 3 kelime ve her biri için tek cümlelik bir ev önerisi çıkar; kelimeye dokununca doğru söylenişi dinlenir. Örneğin “Apple: Mutfakta görünce gösterip söyleyin: Look, apple!” ya da “Star: Evde bu şekle benzeyen bir şey arayın.”',
+          'Pofito: Okul Öncesi İngilizce’nin ebeveyn alanı bu tekrarı her gün hazırlar. “Evde birlikte deneyin” bölümünde farklı konulardan 3 kelime ve her biri için tek cümlelik bir ev önerisi çıkar; kelimeye dokununca doğru söylenişi dinlenir. Örneğin “Apple: Mutfakta görünce gösterip söyleyin: Look, apple!” ya da “Star: Evde bu şekle benzeyen bir şey arayın.”',
           'Aynı alandaki Öğrendikleri sayfası, son 7, 14 ya da 28 günde çocuğun ilk kez duyduğu ve tanımaya başladığı kelimeleri gösterir. Bir kelime, iki ayrı oturumda ilk denemede bilindiğinde “tanıyor” sayılır; puan ve kıyas yoktur.',
         ],
       },
@@ -747,9 +747,9 @@ export const info: Info[] = [
         ],
       },
       {
-        heading: 'Pofito: İngilizce Oyunlar',
+        heading: 'Pofito: Okul Öncesi İngilizce',
         body: [
-          'Pofito: İngilizce Oyunlar, Pofito Studio’nun 3-8 yaş için yaptığı Android ve iPhone uygulamasıdır: onlarca küçük oyun, keçe oyuncak dünyası, sesli yönergeler. Reklam yoktur, çocuk hakkında veri toplanmaz; oyunlar bir kez inince internetsiz oynanır. Başlangıç oyunları her zaman ücretsizdir; Pofito Plus aboneliği (7 gün ücretsiz deneme) hepsini açar. Google Play’de ve App Store’da.',
+          'Pofito: Okul Öncesi İngilizce, Pofito Studio’nun 3-8 yaş için yaptığı Android ve iPhone uygulamasıdır: onlarca küçük oyun, keçe oyuncak dünyası, sesli yönergeler. Reklam yoktur, çocuk hakkında veri toplanmaz; oyunlar bir kez inince internetsiz oynanır. Başlangıç oyunları her zaman ücretsizdir; Pofito Plus aboneliği (7 gün ücretsiz deneme) hepsini açar. Google Play’de ve App Store’da.',
         ],
         apps: ['pofito'],
       },
@@ -758,7 +758,7 @@ export const info: Info[] = [
         faq: [
           {q: 'Çocuğuma İngilizce öğretmeye kaç yaşında başlamalıyım?', a: 'Kesin bir yaş yok; 3 yaş civarında kulaktan tanışma başlayabilir. Bu yaşta amaç ders değil, oyun ve günlük konuşma içinde sesleri ve sık kelimeleri duymaktır.'},
           {q: 'İngilizce bilmiyorum, çocuğuma yardım edebilir miyim?', a: 'Evet. Kelimeleri birlikte dinleyip gün içinde tekrar etmeniz yeter. Pofito’nun ebeveyn alanında her kelimenin doğru söylenişi dinlenir; “Evde birlikte deneyin” önerileri tek cümlelik ve kolaydır.'},
-          {q: '3-8 yaş için reklamsız İngilizce oyun var mı?', a: 'Pofito: İngilizce Oyunlar, 3-8 yaş için onlarca küçük oyundan oluşan reklamsız bir Android ve iPhone uygulaması. Çocuk hakkında veri toplanmaz, oyunlar bir kez inince internetsiz oynanır; Google Play’de ve App Store’da.'},
+          {q: '3-8 yaş için reklamsız İngilizce oyun var mı?', a: 'Pofito: Okul Öncesi İngilizce, 3-8 yaş için onlarca küçük oyundan oluşan reklamsız bir Android ve iPhone uygulaması. Çocuk hakkında veri toplanmaz, oyunlar bir kez inince internetsiz oynanır; Google Play’de ve App Store’da.'},
           {q: 'Okuma bilmeyen çocuk için hangi İngilizce uygulaması uygun?', a: 'Yönergeleri sesli olan ve kelimeyi resimle birlikte söyleyen uygulamalar. Pofito’da çocuk ekranlarında okunacak yazı yoktur; yazı yalnız ebeveyn alanındadır.'},
           {q: 'Çocuğumun İngilizce ilerlemesini nasıl takip ederim?', a: 'Uygulamanın size ne öğrenildiğini göstermesi gerekir. Pofito’nun Öğrendikleri sayfası son 7, 14 ya da 28 günde ilk kez duyulan ve tanınmaya başlanan kelimeleri, konu konu kelime kartlarıyla gösterir.'},
           {q: 'Günde ne kadar süre yeterli?', a: 'Bu yaşta günde 10-15 dakikalık kısa bir oyun ve gün içinde birkaç kelime tekrarı iyi bir başlangıçtır. Düzenli ve kısa, uzun ve seyrekten iyidir.'},
@@ -834,7 +834,7 @@ export const info: Info[] = [
       {
         heading: 'Uygulamalar hangi verileri işler?',
         list: [
-          'Pofito: İngilizce Oyunlar: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play ya da App Store üzerinden alınır.',
+          'Pofito: Okul Öncesi İngilizce: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play ya da App Store üzerinden alınır.',
           'Sumshot: yalnız oyuncu isteyince açılan ödüllü Google AdMob reklamları (alt şerit yok), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, güçlendirici, reklam ve satın alma olayları). Altın paketleri Google Play üzerinden satılır.',
           'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
           'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',
@@ -867,7 +867,7 @@ export const info: Info[] = [
       {
         heading: 'Çocuklar',
         body: [
-          'Pofito: İngilizce Oyunlar çocuklar için yapıldı: reklam ve ölçüm içermez, çocuktan kişisel bilgi istemez, satın alma ebeveyn kapısının arkasındadır. Tadaroo aileler ve küçük çocuklar için, yanında bir yetişkinle oynansın diye yapıldı; kimseden kişisel bilgi toplamaz. Diğer uygulamalarımız 13 yaşından küçükler için tasarlanmadı.',
+          'Pofito: Okul Öncesi İngilizce çocuklar için yapıldı: reklam ve ölçüm içermez, çocuktan kişisel bilgi istemez, satın alma ebeveyn kapısının arkasındadır. Tadaroo aileler ve küçük çocuklar için, yanında bir yetişkinle oynansın diye yapıldı; kimseden kişisel bilgi toplamaz. Diğer uygulamalarımız 13 yaşından küçükler için tasarlanmadı.',
         ],
       },
       {
@@ -880,7 +880,7 @@ export const info: Info[] = [
         heading: 'Uygulamaya özel politikalar',
         body: ['Her uygulamanın Google Play’de bağlantısı verilen ayrıntılı politikası da geçerlidir:'],
         links: [
-          {label: 'Pofito: İngilizce Oyunlar', href: 'https://pofito.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'Pofito: Okul Öncesi İngilizce', href: 'https://pofito.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'Böcük Roll', href: 'https://bocuk-roll-relay.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'Sumshot', href: 'https://sumshot.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'Wordfling', href: 'https://wordfling.ahmetbozdoan.workers.dev/gizlilik'},

@@ -473,7 +473,7 @@ function llmsTxt() {
   const qa = (items: {q: string; a: string}[]) => items.map((f) => `- ${f.q} ${f.a}`).join('\n');
   return `# ${brand.name}
 
-> ${brand.name}, Türkiye'de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo. Öne çıkan uygulaması Pofito: İngilizce Oyunlar (Pofito: English Games for Kids), 3-8 yaş çocuklar için reklamsız, okuma gerektirmeyen sesli İngilizce oyunları. Site: ${SITE}/
+> ${brand.name}, Türkiye'de Android için oyunlar ve uygulamalar geliştiren küçük bir stüdyo. Öne çıkan uygulaması Pofito: Okul Öncesi İngilizce (Pofito: First English Words), 3-8 yaş çocuklar için reklamsız, okuma gerektirmeyen sesli İngilizce oyunları. Site: ${SITE}/
 
 ## Çocuklar için İngilizce: Pofito
 - [${pof.name}](${SITE}/${pof.slug}/): ${pof.body}
