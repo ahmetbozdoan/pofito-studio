@@ -205,10 +205,11 @@ export const de: Content = {
       category: 'Nächtlicher Minibus-Horror aus der Ich-Perspektive',
       kind: 'Spiel · Android',
       tagline: 'Mensch? Einsteigen lassen. Sonst Tür zu.',
-      summary: 'Du fährst den letzten Minibus der Nacht. Schau, wer wartet: Menschen lässt du einsteigen, bei allen anderen schließt du die Tür. Manche verwandeln sich unterwegs. Nicht für Kinder unter 13 Jahren.',
+      summary: 'Du fährst den letzten Minibus der Nacht. Schau, wer wartet: Menschen lässt du einsteigen, bei allen anderen schließt du die Tür. Manche verwandeln sich unterwegs. Nicht für Kinder unter 16 Jahren.',
       body: 'Son Dolmuş (The Last Minibus) ist ein kurzes Horrorspiel. An der Haltestelle wartet jemand. Vielleicht ist ein Arm zu lang, der Hals hängt zur Seite oder die Augen sind ganz weiß; reagierst du zu spät, kommt es herein. Lässt du einen Menschen stehen, gibt es eine Beschwerde; nach drei Beschwerden verlierst du die Linie. Manche steigen als Menschen ein und verwandeln sich unterwegs: Zuerst husten sie. Finde im Spiegel, wer hustet, und setz die Person ab, wenn sich ihr Gesicht verändert. Kein Blut; es gibt Schreckmomente und flackerndes Licht, bei lichtempfindlicher Epilepsie ist Vorsicht geboten.',
-      facts: ['Fünf Nächte, jede mit einer neuen Regel, und ein Finale', 'Kurze Fahrten, mit einer Hand spielbar', 'Weitere Modi: Ansturm, Gewitter, Einer von uns, Fahrt des Tages', 'Keine Werbung; Schmuckteile für den Minibus bringen keinen Vorteil', 'Auch offline spielbar (außer im Chat-Modus)', 'Spielsprachen: Türkisch und Englisch', 'Nicht für Kinder unter 13 Jahren: enthält Schreckmomente und flackerndes Licht'],
+      facts: ['Fünf Nächte, jede mit einer neuen Regel, und ein Finale', 'Kurze Fahrten, mit einer Hand spielbar', 'Weitere Modi: Ansturm, Gewitter, Einer von uns, Fahrt des Tages', 'Keine Werbung; Schmuckteile für den Minibus bringen keinen Vorteil', 'Auch offline spielbar (außer im Chat-Modus)', 'Spielsprachen: Türkisch und Englisch', 'Nicht für Kinder unter 16 Jahren: enthält Schreckmomente und flackerndes Licht'],
       videoTitle: 'Son Dolmuş Store-Bilder: ein Fahrgast an der nächtlichen Haltestelle und das Innere des Minibusses',
+      actions: ['Im Browser spielen (Demo)'],
       note,
       join: join('Das Spiel'),
       stills: [

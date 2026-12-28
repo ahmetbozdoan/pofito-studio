@@ -205,10 +205,11 @@ export const en: Content = {
       category: 'First-person night minibus horror',
       kind: 'Game · Android',
       tagline: 'Human? Let them in. If not, shut the door.',
-      summary: 'You drive the last minibus of the night. Look at who is waiting: if human, let them in; if not, shut the door. Some of them turn on the way. Not for children under 13.',
+      summary: 'You drive the last minibus of the night. Look at who is waiting: if human, let them in; if not, shut the door. Some of them turn on the way. Not for children under 16.',
       body: 'Son Dolmuş (The Last Minibus) is a short horror game. Someone is waiting at the stop. An arm may be too long, a neck may hang sideways, the eyes may be blank white; act too late and it gets inside. Leave a human behind and you get a complaint; three complaints and you lose the route. Some board as humans and turn on the way: first they cough. Find who is coughing in the mirror, and if the face is changing, put them off. No blood and no gore; there are jump scares and flashing light, so players with photosensitive epilepsy should take care.',
-      facts: ['Five nights, a new rule each night, and a finale', 'Short runs you can play with one hand', 'Extra modes: Rush, Storm, One of us, Today’s route', 'No ads; parts that decorate your minibus give no advantage', 'Works offline (except Chat drives mode)', 'Not for children under 13: contains jump scares and flashing light'],
+      facts: ['Five nights, a new rule each night, and a finale', 'Short runs you can play with one hand', 'Extra modes: Rush, Storm, One of us, Today’s route', 'No ads; parts that decorate your minibus give no advantage', 'Works offline (except Chat drives mode)', 'Not for children under 16: contains jump scares and flashing light'],
       videoTitle: 'Son Dolmuş store screens: a passenger waiting at a night stop and the inside of the minibus',
+      actions: ['Play in your browser (demo)'],
       note,
       join: gameJoin('game'),
       stills: [
