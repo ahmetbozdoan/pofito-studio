@@ -114,7 +114,7 @@ Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarpar
 | <img src="public/media/sumshot/kare-1.webp" width="200" alt="Dokun, uçsun"> | <img src="public/media/sumshot/kare-2.webp" width="200" alt="Kayalar ve buz"> | <img src="public/media/sumshot/kare-3.webp" width="200" alt="150 bölüm, 6 dünya"> |
 | Karo okun yönüne uçar, aynı sayıyla birleşir. | Kaya kımıldamaz, buz yanında birleşme olunca erir. | Haritada ilerle; zor bölümler ve dünya finalleri seni bekliyor. |
 
-[Google Play'den indir](https://play.google.com/store/apps/details?id=com.sumshot.game)
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.sumshot.game) · [App Store'dan indir](https://apps.apple.com/tr/app/id6848574175)
 
 ---
 

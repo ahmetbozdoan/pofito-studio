@@ -252,9 +252,9 @@ export const apps: App[] = [
     slug: 'sumshot',
     for: ['oyun', 'bulmaca'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.sumshot.game'},
-    appStore: {status: 'testing', url: 'https://testflight.apple.com/join/rXDqPKF5'},
+    appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6848574175'},
     name: 'Sumshot: Sayı Bulmaca Oyunu',
-    kind: 'Oyun · Android',
+    kind: 'Oyun · Android ve iPhone',
     tagline: 'Dokun, uçsun, birleşsin.',
     summary: 'Karoya dokun, okunun yönüne uçsun; aynı sayıya çarparsa birleşir. 150 el yapımı bölüm, 2048 sevenler için.',
     body: 'Her karonun üstünde bir ok var; dokununca o yöne uçar. Aynı sayıya çarparsa birleşip ikiye katlanır, başka bir şeye çarparsa geri seker, ceza yok. Doğru sırayı bul, hedef sayıyı yap. 2048 gibi sayı birleştirme oyunlarını sevenler için.',
@@ -600,7 +600,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on bir uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito ve TileRiff iPhone’da App Store’da da var.'],
+        body: ['Şu an rafımızda on bir uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito, TileRiff ve Sumshot iPhone’da App Store’da da var.'],
         apps: true,
       },
       {
@@ -656,11 +656,11 @@ export const info: Info[] = [
       {
         heading: 'Sık sorulan sorular',
         faq: [
-          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. TileRiff hem Google Play’de hem App Store’da, Sumshot Google Play’de yayında.'},
+          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. İkisi de hem Google Play’de hem App Store’da yayında.'},
           {q: 'Sumshot ile 2048 arasındaki fark ne?', a: '2048’de tahtayı kaydırırsın ve her hamlede rastgele yeni karo gelir. Sumshot’ta tek bir karoya dokunursun, karo okunun yönünde uçar ve aynı sayıya çarparsa birleşir. Bölümler el yapımıdır, hedef sayıyı doğru sırayla yaparsın.'},
           {q: 'TileRiff 2048’den nasıl ayrılıyor?', a: 'TileRiff’te birleşme tahtada değil, raftadır. Karoları sırayla rafa gönderirsin; en sağdaki iki sayı eşitse birleşir ve zincir devam eder. Amaç raf dolmadan tahtayı temizlemektir.'},
           {q: 'İnternetsiz oynanır mı?', a: 'Evet, iki oyun da internet olmadan oynanır.'},
-          {q: 'iPhone’da var mı?', a: 'TileRiff evet, App Store’da. Sumshot’ın iPhone sürümü TestFlight’ta testte.'},
+          {q: 'iPhone’da var mı?', a: 'Evet, ikisi de App Store’da.'},
         ],
       },
     ],

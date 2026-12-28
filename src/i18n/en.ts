@@ -137,7 +137,7 @@ export const en: Content = {
     sumshot: {
       name: 'Sumshot: Number Merge Puzzle',
       category: 'Number puzzle game',
-      kind: 'Game · Android',
+      kind: 'Game · Android and iPhone',
       tagline: 'Tap, fling, merge.',
       summary: 'Tap a tile and it flies the way its arrow points; hit the same number and they merge. 150 handcrafted levels for 2048 fans.',
       body: 'Every tile has an arrow; tap it and it flies that way. If it hits the same number, the two merge and double; if it hits anything else, it bounces back with no penalty. Find the right order and make the target number. Made for fans of 2048 and number merge games.',
@@ -341,7 +341,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are eleven apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito and TileRiff are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
+          body: ['There are eleven apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito, TileRiff and Sumshot are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
           apps: true,
         },
         {
@@ -391,11 +391,11 @@ export const en: Content = {
         {
           heading: 'Frequently asked questions',
           faq: [
-            {q: 'Is there a free game like 2048?', a: 'Yes. Sumshot and TileRiff are free games, and both are played by merging matching numbers to make them grow, just like 2048. TileRiff is out on both Google Play and the App Store, and Sumshot is out on Google Play.'},
+            {q: 'Is there a free game like 2048?', a: 'Yes. Sumshot and TileRiff are free games, and both are played by merging matching numbers to make them grow, just like 2048. Both are out on Google Play and the App Store.'},
             {q: 'What is the difference between Sumshot and 2048?', a: 'In 2048 you slide the board and a random tile appears after every move. In Sumshot you tap a single tile, it flies the way its arrow points and merges if it hits the same number. Levels are handcrafted, and you reach the target number by playing in the right order.'},
             {q: 'How is TileRiff different from 2048?', a: 'In TileRiff, merging happens on a shelf, not on the board. You send tiles to the shelf one by one; if the two right-most numbers match they merge and the chain continues. The goal is to clear the board before the shelf fills up.'},
             {q: 'Can I play offline?', a: 'Yes, both games work without an internet connection.'},
-            {q: 'Are they on iPhone?', a: 'TileRiff is, on the App Store. The iPhone version of Sumshot is in testing on TestFlight.'},
+            {q: 'Are they on iPhone?', a: 'Yes, both are on the App Store.'},
           ],
         },
       ],

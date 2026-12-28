@@ -137,7 +137,7 @@ export const de: Content = {
     sumshot: {
       name: 'Sumshot: Zahlenrätsel',
       category: 'Zahlenrätselspiel',
-      kind: 'Spiel · Android',
+      kind: 'Spiel · Android und iPhone',
       tagline: 'Tippen, fliegen, verschmelzen.',
       summary: 'Tippe auf ein Plättchen, es fliegt in Pfeilrichtung; trifft es dieselbe Zahl, verschmelzen sie. 150 Level für 2048-Fans.',
       body: 'Jedes Plättchen hat einen Pfeil; tippst du darauf, fliegt es in diese Richtung. Trifft es dieselbe Zahl, verschmelzen beide und verdoppeln sich; trifft es etwas anderes, prallt es ohne Strafe zurück. Finde die richtige Reihenfolge und erreiche die Zielzahl. Für Fans von 2048 und Zahlen-Merge-Spielen.',
@@ -341,7 +341,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen elf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito und TileRiff gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
+          body: ['Zurzeit stehen elf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito, TileRiff und Sumshot gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
@@ -391,11 +391,11 @@ export const de: Content = {
         {
           heading: 'Häufige Fragen',
           faq: [
-            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. TileRiff gibt es bei Google Play und im App Store, Sumshot bei Google Play.'},
+            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. Beide gibt es bei Google Play und im App Store.'},
             {q: 'Was ist der Unterschied zwischen Sumshot und 2048?', a: 'In 2048 schiebst du das Brett, und nach jedem Zug erscheint ein zufälliges Plättchen. In Sumshot tippst du auf ein einzelnes Plättchen, es fliegt in Pfeilrichtung und verschmilzt, wenn es dieselbe Zahl trifft. Die Level sind handgemacht.'},
             {q: 'Wie unterscheidet sich TileRiff von 2048?', a: 'In TileRiff wird im Regal verschmolzen, nicht auf dem Brett. Du schickst Plättchen nacheinander ins Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter.'},
             {q: 'Kann ich offline spielen?', a: 'Ja, beide Spiele funktionieren ohne Internet.'},
-            {q: 'Gibt es sie für das iPhone?', a: 'TileRiff ja, im App Store. Die iPhone-Version von Sumshot ist auf TestFlight im Test.'},
+            {q: 'Gibt es sie für das iPhone?', a: 'Ja, beide gibt es im App Store.'},
           ],
         },
       ],
