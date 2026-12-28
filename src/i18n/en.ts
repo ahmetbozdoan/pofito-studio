@@ -158,8 +158,6 @@ export const en: Content = {
       facts: ['120 levels, 12 worlds', 'New rules as you go: waiting mugs, ice, locked letters', 'A cozy cat café: a dessert display and daily stamps', 'A new word every day', 'Levels play offline'],
       videoTitle: 'Wordfling trailer',
       video: 'cdwQqOUIl6M',
-      note,
-      join: gameJoin('game'),
       stills: [
         ['Tap a letter, fling it', 'The letter flies where its arrow points and finds its place in the word.'],
         ['Let it wait in the mug', 'A letter whose turn hasn’t come waits on the shelf or in a mug.'],
@@ -171,12 +169,10 @@ export const en: Content = {
       category: 'Merge number puzzle game',
       kind: 'Game · Android and iPhone',
       tagline: 'One tap, a chain reaction.',
-      summary: 'Tiles land on a shelf and matching numbers chain-merge: add a 4 to 32 16 8 4 and get 64. 200 levels, no ads.',
+      summary: 'Tiles land on a shelf and matching numbers chain-merge: add a 4 to 32 16 8 4 and get 64. 200 levels, plays offline.',
       body: 'Tap a tile and it flies the way its arrow points. If the path is clear it leaves the board and lands on the right end of the shelf; if the two right-most numbers match they merge, and the chain keeps going: a shelf of 32 16 8 4 plus one more 4 becomes 64 in a single move. Clear the board before the shelf fills up. Chain merges for 2048 fans.',
-      facts: ['200 handcrafted levels, rising challenge', 'Number merging like 2048, no random tiles', 'A new daily puzzle every day', 'Icy tiles, locks and keys', 'No lives, no ads, plays offline'],
+      facts: ['200 handcrafted levels, rising challenge', 'Number merging like 2048, no random tiles', 'A new daily puzzle every day', 'Icy tiles, locks and keys', 'No lives, plays offline'],
       videoTitle: 'TileRiff trailer',
-      note,
-      join: gameJoin('game'),
       stills: [
         ['A super chain in one tap', 'Equal numbers on the shelf merge one after another: 4, 8, 16… 64.'],
         ['Plan before the shelf fills', 'The shelf holds five tiles; get the order right and keep the ladder.'],
@@ -379,7 +375,7 @@ export const en: Content = {
         {
           heading: 'TileRiff: chain merges on the shelf',
           body: ['In TileRiff, tiles fly off the board onto the right end of a shelf. If the two right-most numbers match they merge, and the chain keeps going: a shelf of 32 16 8 4 plus one more 4 becomes 64 in a single move. The best moment of 2048, back-to-back merges, fits into one tap.'],
-          list: ['200 handcrafted levels, rising challenge', 'Plan before the shelf fills: build the ladder', 'Icy tiles, locks and keys', 'No ads, plays offline; English and Turkish'],
+          list: ['200 handcrafted levels, rising challenge', 'Plan before the shelf fills: build the ladder', 'Icy tiles, locks and keys', 'Plays offline; English and Turkish'],
         },
         {
           heading: 'How they differ from 2048',
@@ -395,7 +391,7 @@ export const en: Content = {
         {
           heading: 'Frequently asked questions',
           faq: [
-            {q: 'Is there a free game like 2048?', a: 'Yes. Sumshot and TileRiff are free games, and both are played by merging matching numbers to make them grow, just like 2048. TileRiff is out on the App Store for iPhone. Sumshot is out on Google Play for Android. The Android version of TileRiff is in closed testing; install it in two steps from the game’s page.'},
+            {q: 'Is there a free game like 2048?', a: 'Yes. Sumshot and TileRiff are free games, and both are played by merging matching numbers to make them grow, just like 2048. TileRiff is out on both Google Play and the App Store, and Sumshot is out on Google Play.'},
             {q: 'What is the difference between Sumshot and 2048?', a: 'In 2048 you slide the board and a random tile appears after every move. In Sumshot you tap a single tile, it flies the way its arrow points and merges if it hits the same number. Levels are handcrafted, and you reach the target number by playing in the right order.'},
             {q: 'How is TileRiff different from 2048?', a: 'In TileRiff, merging happens on a shelf, not on the board. You send tiles to the shelf one by one; if the two right-most numbers match they merge and the chain continues. The goal is to clear the board before the shelf fills up.'},
             {q: 'Can I play offline?', a: 'Yes, both games work without an internet connection.'},
@@ -550,7 +546,7 @@ export const en: Content = {
             'Pofito: First English Words: no ads, no analytics. Progress, an optional age range and parent settings stay on the phone only. The subscription is bought through Google Play or the App Store, behind a parent gate.',
             'Sumshot: Google AdMob rewarded ads that open only when the player asks (no banner), GameAnalytics measurement (random ID, device model, Android version, level progress, booster, ad and purchase events). Coin packs are sold through Google Play.',
             'Wordfling: Google AdMob ads (a bottom banner and optional rewarded videos) and GameAnalytics measurement (random ID, device model, Android version, level progress, hint, ad and purchase events). The ad-free version and hint pack are sold through Google Play.',
-            'TileRiff: no ads, no measurement and no internet permission. Progress and settings stay on your phone.',
+            'TileRiff: Google AdMob ads (optional rewarded ads, occasional full-screen ads after level 21, a bottom banner from level 22) and anonymous GameAnalytics measurement (you can turn it off in settings). The world ranking, weekly cup, invites and gifts use an anonymous account on Google Firebase. Level progress and settings stay on your phone. The ad-free pack removes the full-screen and banner ads.',
             'Tadaroo: no ads, no measurement and no internet permission. The camera is used only to detect movement during play; images are processed on the phone, never saved and never sent anywhere. Game settings stay on your phone.',
             'Son Dolmuş: no ads. From version 0.15 it uses GameAnalytics measurement (random ID, nights played, how a run ends, garage screen and coin purchases, session length, frame rate, errors, game and operating system versions); you can turn it off in the game’s Settings. In Chat drives mode the game connects to the public chat of the Twitch channel you type in; messages are not saved. Your save stays on the phone; coin packs are sold through Google Play.',
             'Böcük Roll: rewarded ads that open only when the player asks; these ad requests are flagged as child-directed, are not personalised and do not use the advertising ID. GameAnalytics measurement is used. In online play, your nickname, outfit and moves are shared with the other players in the room; the server doesn’t store them, and there is no chat.',

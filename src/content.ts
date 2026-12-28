@@ -278,7 +278,7 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Kelime bulmaca oyunu'},
     slug: 'wordfling',
     for: ['oyun', 'bulmaca'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.wordfling.game'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.wordfling.game'},
     appStore: {status: 'testing', url: 'https://testflight.apple.com/join/WQ9PSrhZ'},
     name: 'Wordfling: Uçan Harf Bulmacası',
     kind: 'Oyun · Android',
@@ -293,15 +293,6 @@ export const apps: App[] = [
     videoTitle: 'Wordfling tanıtım videosu',
     clip: {src: '/media/wordfling/dongu', date: '2026-12-24', tall: true},
     actions: [],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.wordfling.game'},
-      ],
-    },
     stills: [
       {image: '/media/wordfling/kare-1.webp?v=3', title: 'Harfe dokun, uçsun', body: 'Harf okun yönüne uçar, kelimede yerini bulur.'},
       {image: '/media/wordfling/kare-2.webp?v=3', title: 'Fincanda beklesin', body: 'Sırası gelmeyen harf rafta ya da fincanda bekler.'},
@@ -314,14 +305,14 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Sayı birleştirme bulmacası'},
     slug: 'tileriff',
     for: ['oyun', 'bulmaca'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.pofito.tileriff'},
     appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6847865570'},
     name: 'TileRiff: Sayı Birleştirme',
     kind: 'Oyun · Android ve iPhone',
     tagline: 'Tek dokunuş, zincirleme birleşme.',
-    summary: 'Karolar rafa iner, eşit sayılar zincirleme birleşir: 32 16 8 4 rafına bir 4 gelirse 64. 200 bölüm, reklamsız.',
+    summary: 'Karolar rafa iner, eşit sayılar zincirleme birleşir: 32 16 8 4 rafına bir 4 gelirse 64. 200 bölüm, internetsiz.',
     body: 'Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın sağ ucuna iner; en sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64. Tahtayı temizle, ama raf dolmasın. 2048 sevenler için zincirleme birleşme.',
-    facts: ['200 el yapımı bölüm, yükselen zorluk', '2048 gibi sayı birleştirme, rastgele karo yok', 'Her gün yeni bir günün bulmacası', 'Buzlu karolar, kilit ve anahtar', 'Can sistemi yok, reklam yok, internetsiz oynanır'],
+    facts: ['200 el yapımı bölüm, yükselen zorluk', '2048 gibi sayı birleştirme, rastgele karo yok', 'Her gün yeni bir günün bulmacası', 'Buzlu karolar, kilit ve anahtar', 'Can sistemi yok, internetsiz oynanır'],
     icon: '/media/tileriff/icon.webp?v=f3',
     poster: '/media/tileriff/poster.jpg?v=3',
     video: 'n-jaFH5hESQ',
@@ -329,15 +320,6 @@ export const apps: App[] = [
     videoTitle: 'TileRiff tanıtım videosu',
     clip: {src: '/media/tileriff/dongu', date: '2026-12-09', tall: true},
     actions: [],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.pofito.tileriff'},
-      ],
-    },
     stills: [
       {image: '/media/tileriff/kare-1.webp?v=3', title: 'Tek dokunuşla süper zincir', body: 'Rafta eşit sayılar art arda birleşir: 4, 8, 16… 64.'},
       {image: '/media/tileriff/kare-2.webp?v=3', title: 'Rafı dolmadan planla', body: 'Raf beş karo alır; sırayı doğru kur, merdiveni bozma.'},
@@ -658,7 +640,7 @@ export const info: Info[] = [
         body: [
           'TileRiff’te karo tahtadan uçup rafın sağ ucuna iner. En sağdaki iki sayı eşitse birleşir ve zincir sürer: 32 16 8 4 rafına bir 4 gelirse tek hamlede 64 olur. 2048’de en çok sevilen an, art arda gelen birleşmeler, burada tek dokunuşa sığar.',
         ],
-        list: ['200 el yapımı bölüm, yükselen zorluk', 'Rafı dolmadan planla: merdiveni kur', 'Buzlu karolar, kilit ve anahtar', 'Reklamsız, internetsiz; Türkçe ve İngilizce'],
+        list: ['200 el yapımı bölüm, yükselen zorluk', 'Rafı dolmadan planla: merdiveni kur', 'Buzlu karolar, kilit ve anahtar', 'İnternetsiz oynanır; Türkçe ve İngilizce'],
       },
       {
         heading: '2048’den farkları',
@@ -674,7 +656,7 @@ export const info: Info[] = [
       {
         heading: 'Sık sorulan sorular',
         faq: [
-          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. TileRiff iPhone’da App Store’da yayında. Sumshot Android’de Google Play’de yayında. TileRiff’in Android sürümü kapalı testte; oyun sayfasındaki iki adımla indirilebilir.'},
+          {q: '2048 gibi ücretsiz bir oyun var mı?', a: 'Evet. Sumshot ve TileRiff ücretsiz oyunlar; ikisi de 2048’deki gibi aynı sayıları birleştirip büyüterek oynanır. TileRiff hem Google Play’de hem App Store’da, Sumshot Google Play’de yayında.'},
           {q: 'Sumshot ile 2048 arasındaki fark ne?', a: '2048’de tahtayı kaydırırsın ve her hamlede rastgele yeni karo gelir. Sumshot’ta tek bir karoya dokunursun, karo okunun yönünde uçar ve aynı sayıya çarparsa birleşir. Bölümler el yapımıdır, hedef sayıyı doğru sırayla yaparsın.'},
           {q: 'TileRiff 2048’den nasıl ayrılıyor?', a: 'TileRiff’te birleşme tahtada değil, raftadır. Karoları sırayla rafa gönderirsin; en sağdaki iki sayı eşitse birleşir ve zincir devam eder. Amaç raf dolmadan tahtayı temizlemektir.'},
           {q: 'İnternetsiz oynanır mı?', a: 'Evet, iki oyun da internet olmadan oynanır.'},
@@ -837,7 +819,7 @@ export const info: Info[] = [
           'Pofito: Okul Öncesi İngilizce: reklam ve ölçüm yok. İlerleme, isteğe bağlı yaş aralığı ve ebeveyn ayarları yalnız telefonda durur. Abonelik, ebeveyn kapısının arkasında Google Play ya da App Store üzerinden alınır.',
           'Sumshot: yalnız oyuncu isteyince açılan ödüllü Google AdMob reklamları (alt şerit yok), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, güçlendirici, reklam ve satın alma olayları). Altın paketleri Google Play üzerinden satılır.',
           'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
-          'TileRiff: reklam, ölçüm ve internet izni yok. İlerleme ve ayarlar yalnız telefonda durur.',
+          'TileRiff: Google AdMob reklamları (isteğe bağlı ödüllü reklam, 21. bölümden sonra ara sıra geçiş reklamı, 22. bölümden itibaren altta şerit) ve GameAnalytics ile anonim ölçüm (ayarlardan kapatılabilir). Dünya sıralaması, haftalık kupa, davet ve hediyeler için Google Firebase’de anonim hesap açılır. Bölüm ilerlemesi ve ayarlar telefonda durur. Reklamsız paket ara ve şerit reklamları kapatır.',
           'Tadaroo: reklam, ölçüm ve internet izni yok. Kamera yalnız oyun sırasında hareketleri algılamak için kullanılır; görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Oyun ayarları yalnız telefonda durur.',
           'Son Dolmuş: reklam yok. 0.15 sürümünden itibaren GameAnalytics ölçümü var (rastgele kimlik, oynanan geceler, seferin sonucu, modifiye ekranı ve jeton alımı, oturum süresi, kare hızı, hatalar, oyun ve işletim sistemi sürümü); oyunun Ayarlar bölümünden kapatılır. Sohbet sürer modunda oyun, yazdığın Twitch kanalının herkese açık sohbetine bağlanır; mesajlar kaydedilmez. Oyun kaydı telefonda durur; jeton paketleri Google Play üzerinden satılır.',
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',

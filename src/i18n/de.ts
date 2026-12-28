@@ -158,8 +158,6 @@ export const de: Content = {
       facts: ['120 Level, 12 Welten', 'Nach und nach neue Regeln: Wartetassen, Eis, gesperrte Buchstaben', 'Ein gemütliches Katzencafé mit Dessertvitrine und Tagesstempeln', 'Jeden Tag ein neues Wort', 'Level offline spielbar'],
       videoTitle: 'Wordfling Trailer',
       video: 'cdwQqOUIl6M',
-      note,
-      join: join('Das Spiel'),
       stills: [
         ['Buchstaben antippen, fliegen lassen', 'Der Buchstabe fliegt in Pfeilrichtung und findet seinen Platz im Wort.'],
         ['In der Tasse warten lassen', 'Ein Buchstabe, der noch nicht dran ist, wartet im Regal oder in einer Tasse.'],
@@ -171,12 +169,10 @@ export const de: Content = {
       category: 'Zahlen-Merge-Rätsel',
       kind: 'Spiel · Android und iPhone',
       tagline: 'Ein Tipp, eine Kettenreaktion.',
-      summary: 'Plättchen landen im Regal, gleiche Zahlen verschmelzen in Ketten: Aus 32 16 8 4 plus 4 wird 64. 200 Level, ohne Werbung.',
+      summary: 'Plättchen landen im Regal, gleiche Zahlen verschmelzen in Ketten: Aus 32 16 8 4 plus 4 wird 64. 200 Level, offline spielbar.',
       body: 'Tippe auf ein Plättchen, und es fliegt in Pfeilrichtung. Ist der Weg frei, verlässt es das Brett und landet rechts im Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter: Aus 32 16 8 4 und noch einer 4 wird in einem Zug 64. Räume das Brett, bevor das Regal voll ist. Kettenreaktionen für 2048-Fans. Das Spiel ist auf Türkisch und Englisch.',
-      facts: ['200 handgemachte Level, steigende Schwierigkeit', 'Zahlen verschmelzen wie in 2048, ohne Zufallsplättchen', 'Jeden Tag ein neues Tagesrätsel', 'Eisplättchen, Schlösser und Schlüssel', 'Keine Leben, keine Werbung, offline spielbar'],
+      facts: ['200 handgemachte Level, steigende Schwierigkeit', 'Zahlen verschmelzen wie in 2048, ohne Zufallsplättchen', 'Jeden Tag ein neues Tagesrätsel', 'Eisplättchen, Schlösser und Schlüssel', 'Keine Leben, offline spielbar'],
       videoTitle: 'TileRiff Trailer',
-      note,
-      join: join('Das Spiel'),
       stills: [
         ['Superkette mit einem Tipp', 'Gleiche Zahlen im Regal verschmelzen nacheinander: 4, 8, 16 … 64.'],
         ['Planen, bevor das Regal voll ist', 'Das Regal fasst fünf Plättchen; finde die richtige Reihenfolge.'],
@@ -379,7 +375,7 @@ export const de: Content = {
         {
           heading: 'TileRiff: Kettenreaktionen im Regal',
           body: ['In TileRiff fliegen die Plättchen vom Brett rechts ins Regal. Sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter: Aus 32 16 8 4 und noch einer 4 wird in einem Zug 64.'],
-          list: ['200 handgemachte Level, steigende Schwierigkeit', 'Planen, bevor das Regal voll ist', 'Eisplättchen, Schlösser und Schlüssel', 'Ohne Werbung, offline spielbar; Englisch und Türkisch'],
+          list: ['200 handgemachte Level, steigende Schwierigkeit', 'Planen, bevor das Regal voll ist', 'Eisplättchen, Schlösser und Schlüssel', 'Offline spielbar; Englisch und Türkisch'],
         },
         {
           heading: 'Was sie von 2048 unterscheidet',
@@ -395,7 +391,7 @@ export const de: Content = {
         {
           heading: 'Häufige Fragen',
           faq: [
-            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. TileRiff ist fürs iPhone im App Store erschienen. Sumshot ist für Android bei Google Play erschienen. Die Android-Version von TileRiff ist im geschlossenen Test; du installierst sie in zwei Schritten über die Spielseite.'},
+            {q: 'Gibt es ein kostenloses Spiel wie 2048?', a: 'Ja. Sumshot und TileRiff sind kostenlose Spiele, in denen du wie in 2048 gleiche Zahlen verschmilzt und wachsen lässt. TileRiff gibt es bei Google Play und im App Store, Sumshot bei Google Play.'},
             {q: 'Was ist der Unterschied zwischen Sumshot und 2048?', a: 'In 2048 schiebst du das Brett, und nach jedem Zug erscheint ein zufälliges Plättchen. In Sumshot tippst du auf ein einzelnes Plättchen, es fliegt in Pfeilrichtung und verschmilzt, wenn es dieselbe Zahl trifft. Die Level sind handgemacht.'},
             {q: 'Wie unterscheidet sich TileRiff von 2048?', a: 'In TileRiff wird im Regal verschmolzen, nicht auf dem Brett. Du schickst Plättchen nacheinander ins Regal; sind die beiden rechten Zahlen gleich, verschmelzen sie, und die Kette läuft weiter.'},
             {q: 'Kann ich offline spielen?', a: 'Ja, beide Spiele funktionieren ohne Internet.'},
@@ -550,7 +546,7 @@ export const de: Content = {
             'Pofito: First English Words: keine Werbung, keine Analyse. Fortschritt, eine optionale Altersgruppe und Elterneinstellungen bleiben nur auf dem Handy. Das Abo wird über Google Play oder den App Store abgeschlossen, hinter einer Elternsperre.',
             'Sumshot: Belohnungswerbung über Google AdMob nur auf Wunsch der Spielenden (kein Banner), Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Booster-, Werbe- und Kaufereignisse). Münzpakete werden über Google Play verkauft.',
             'Wordfling: Werbung über Google AdMob (Banner unten und optionale Belohnungsvideos) und Messung mit GameAnalytics (zufällige Kennung, Gerätemodell, Android-Version, Levelfortschritt, Tipp-, Werbe- und Kaufereignisse). Die werbefreie Version und das Tipp-Paket werden über Google Play verkauft.',
-            'TileRiff: keine Werbung, keine Messung und keine Internetberechtigung. Fortschritt und Einstellungen bleiben auf deinem Handy.',
+            'TileRiff: Werbung über Google AdMob (optionale Belohnungsvideos, nach Level 21 gelegentlich Vollbildwerbung, ab Level 22 ein Banner unten) und anonyme Messung mit GameAnalytics (in den Einstellungen abschaltbar). Weltrangliste, Wochenpokal, Einladungen und Geschenke nutzen ein anonymes Konto bei Google Firebase. Levelfortschritt und Einstellungen bleiben auf deinem Handy. Das werbefreie Paket entfernt Vollbild- und Bannerwerbung.',
             'Tadaroo: keine Werbung, keine Messung und keine Internetberechtigung. Die Kamera dient nur dazu, Bewegungen beim Spielen zu erkennen; die Bilder werden auf dem Handy verarbeitet, nie gespeichert und nirgendwohin gesendet. Spieleinstellungen bleiben auf deinem Handy.',
             'Son Dolmuş: keine Werbung. Ab Version 0.15 Messung mit GameAnalytics (zufällige Kennung, gespielte Nächte, Ausgang der Fahrt, Garagenbildschirm und Münzkäufe, Sitzungsdauer, Bildrate, Fehler, Spiel- und Betriebssystemversion); in den Einstellungen des Spiels abschaltbar. Im Chat-Modus verbindet sich das Spiel mit dem öffentlichen Chat des Twitch-Kanals, den du eingibst; Nachrichten werden nicht gespeichert. Der Spielstand bleibt auf dem Handy; Münzpakete werden über Google Play verkauft.',
             'Böcük Roll: Belohnungswerbung nur auf Wunsch der Spielenden; diese Anfragen sind als an Kinder gerichtet gekennzeichnet, nicht personalisiert und nutzen keine Werbe-ID. GameAnalytics-Messung wird verwendet. Im Online-Spiel werden Spitzname, Outfit und Spielzüge an die anderen Spielenden im Raum übertragen; der Server speichert sie nicht, einen Chat gibt es nicht.',

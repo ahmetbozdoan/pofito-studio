@@ -129,10 +129,7 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 - Her gün yeni bir kelime
 - Bölümler internetsiz oynanır
 
-**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
-
-1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
-2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.wordfling.game): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.wordfling.game)
 
 <a href="https://www.youtube.com/watch?v=vCIMqK0tVyQ"><img src="public/media/wordfling/poster.jpg" width="640" alt="Wordfling tanıtım videosu (YouTube)"></a>
 
@@ -142,8 +139,6 @@ Bir harfe dokun, okunun gösterdiği yöne uçsun. Sıradaki harfse kelimeye yer
 |---|---|---|
 | <img src="public/media/wordfling/kare-1.webp" width="200" alt="Harfe dokun, uçsun"> | <img src="public/media/wordfling/kare-2.webp" width="200" alt="Fincanda beklesin"> | <img src="public/media/wordfling/kare-3.webp" width="200" alt="Haritada ilerle"> |
 | Harf okun yönüne uçar, kelimede yerini bulur. | Sırası gelmeyen harf rafta ya da fincanda bekler. | İlerledikçe yeni kurallar; 12 dünya, 120 bölüm. |
-
-**Yakında Google Play'de.**
 
 ---
 
@@ -157,12 +152,9 @@ Karoya dokun, okunun yönünde uçsun. Önü boşsa tahtadan çıkar ve rafın s
 - 2048 gibi sayı birleştirme, rastgele karo yok
 - Her gün yeni bir günün bulmacası
 - Buzlu karolar, kilit ve anahtar
-- Can sistemi yok, reklam yok, internetsiz oynanır
+- Can sistemi yok, internetsiz oynanır
 
-**Google Play sürümü kapalı testte.** Telefonuna indirmek için:
-
-1. [Test grubuna katıl](https://groups.google.com/g/bocuk-roll-test): Google Grupları'nda "Gruba katıl"a dokun.
-2. [Testçi ol ve indir](https://play.google.com/apps/testing/com.pofito.tileriff): aynı Google hesabıyla "Testçi ol"a bas, sonra aynı sayfadan indir.
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.pofito.tileriff)
 
 <a href="https://www.youtube.com/watch?v=n-jaFH5hESQ"><img src="public/media/tileriff/poster.jpg" width="640" alt="TileRiff tanıtım videosu (YouTube)"></a>
 
