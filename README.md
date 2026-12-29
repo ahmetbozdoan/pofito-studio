@@ -270,3 +270,7 @@ npm run build    # dist/ klasörüne derler
   <img src="public/brand/pofito-el.webp" width="120" alt="El sallayan Pofito"><br>
   <sub>Sahne ve maskot çizimleri yapay zekâ ile üretildi.</sub>
 </p>
+
+## Yayın durumu
+
+`python -X utf8 tools/durum/kontrol.py` her uygulamanın Google Play ve App Store durumunu okur, önceki kontrolden bu yana değişenleri ve siteye uygulanacak farkları yazar; siteyi kendisi değiştirmez. `--json` çıktısını test otomasyon panelindeki "Yayın durumu" sekmesi kullanır. App Store Connect anahtar bilgisi git dışındaki `.env.asc` dosyasındadır. Yeni uygulama eklenince `kontrol.py` içindeki `UYGULAMALAR` listesine de ekle. Test: `python -X utf8 tools/durum/test_kontrol.py`

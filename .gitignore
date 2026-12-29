@@ -25,3 +25,6 @@ __pycache__/
 
 # Tanıtım videoları büyük; yerelde kalır
 art-src/video-out/
+
+# Yayın durumu panelinin son kontrol kaydı
+tools/durum/son.json
