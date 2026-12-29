@@ -12,6 +12,19 @@ assert k.apple_yorumla([('2.0', 'IN_REVIEW'), ('1.0', 'READY_FOR_SALE')]) == V(T
 assert k.apple_yorumla([('1.0', 'REJECTED')]) == V(False, 'Reddedildi')
 assert k.apple_yorumla([]) == V(False, 'Sürüm yok', None)
 
+# Geride kalan mağaza
+assert k.geride('yok', V(True, s='1.0.10'), V(True, s='1.0.9'))['magaza'] == 'App Store', '10, 9\'dan büyük olmalı'
+assert k.geride('yok', V(True, s='1.0.8'), V(True, s='1.0.11'))['magaza'] == 'Google Play'
+assert k.geride('yok', V(True), V(True)) is None
+assert k.geride('yok', V(True, s='2.0'), V(False)) is None, 'yayında olmayan mağaza geride sayılmaz'
+with mock.patch.object(k, 'git', side_effect=lambda d, *a: 'aaa\n' if '--reverse' in a else '2026-12-27\tDüzeltme\tsekmeli\n'):
+    assert k.geride('pofito', V(True, s='2.0'), V(True))['degisiklikler'] == [{'tarih': '2026-12-27', 'metin': 'Düzeltme\tsekmeli', 'ikincil': False}]
+assert k.ikincil('0.9.11: surum adi', 'App Store') and k.ikincil('feat(ios): x', 'Google Play')
+assert not k.ikincil('feat(ios): x', 'App Store') and not k.ikincil('Cokme duzeltildi', 'App Store')
+with mock.patch.object(k, 'git', side_effect=OSError):
+    g = k.geride('pofito', V(True, s='2.0'), V(True))
+    assert g['degisiklikler'] is None and 'okunamadı' in g['neden']
+
 # Site karşılaştırması
 P, A = 'com.x', '123'
 tam = {'/': f'details?id={P}" store/apps/details?id={P}" apps.apple.com/tr/app/id{A}"'}

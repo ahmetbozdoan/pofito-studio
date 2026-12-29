@@ -3,7 +3,7 @@
 App Store Connect anahtarı depo kökündeki .env.asc dosyasından okunur (git dışında).
 Okunamayan bilgi "bilinmiyor" sayılır; hiçbir zaman "yayında değil" gibi gösterilmez.
 """
-import base64, json, re, sys, time
+import base64, html, json, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -33,6 +33,17 @@ UYGULAMALAR = [
     ('yol', 'Yol Durumu', 'app.yoldurumu', None),
 ]
 
+# Sürüm farkının değişiklik listesi buradan çıkar: (depo, sürümün yazdığı dosya, uygulama kodunun klasörü).
+DEPOLAR = {
+    'pofito': ('games/pofito-english', 'game/export_presets.cfg', 'game'),
+    'tileriff': ('games/puzzle-games/tileriff', 'godot/export_presets.cfg', 'godot'),
+    'sumshot': ('games/puzzle-games/sumshot', 'godot/export_presets.cfg', 'godot'),
+    'wordfling': ('games/puzzle-games/wordfling', 'godot/export_presets.cfg', 'godot'),
+    'bocuk': ('games/bocuk', 'game/export_presets.cfg', 'game'),
+    'sondolmus': ('games/son-dolmus', 'package.json', '.'),
+    'yks': ('apps/yks-konu-takip', 'app.json', '.'),
+}
+
 APPLE = {
     'PREPARE_FOR_SUBMISSION': 'Gönderilmedi',
     'READY_FOR_REVIEW': 'Gönderilmeye hazır',
@@ -55,6 +66,10 @@ def bilinmiyor(neden):
     return {'yayinda': None, 'metin': 'Okunamadı', 'surum': None, 'neden': str(neden)[:160]}
 
 
+def duz(metin):
+    return html.unescape(re.sub(r'<br\s*/?>', '\n', metin or '')).strip() or None
+
+
 def apple_baslik():
     ayar = dict(s.split('=', 1) for s in (KOK / '.env.asc').read_text('utf8').splitlines() if '=' in s)
     b = lambda x: base64.urlsafe_b64encode(x).rstrip(b'=')
@@ -75,7 +90,8 @@ def play(paket):
     if r.status_code != 200 or paket not in r.text:
         return bilinmiyor(f'Google Play {r.status_code} döndü')
     v = re.search(r'\[\[\["(\d+\.\d[\d.]*)"\]\]', r.text)
-    return {'yayinda': True, 'metin': 'Yayında', 'surum': v and v.group(1)}
+    n = re.search(r'itemprop="description"[^>]*>(.*?)</div>', r.text[r.text.find('>Yenilikler<'):], re.S) if '>Yenilikler<' in r.text else None
+    return {'yayinda': True, 'metin': 'Yayında', 'surum': v and v.group(1), 'not': n and duz(n.group(1))}
 
 
 def apple_yorumla(surumler):
@@ -95,10 +111,61 @@ def apple_yorumla(surumler):
 def apple(kimlik, baslik):
     if not kimlik:
         return {'yayinda': False, 'metin': 'Kayıt yok', 'surum': None}
-    r = requests.get(f'{ASC}/apps/{kimlik}/appStoreVersions?limit=10', headers=baslik, timeout=20)
+    r = requests.get(f'{ASC}/apps/{kimlik}/appStoreVersions?limit=10&include=appStoreVersionLocalizations', headers=baslik, timeout=20)
     if r.status_code != 200:
         return bilinmiyor(f'App Store Connect {r.status_code} döndü')
-    return apple_yorumla([(x['attributes']['versionString'], x['attributes']['appStoreState']) for x in r.json()['data']])
+    j = r.json()
+    s = apple_yorumla([(x['attributes']['versionString'], x['attributes']['appStoreState']) for x in j['data']])
+    diller = {x['id']: x['attributes'] for x in j.get('included', []) if x['type'] == 'appStoreVersionLocalizations'}
+    surum = next((x for x in j['data'] if x['attributes']['versionString'] == s['surum']), None)
+    if surum:
+        metinler = [diller[b['id']] for b in surum['relationships']['appStoreVersionLocalizations'].get('data', []) if b['id'] in diller]
+        metinler.sort(key=lambda m: m['locale'] != 'tr')
+        s['not'] = next((duz(m['whatsNew']) for m in metinler if m.get('whatsNew')), None)
+    return s
+
+
+def sira(surum):
+    return tuple(int(x) for x in re.findall(r'\d+', surum or ''))
+
+
+def git(depo, *a):
+    return subprocess.run(['git', '-C', str(KOK.parent / depo), *a], capture_output=True, text=True, encoding='utf8',
+                          timeout=20, check=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).stdout
+
+
+def ikincil(metin, magaza):
+    """Oyuncunun görmeyeceği kayıtlar: sürüm/not/belge commit'leri ve yalnız öbür platforma ait işler."""
+    obur = 'android' if magaza == 'App Store' else 'ios'
+    return bool(re.match(rf'(chore|docs|test|ci|build)\b|(notes?|version|sürüm)\b|\d+\.\d+(\.\d+)?\b|\w+\({obur}\)', metin, re.I))
+
+
+def surum_commiti(depo, dosya, surum):
+    """Sürüm numarasının dosyaya ilk yazıldığı commit."""
+    desen = r'(^|[^0-9.])' + re.escape(surum) + r'([^0-9.]|$)'
+    c = git(depo, 'log', '--reverse', '--format=%H', '--pickaxe-regex', '-S' + desen, '--', dosya).split()
+    return c[0] if c else None
+
+
+def geride(kid, p, a):
+    """İki mağazada da yayındaysa eski kalan mağazayı ve arada yapılan değişiklikleri döndürür."""
+    if not (p['yayinda'] and a['yayinda'] and p['surum'] and a['surum']) or sira(p['surum']) == sira(a['surum']):
+        return None
+    apple_eski = sira(a['surum']) < sira(p['surum'])
+    eski, yeni = (a['surum'], p['surum']) if apple_eski else (p['surum'], a['surum'])
+    s = {'magaza': 'App Store' if apple_eski else 'Google Play', 'surum': eski, 'yeniSurum': yeni, 'degisiklikler': None}
+    if kid not in DEPOLAR:
+        return {**s, 'neden': 'Değişiklik listesi için depo tanımlı değil'}
+    depo, dosya, kod = DEPOLAR[kid]
+    try:
+        ilk, son = surum_commiti(depo, dosya, eski), surum_commiti(depo, dosya, yeni)
+        if not ilk or not son:
+            return {**s, 'neden': 'Sürümün commit\'i bulunamadı'}
+        satirlar = git(depo, 'log', '--no-merges', '--date=short', '--format=%ad%x09%s', f'{ilk}..{son}', '--', kod).splitlines()
+    except (OSError, subprocess.SubprocessError) as e:
+        return {**s, 'neden': f'Depo okunamadı: {type(e).__name__}'}
+    return {**s, 'degisiklikler': [{'tarih': t, 'metin': m, 'ikincil': ikincil(m, s['magaza'])}
+                                 for t, _, m in (x.partition('\t') for x in satirlar)]}
 
 
 def site(yol):
@@ -176,13 +243,16 @@ def kontrol():
         sf = {y: ex.submit(sayfa, y) for y in SAYFALAR}
         kf = ex.submit(kayitlar) if baslik else None
         sayfalar = {y: f.result() for y, f in sf.items()}
-        satirlar = []
+        satirlar, gf = [], []
         for (kid, ad, paket, kimlik), p, a in zip(UYGULAMALAR, pf, af):
             p, a = p.result(), a.result() if a else bilinmiyor(asc_hata)
             satirlar.append({'id': kid, 'ad': ad, 'play': p, 'apple': a,
                              'playUrl': f'https://play.google.com/store/apps/details?id={paket}' if p['yayinda'] else None,
                              'appleUrl': f'https://apps.apple.com/tr/app/id{kimlik}' if a['yayinda'] else None,
                              'fark': site_farki(ad, paket, kimlik, p, a, sayfalar)})
+            gf.append(ex.submit(geride, kid, p, a))
+        for u, g in zip(satirlar, gf):
+            u['geride'] = g.result()
         try:
             bilinen = {u[3] for u in UYGULAMALAR}
             uyari += [f"App Store Connect'te panelde olmayan uygulama var: {n}" for i, n in (kf.result() if kf else []) if i not in bilinen]
@@ -229,5 +299,9 @@ if __name__ == '__main__':
     for u in s['uygulamalar']:
         for f in u['fark']:
             print('SİTE', f)
+        if g := u['geride']:
+            print(f"GERİDE {u['ad']}: {g['magaza']} {g['surum']}, diğeri {g['yeniSurum']}" + (f" ({g['neden']})" if g.get('neden') else ''))
+            for x in g['degisiklikler'] or []:
+                print('   ', '-' if x['ikincil'] else '*', x['tarih'], x['metin'])
     for x in s['uyari']:
         print('UYARI', x)
