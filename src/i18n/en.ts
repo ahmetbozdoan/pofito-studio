@@ -197,11 +197,11 @@ export const en: Content = {
     sondolmus: {
       name: 'Son Dolmuş: Night Bus Horror',
       category: 'First-person night minibus horror',
-      kind: 'Game · Android',
+      kind: 'Game · Android and iPhone',
       tagline: 'Human? Let them in. If not, shut the door.',
       summary: 'You drive the last minibus of the night. Look at who is waiting: if human, let them in; if not, shut the door. Some of them turn on the way. Not for children under 16.',
       body: 'Son Dolmuş (The Last Minibus) is a short horror game. Someone is waiting at the stop. An arm may be too long, a neck may hang sideways, the eyes may be blank white; act too late and it gets inside. Leave a human behind and you get a complaint; three complaints and you lose the route. Some board as humans and turn on the way: first they cough. Find who is coughing in the mirror, and if the face is changing, put them off. No blood and no gore; there are jump scares and flashing light, so players with photosensitive epilepsy should take care.',
-      facts: ['Five nights, a new rule each night, and a finale', 'Short runs you can play with one hand', 'Extra modes: Rush, Storm, One of us, Today’s route', 'No ads; parts that decorate your minibus give no advantage', 'Works offline (except Chat drives mode)', 'Not for children under 16: contains jump scares and flashing light'],
+      facts: ['Five nights, a new rule each night, and a finale', 'Short runs you can play with one hand', 'Extra modes: Rush, Storm, One of us, Today’s route', 'Deep Winter Route: five extra nights in the snow; the first is open, the rest are a one-time purchase', 'No ads; parts that decorate your minibus give no advantage', 'Works offline (except Chat drives mode on Android)', 'Not for children under 16: contains jump scares and flashing light'],
       videoTitle: 'Son Dolmuş store screens: a passenger waiting at a night stop and the inside of the minibus',
       actions: ['Play in your browser (demo)'],
       note,
@@ -354,7 +354,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are twelve apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing, and Nöbetçi Eczane is coming soon. YKS, KPSS, Pofito, TileRiff, Sumshot and Böcük Roll are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
+          body: ['There are twelve apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing, and Nöbetçi Eczane is coming soon. YKS, KPSS, Pofito, TileRiff, Sumshot, Böcük Roll and Son Dolmuş are also on the App Store for iPhone. Most are in Turkish; Sumshot, Böcük Roll and Son Dolmuş are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
           apps: true,
         },
         {
@@ -561,7 +561,7 @@ export const en: Content = {
             'Wordfling: Google AdMob ads (a bottom banner and optional rewarded videos) and GameAnalytics measurement (random ID, device model, Android version, level progress, hint, ad and purchase events). The ad-free version and hint pack are sold through Google Play.',
             'TileRiff: Google AdMob ads (optional rewarded ads, occasional full-screen ads after level 21, a bottom banner from level 22) and anonymous GameAnalytics measurement (you can turn it off in settings). The world ranking, weekly cup, invites and gifts use an anonymous account on Google Firebase. Level progress and settings stay on your phone. The ad-free pack removes the full-screen and banner ads.',
             'Tadaroo: no ads, no measurement and no internet permission. The camera is used only to detect movement during play; images are processed on the phone, never saved and never sent anywhere. Game settings stay on your phone. The optional Tadaroo Family subscription is sold through Google Play.',
-            'Son Dolmuş: no ads. From version 0.15 it uses GameAnalytics measurement (random ID, nights played, how a run ends, garage screen and coin purchases, session length, frame rate, errors, game and operating system versions); you can turn it off in the game’s Settings. In Chat drives mode the game connects to the public chat of the Twitch channel you type in; messages are not saved. Your save stays on the phone; coin packs are sold through Google Play.',
+            'Son Dolmuş: no ads. From version 0.15 it uses GameAnalytics measurement (random ID, nights played, how a run ends, garage screen and coin purchases, session length, frame rate, errors, game and operating system versions); you can turn it off in the game’s Settings. In Chat drives mode on Android the game connects to the public chat of the Twitch channel you type in; messages are not saved. Your save stays on the phone; coin packs and the Deep Winter Route are sold through Google Play on Android and the App Store on iPhone.',
             'Böcük Roll: rewarded ads that open only when the player asks; these ad requests are flagged as child-directed, are not personalised and do not use the advertising ID. GameAnalytics measurement is used. In online play, your nickname, outfit and moves are shared with the other players in the room; the server doesn’t store them, and there is no chat.',
             'YKS Konu Takip Çizelgesi and KPSS & AGS Takip Çizelgesi: Google AdMob ads and GameAnalytics measurement (random ID, device and Android version, screen and usage events, app errors). Study records stay on the phone; daily reminders are scheduled on the phone. Backups are only files you share yourself.',
             'Yol Durumu: no ads, no analytics. When the phone connects to the car stereo, it reads the location once and compares it on the phone. For route checks, start and destination points, stops and address searches are passed through our server to Google Maps services; our server doesn’t store them. Saved places, trips and the stereo’s Bluetooth name stay on the phone.',

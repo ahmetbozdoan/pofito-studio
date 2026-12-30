@@ -336,6 +336,8 @@ const website = {'@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`,
 
 function appNode(app: App, lang: Lang) {
   const url = `${SITE}${pathFor({kind: 'app', slug: app.slug}, lang)}`;
+  /** Yayında olduğu mağazalar; Play testteyken yalnız App Store olabilir. */
+  const storeUrls = [app.play.status === 'live' && app.play.url, app.appStore?.status === 'live' && app.appStore.url].filter(Boolean) as string[];
   return {
     // Tek tür: VideoGame de SoftwareApplication alt türü; iki tür birden verilince bazı denetleyiciler çelişki sayıyor.
     '@type': app.category.schema === 'GameApplication' ? 'VideoGame' : 'MobileApplication',
@@ -353,7 +355,7 @@ function appNode(app: App, lang: Lang) {
     ...(app.teaches ? {teaches: app.teaches, educationalUse: 'self-study'} : {}),
     publisher: {'@id': ORG},
     author: {'@id': ORG},
-    ...(app.play.status === 'live' ? {installUrl: app.play.url, sameAs: [app.play.url, ...(app.appStore?.status === 'live' ? [app.appStore.url] : [])]} : {}),
+    ...(storeUrls.length ? {installUrl: storeUrls[0], sameAs: storeUrls} : {}),
     ...(app.play.status !== 'soon' ? {offers: {'@type': 'Offer', price: '0', priceCurrency: 'TRY', availability: 'https://schema.org/InStock'}} : {}),
     ...(!app.video && app.clip ? {video: {'@type': 'VideoObject', name: app.videoTitle, description: app.tagline, contentUrl: `${SITE}${app.clip.src}.mp4`, thumbnailUrl: `${SITE}${app.clip.src}.jpg`, uploadDate: isoDate(app.clip.date)}} : {}),
     ...(app.video ? {video: {'@type': 'VideoObject', name: app.videoTitle, embedUrl: `https://www.youtube.com/embed/${app.video}`, contentUrl: `https://www.youtube.com/watch?v=${app.video}`, thumbnailUrl: `${SITE}${app.poster}`, description: app.tagline, ...(app.videoDate ? {uploadDate: isoDate(app.videoDate)} : {})}} : {}),
@@ -488,7 +490,7 @@ ${(pof.sections ?? []).flatMap((x) => x.list ?? []).map((f) => `- ${f}`).join('\
 ${qa(pof.faq ?? [])}
 
 ## Bütün uygulamalar ve oyunlar
-${tr.apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${status[a.play.status]}. ${a.tagline} ${a.facts.join('; ')}.`).join('\n')}
+${tr.apps.map((a) => `- [${a.name}](${SITE}/${a.slug}/): ${a.category.label}; ${status[a.play.status]}${a.appStore?.status === 'live' ? ', App Store’da yayında' : ''}. ${a.tagline} ${a.facts.join('; ')}.`).join('\n')}
 
 ## Kısa bilgiler
 - Geliştirici: ${brand.name}
