@@ -465,10 +465,35 @@ export const apps: App[] = [
       {image: '/media/yol/kare-3.webp', title: 'Kadın ya da erkek sesi', body: 'Sesleri dinle, hoşuna gideni seç.'},
     ],
   },
+  {
+    id: 'eczane',
+    languages: ['tr'],
+    category: {schema: 'TravelApplication', label: 'Nöbetçi eczane haritası'},
+    slug: 'nobetci-eczane',
+    for: ['surucu'],
+    play: {status: 'soon'},
+    name: 'Nöbetçi Eczane: En Yakın',
+    kind: 'Uygulama · Android',
+    tagline: 'En yakını haritada, tek dokunuşta.',
+    summary: 'Gece, pazar ya da bayramda en yakın nöbetçi eczaneyi haritada gösterir; tek dokunuşla ararsın ya da yol tarifi alırsın. Resmî bir uygulama değildir.',
+    body: 'Gece, pazar ya da bayramda açık eczane mi arıyorsun? Nöbetçi Eczane, bulunduğun yere en yakın nöbetçi eczaneyi, araçla kaç kilometre ve kaç dakika uzakta olduğuyla gösterir. Tek dokunuşla eczaneyi ara ya da yol tarifi al. Uygulama resmî değildir; bir devlet kurumuna ya da eczacı odasına bağlı değildir. Listede hata olabilir: yola çıkmadan önce eczaneyi ara.',
+    facts: ['En yakın nöbetçiler araçla uzaklığa göre sıralı', 'Konum izni vermeden il, ilçe ya da mahalle seçerek de arayabilirsin', 'Konumun yalnız uygulama açıkken okunur; araçla uzaklık için bir yol servisine gönderilir, bunu kapatabilirsin', 'Reklam yok, hesap yok, ölçüm yok', 'Güncel liste için internet gerekir', 'Tıbbi tavsiye vermez; acil durumda 112’yi ara'],
+    icon: '/media/eczane/icon.webp',
+    poster: '/media/eczane/poster.jpg',
+    videoTitle: 'Nöbetçi Eczane: en yakın nöbetçi eczaneyi haritada gösteren telefon ekranı',
+    actions: [
+      {label: 'Resmî sorgu (e-Devlet)', href: 'https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama', external: true},
+    ],
+    stills: [
+      {image: '/media/eczane/kare-1.webp', title: 'Ara ya da yola çık', body: 'Adres, adres tarifi ve telefon tek ekranda.'},
+      {image: '/media/eczane/kare-2.webp', title: 'Çevrendeki nöbetçiler', body: 'Haritayı kaydır, o bölgedeki nöbetçileri gör.'},
+      {image: '/media/eczane/kare-3.webp', title: 'Başka bir yere bak', body: 'İl, ilçe ya da mahalle yaz; konum izni gerekmez.'},
+    ],
+  },
 ];
 
 /** Ana sayfadaki afiş sırası (ilk ikisi büyük). Burada olmayan uygulama sona eklenir. */
-export const wallOrder = ['pofito', 'bocukroll', 'yks', 'sumshot', 'tileriff', 'kpss', 'yol', 'wordfling', 'tadaroo', 'tallytracks', 'sondolmus'];
+export const wallOrder = ['pofito', 'bocukroll', 'yks', 'sumshot', 'tileriff', 'kpss', 'yol', 'wordfling', 'tadaroo', 'tallytracks', 'sondolmus', 'eczane'];
 
 export const shelf = {
   heading: 'Oyunlar ve uygulamalar',
@@ -592,7 +617,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on bir uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito, TileRiff, Sumshot ve Böcük Roll iPhone’da App Store’da da var.'],
+        body: ['Şu an rafımızda on iki uygulama var. Hepsi Android için ve Google Play’den indirilir; bazıları henüz kapalı testte, Nöbetçi Eczane yakında. YKS, KPSS, Pofito, TileRiff, Sumshot ve Böcük Roll iPhone’da App Store’da da var.'],
         apps: true,
       },
       {
@@ -780,7 +805,7 @@ export const info: Info[] = [
     heading: 'Gizlilik politikası',
     lead: 'Pofito Studio’nun sitesi ve uygulamaları hangi verileri, neden ve kimlerle işler? Kısa cevap: hesap yok, verilerin telefonunda; reklam ve ölçüm ancak gerektiği kadar.',
     description: 'Pofito Studio gizlilik politikası: site ve Android uygulamaları hangi verileri işler, reklam, ölçüm ve hakların.',
-    updated: '26 Aralık 2026',
+    updated: '30 Aralık 2026',
     updatedIso: '2026-12-15',
     sections: [
       {
@@ -817,6 +842,7 @@ export const info: Info[] = [
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
           'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',
           'Yol Durumu: reklam ve ölçüm yok. Telefon arabanın ses sistemine bağlanınca konumu bir kez okur ve telefonda karşılaştırır. Rota sorgusu için başlangıç ve varış noktaları, ara duraklar ve adres aramaları sunucumuz üzerinden Google Haritalar hizmetlerine iletilir; sunucumuz bunları saklamaz. Kayıtlı yerler, yolculuklar ve ses sisteminin Bluetooth adı telefonda kalır.',
+          'Nöbetçi Eczane: reklam ve ölçüm yok. İzin verirsen konumun yalnız uygulama açıkken okunur ve bizim sunucumuza gönderilmez. Araçla uzaklığı bulmak için Android’de FOSSGIS derneğinin yol servisine (routing.openstreetmap.de), iPhone’da Apple Haritalar’a gönderilir; Hakkında ekranından kapatılır. Harita Android’de OpenFreeMap’ten, iPhone’da Apple Haritalar’dan, eczane listesi pofitostudio.com’dan iner. Seçtiğin yerler telefonda kalır.',
         ],
       },
       {
@@ -865,6 +891,7 @@ export const info: Info[] = [
           {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/gizlilik'},
           {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/gizlilik'},
           {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/gizlilik'},
+          {label: 'Nöbetçi Eczane', href: 'https://pofitostudio.com/nobetci-eczane/gizlilik.html'},
         ],
       },
       {

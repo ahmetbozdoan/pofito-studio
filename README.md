@@ -231,6 +231,14 @@ Arabaya bindiğin an, her gün kullandığın yoldaki trafiğe bakar ve sesle s�
 
 ---
 
+### <img src="public/media/eczane/icon.webp" width="32" align="top" alt=""> Nöbetçi Eczane: En Yakın
+
+**Uygulama · Android** · *En yakını haritada, tek dokunuşta.* · Yakında
+
+Gece, pazar ya da bayramda en yakın nöbetçi eczaneyi haritada gösterir; tek dokunuşla ararsın ya da yol tarifi alırsın. Resmî bir uygulama değildir.
+
+---
+
 2048 sevenlere yönelik tanıtım sayfası: [pofitostudio.com/2048-gibi-oyunlar/](https://pofitostudio.com/2048-gibi-oyunlar/) (İngilizce: [/en/games-like-2048/](https://pofitostudio.com/en/games-like-2048/)). Sumshot ve TileRiff'i 2048 ile karşılaştırır; SSS bölümü FAQPage yapısal verisiyle işaretlidir.
 
 ## Site

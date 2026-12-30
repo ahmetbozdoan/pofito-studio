@@ -139,6 +139,32 @@ for i, name in enumerate(["karsilama", "rota-secimi", "ayarlar-ses"], start=1):
     card.paste(s, (x, y), rounded(s.size, 36))
     card.save(out(f"media/yol/kare-{i}.webp"), "WEBP", quality=84)
 
+# ---- Nöbetçi Eczane (apps/nobetci-eczane) ---------------------------------------------------
+# Ekranlardaki eczane adları, adresler ve telefonlar uydurmadır (mağaza görselleriyle aynı kaynak).
+NE = ROOT.parent / "apps" / "nobetci-eczane" / "docs" / "yayin" / "gorsel"
+Image.open(NE / "simge-512.png").convert("RGB").resize((256, 256), Image.LANCZOS).save(out("media/eczane/icon.webp"), "WEBP", quality=90)
+# Yandan kırpınca ad kesiliyor: görsel alta oturur, üstte kalan şeride zemin ve koyu daire sürdürülür.
+ne_one = Image.open(NE / "one-cikan.png").convert("RGB").resize((1280, 625), Image.LANCZOS)
+ne_kapak = Image.new("RGB", (1280, 720), ne_one.getpixel((10, 2)))
+ImageDraw.Draw(ne_kapak).ellipse((530, -141, 1478, 807), fill=ne_one.getpixel((800, 2)))
+ne_kapak.paste(ne_one, (0, 95))
+ne_kapak.save(out("media/eczane/poster.jpg"), quality=88)
+for i, name in enumerate(["ayrinti", "harita", "arama"], start=1):
+    W, H = 840, 1120
+    card = Image.new("RGB", (W, H), (246, 218, 221))
+    ImageDraw.Draw(card).ellipse((-160, 420, W + 160, H + 640), fill=(226, 138, 147))
+    s = Image.open(NE / f"kaynak/public/magaza/android/{name}.png").convert("RGB")
+    s = s.crop((0, 0, s.width, round(s.width * 2240 / 1260)))
+    ph = 980
+    s = s.resize((round(s.width * ph / s.height), ph), Image.LANCZOS)
+    x, y = (W - s.width) // 2, 70
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x - 4, y + 18, x + s.width + 4, y + ph + 30), 44, fill=110)
+    card.paste(Image.new("RGB", (W, H), (90, 10, 20)), (0, 0), sh.filter(ImageFilter.GaussianBlur(28)))
+    ImageDraw.Draw(card).rounded_rectangle((x - 10, y - 10, x + s.width + 10, y + ph + 10), 46, fill=(20, 18, 22))
+    card.paste(s, (x, y), rounded(s.size, 36))
+    card.save(out(f"media/eczane/kare-{i}.webp"), "WEBP", quality=84)
+
 # ---- Pofito: İngilizce Oyunlar -------------------------------------------------------
 # Tanıtım videosu yok: kapak, Play'in öne çıkan görselinden 16:9'a kırpılır. Yatay oyun; kareler Böcük gibi geniş.
 POF = ROOT.parent / "ingilizce-oyun" / "docs" / "yayin" / "gorseller"

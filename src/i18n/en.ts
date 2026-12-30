@@ -257,6 +257,21 @@ export const en: Content = {
         ['Female or male voice', 'Listen to the voices and pick the one you like.'],
       ],
     },
+    eczane: {
+      category: 'On-duty pharmacy map for Türkiye',
+      kind: 'App · Android',
+      tagline: 'The nearest one on the map, one tap away.',
+      summary: 'Shows the nearest on-duty pharmacy in Türkiye at night, on Sundays and on holidays; call it or get directions in one tap. Not an official app.',
+      body: 'Looking for an open pharmacy in Türkiye at night, on a Sunday or on a holiday? Nöbetçi Eczane (“on-duty pharmacy”) shows the nearest one with its driving distance and time. Call the pharmacy or get directions in one tap. The app is not official and is not affiliated with any government body or chamber of pharmacists. The list may contain errors, so call before you set off. The app is in Turkish.',
+      facts: ['On-duty pharmacies sorted by driving distance', 'You can also search by province, district or neighbourhood without giving location access', 'Location is read only while the app is open; it is sent to a routing service for driving distance, and you can turn that off', 'No ads, no account, no analytics', 'Needs internet for the current list', 'Gives no medical advice; in an emergency call 112'],
+      videoTitle: 'Nöbetçi Eczane: phone screen showing the nearest on-duty pharmacy on a map',
+      actions: ['Official lookup (e-Devlet)'],
+      stills: [
+        ['Call or set off', 'Address, directions note and phone number on one screen.'],
+        ['On duty around you', 'Move the map to see the on-duty pharmacies in that area.'],
+        ['Look somewhere else', 'Type a province, district or neighbourhood; no location access needed.'],
+      ],
+    },
   }),
   shelf: {
     heading: 'Games and apps',
@@ -339,7 +354,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are eleven apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito, TileRiff, Sumshot and Böcük Roll are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
+          body: ['There are twelve apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing, and Nöbetçi Eczane is coming soon. YKS, KPSS, Pofito, TileRiff, Sumshot and Böcük Roll are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
           apps: true,
         },
         {
@@ -513,7 +528,7 @@ export const en: Content = {
       heading: 'Privacy policy',
       lead: 'What data do Pofito Studio’s website and apps process, why, and with whom? In short: no accounts, your data stays on your phone, and ads and analytics only as far as needed.',
       description: 'Pofito Studio privacy policy: what data the website and Android apps process, ads, analytics and your rights.',
-      updated: '26 December 2026',
+      updated: '30 December 2026',
       updatedIso: '2026-12-15',
       sections: [
         {
@@ -550,6 +565,7 @@ export const en: Content = {
             'Böcük Roll: rewarded ads that open only when the player asks; these ad requests are flagged as child-directed, are not personalised and do not use the advertising ID. GameAnalytics measurement is used. In online play, your nickname, outfit and moves are shared with the other players in the room; the server doesn’t store them, and there is no chat.',
             'YKS Konu Takip Çizelgesi and KPSS & AGS Takip Çizelgesi: Google AdMob ads and GameAnalytics measurement (random ID, device and Android version, screen and usage events, app errors). Study records stay on the phone; daily reminders are scheduled on the phone. Backups are only files you share yourself.',
             'Yol Durumu: no ads, no analytics. When the phone connects to the car stereo, it reads the location once and compares it on the phone. For route checks, start and destination points, stops and address searches are passed through our server to Google Maps services; our server doesn’t store them. Saved places, trips and the stereo’s Bluetooth name stay on the phone.',
+            'Nöbetçi Eczane: no ads, no analytics. If you allow it, your location is read only while the app is open and is not sent to our server. To find the driving distance it is sent to the routing service of the FOSSGIS association (routing.openstreetmap.de) on Android and to Apple Maps on iPhone; you can turn this off on the About screen. The map comes from OpenFreeMap on Android and Apple Maps on iPhone, the pharmacy list from pofitostudio.com. Places you pick stay on the phone.',
           ],
         },
         {
@@ -596,6 +612,7 @@ export const en: Content = {
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
             {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/privacy'},
+            {label: 'Nöbetçi Eczane', href: 'https://pofitostudio.com/nobetci-eczane/gizlilik.html#en'},
           ],
         },
         {

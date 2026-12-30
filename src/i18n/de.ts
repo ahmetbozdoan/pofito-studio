@@ -257,6 +257,21 @@ export const de: Content = {
         ['Frauen- oder Männerstimme', 'Hör dir die Stimmen an und wähl die, die dir gefällt.'],
       ],
     },
+    eczane: {
+      category: 'Karte der Notdienst-Apotheken in der Türkei',
+      kind: 'App · Android',
+      tagline: 'Die nächste auf der Karte, nur ein Tipp.',
+      summary: 'Zeigt nachts, sonntags und an Feiertagen die nächste Notdienst-Apotheke in der Türkei; mit einem Tipp anrufen oder die Route starten. Keine offizielle App.',
+      body: 'Du suchst in der Türkei nachts, sonntags oder an einem Feiertag eine offene Apotheke? Nöbetçi Eczane („Notdienst-Apotheke“) zeigt dir die nächste mit Fahrstrecke und Fahrzeit. Ruf die Apotheke mit einem Tipp an oder starte die Route. Die App ist nicht offiziell und gehört zu keiner Behörde oder Apothekerkammer. Die Liste kann Fehler enthalten: Ruf an, bevor du losfährst. Die App ist auf Türkisch.',
+      facts: ['Notdienst-Apotheken nach Fahrstrecke sortiert', 'Auch ohne Standortfreigabe: Provinz, Bezirk oder Viertel auswählen', 'Der Standort wird nur bei geöffneter App gelesen; für die Fahrstrecke geht er an einen Routendienst, das lässt sich abschalten', 'Keine Werbung, kein Konto, keine Analyse', 'Für die aktuelle Liste ist Internet nötig', 'Keine medizinische Beratung; im Notfall 112 anrufen'],
+      videoTitle: 'Nöbetçi Eczane: Handybildschirm mit der nächsten Notdienst-Apotheke auf der Karte',
+      actions: ['Offizielle Abfrage (e-Devlet)'],
+      stills: [
+        ['Anrufen oder losfahren', 'Adresse, Wegbeschreibung und Telefonnummer auf einem Bildschirm.'],
+        ['Notdienst in deiner Nähe', 'Verschieb die Karte und sieh die Notdienst-Apotheken dort.'],
+        ['Woanders nachsehen', 'Provinz, Bezirk oder Viertel eintippen; ohne Standortfreigabe.'],
+      ],
+    },
   }),
   shelf: {
     heading: 'Spiele und Apps',
@@ -339,7 +354,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen elf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito, TileRiff, Sumshot und Böcük Roll gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
+          body: ['Zurzeit stehen zwölf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test, Nöbetçi Eczane kommt demnächst. YKS, KPSS, Pofito, TileRiff, Sumshot und Böcük Roll gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
@@ -513,7 +528,7 @@ export const de: Content = {
       heading: 'Datenschutzerklärung',
       lead: 'Welche Daten verarbeiten die Website und die Apps von Pofito Studio, wozu und mit wem? Kurz gesagt: keine Konten, deine Daten bleiben auf deinem Handy, Werbung und Analyse nur so weit wie nötig.',
       description: 'Datenschutzerklärung von Pofito Studio: welche Daten Website und Android-Apps verarbeiten, Werbung, Analyse und deine Rechte.',
-      updated: '26. Dezember 2026',
+      updated: '30. Dezember 2026',
       updatedIso: '2026-12-15',
       sections: [
         {
@@ -550,6 +565,7 @@ export const de: Content = {
             'Böcük Roll: Belohnungswerbung nur auf Wunsch der Spielenden; diese Anfragen sind als an Kinder gerichtet gekennzeichnet, nicht personalisiert und nutzen keine Werbe-ID. GameAnalytics-Messung wird verwendet. Im Online-Spiel werden Spitzname, Outfit und Spielzüge an die anderen Spielenden im Raum übertragen; der Server speichert sie nicht, einen Chat gibt es nicht.',
             'YKS Konu Takip Çizelgesi und KPSS & AGS Takip Çizelgesi: Werbung über Google AdMob und Messung mit GameAnalytics (zufällige Kennung, Gerät und Android-Version, Bildschirm- und Nutzungsereignisse, App-Fehler). Lerneinträge bleiben auf dem Handy; tägliche Erinnerungen werden auf dem Handy geplant. Sicherungen sind nur Dateien, die du selbst teilst.',
             'Yol Durumu: keine Werbung, keine Analyse. Wenn sich das Handy mit dem Autoradio verbindet, liest die App einmal den Standort und vergleicht ihn auf dem Handy. Für die Routenabfrage werden Start- und Zielpunkt, Zwischenstopps und Adresssuchen über unseren Server an Dienste von Google Maps weitergegeben; unser Server speichert sie nicht. Gespeicherte Orte, Fahrten und der Bluetooth-Name des Autoradios bleiben auf dem Handy.',
+            'Nöbetçi Eczane: keine Werbung, keine Analyse. Wenn du es erlaubst, wird dein Standort nur bei geöffneter App gelesen und nicht an unseren Server gesendet. Für die Fahrstrecke geht er auf Android an den Routendienst des FOSSGIS e. V. (routing.openstreetmap.de), auf dem iPhone an Apple Karten; das lässt sich auf der Infoseite der App abschalten. Die Karte kommt auf Android von OpenFreeMap, auf dem iPhone von Apple Karten, die Apothekenliste von pofitostudio.com. Ausgewählte Orte bleiben auf dem Handy.',
           ],
         },
         {
@@ -596,6 +612,7 @@ export const de: Content = {
             {label: 'YKS Konu Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/privacy'},
             {label: 'KPSS & AGS Takip Çizelgesi', href: 'https://yks-konu-takip.ahmetbozdoan.workers.dev/kpss/privacy'},
             {label: 'Yol Durumu', href: 'https://yol-durumu.ahmetbozdoan.workers.dev/privacy'},
+            {label: 'Nöbetçi Eczane', href: 'https://pofitostudio.com/nobetci-eczane/gizlilik.html#en'},
           ],
         },
         {
