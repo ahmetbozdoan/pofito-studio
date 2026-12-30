@@ -31,6 +31,7 @@ UYGULAMALAR = [
     ('yks', 'YKS', 'com.ykstakip', '6847835007'),
     ('kpss', 'KPSS', 'com.kpssagstakip', '6847859465'),
     ('yol', 'Yol Durumu', 'app.yoldurumu', None),
+    ('eczane', 'Nöbetçi Eczane', 'com.pofitostudio.nobetcieczane', '6854037600'),
 ]
 
 # Sürüm farkının değişiklik listesi buradan çıkar: (depo, sürümün yazdığı dosya, uygulama kodunun klasörü).
