@@ -105,7 +105,7 @@ export const en: Content = {
     },
     bocukroll: {
       category: 'Action racing game',
-      kind: 'Game · Android and browser',
+      kind: 'Game · Android, iPhone and browser',
       tagline: 'The whole neighbourhood is after you with a slipper.',
       summary: 'Be the cockroach fleeing downhill, or chase it with a slipper. Race friends with a room code, on your phone or in the browser.',
       body: 'You are a cockroach, and your only way out is the drain at the bottom of the hill. A physics-driven, laugh-out-loud chase: falling, rolling and flipping are the best part.',
@@ -339,7 +339,7 @@ export const en: Content = {
         },
         {
           heading: 'Our apps',
-          body: ['There are eleven apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito, TileRiff and Sumshot are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
+          body: ['There are eleven apps on our shelf right now. All of them are for Android and install through Google Play; some are still in closed testing. YKS, KPSS, Pofito, TileRiff, Sumshot and Böcük Roll are also on the App Store for iPhone. Most are in Turkish; Sumshot and Böcük Roll are also available in English and German, TileRiff in English, Tadaroo is in English, and Tally Tracks comes in 11 languages.'],
           apps: true,
         },
         {

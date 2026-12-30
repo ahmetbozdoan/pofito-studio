@@ -191,8 +191,9 @@ export const apps: App[] = [
     slug: 'bocuk-roll',
     for: ['oyun'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.bocuk.roll'},
+    appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6848579546'},
     name: 'Böcük Roll',
-    kind: 'Oyun · Android ve tarayıcı',
+    kind: 'Oyun · Android, iPhone ve tarayıcı',
     tagline: 'Bütün mahalle terlikle peşinde.',
     summary: 'Hamam böceği olup yokuştan kaç ya da terlikle kovala. Oda koduyla arkadaşlarınla aynı yarışta; telefonda ya da tarayıcıda.',
     body: 'Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizikle çalışan, bol kahkahalı bir kovalamaca: düşmek, yuvarlanmak, takla atmak işin en eğlenceli kısmı.',
@@ -591,7 +592,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on bir uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito, TileRiff ve Sumshot iPhone’da App Store’da da var.'],
+        body: ['Şu an rafımızda on bir uygulama var. Hepsi Android için ve Google Play’den indirilebilir; bazıları henüz kapalı testte. YKS, KPSS, Pofito, TileRiff, Sumshot ve Böcük Roll iPhone’da App Store’da da var.'],
         apps: true,
       },
       {

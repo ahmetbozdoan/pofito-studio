@@ -50,7 +50,7 @@ Ebeveynler için rehber sayfası: [Çocuğuma İngilizce nasıl öğretirim?](ht
 
 ### <img src="public/media/bocuk/icon.webp" width="32" align="top" alt=""> Böcük Roll
 
-**Oyun · Android ve tarayıcı** · *Bütün mahalle terlikle peşinde.*
+**Oyun · Android, iPhone ve tarayıcı** · *Bütün mahalle terlikle peşinde.*
 
 Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizikle çalışan, bol kahkahalı bir kovalamaca: düşmek, yuvarlanmak, takla atmak işin en eğlenceli kısmı.
 
@@ -68,7 +68,7 @@ Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizi
 | <img src="public/media/bocuk/kare-1.webp" width="260" alt="Mahalle peşinde"> | <img src="public/media/bocuk/kare-2.webp" width="260" alt="Tam isabet"> | <img src="public/media/bocuk/kare-3.webp" width="260" alt="Rögara kaç"> |
 | Muhtar, teyze, tüpçü: herkesin elinde bir terlik var. | İsabet eden terlik ekranı sarsar, böcük yuvarlanır. | Bitiş çizgisini geç, kapağı açık rögara dal. |
 
-[Google Play'den indir](https://play.google.com/store/apps/details?id=com.bocuk.roll)
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.bocuk.roll) · [App Store'dan indir](https://apps.apple.com/tr/app/id6848579546)
 
 ---
 

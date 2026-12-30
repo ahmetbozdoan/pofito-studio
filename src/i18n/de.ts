@@ -105,7 +105,7 @@ export const de: Content = {
     },
     bocukroll: {
       category: 'Action- und Rennspiel',
-      kind: 'Spiel · Android und Browser',
+      kind: 'Spiel · Android, iPhone und Browser',
       tagline: 'Die ganze Nachbarschaft jagt dich mit dem Hausschuh.',
       summary: 'Flieh als Kakerlake bergab oder jag sie mit dem Hausschuh. Mit Raumcode gegen Freunde, auf dem Handy oder im Browser.',
       body: 'Du bist eine Kakerlake, und dein einziger Ausweg ist der Gully unten am Hang. Eine physikbasierte Verfolgungsjagd zum Lachen: Fallen, Rollen und Überschlagen sind das Beste daran.',
@@ -339,7 +339,7 @@ export const de: Content = {
         },
         {
           heading: 'Unsere Apps',
-          body: ['Zurzeit stehen elf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito, TileRiff und Sumshot gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
+          body: ['Zurzeit stehen elf Apps in unserem Regal. Alle sind für Android und werden über Google Play installiert; einige sind noch im geschlossenen Test. YKS, KPSS, Pofito, TileRiff, Sumshot und Böcük Roll gibt es auch im App Store fürs iPhone. Die meisten sind auf Türkisch; Sumshot und Böcük Roll gibt es auch auf Englisch und Deutsch, TileRiff auf Englisch, Tadaroo ist auf Englisch, Tally Tracks gibt es in 11 Sprachen.'],
           apps: true,
         },
         {
