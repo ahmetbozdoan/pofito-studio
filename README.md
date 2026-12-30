@@ -78,7 +78,8 @@ Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizi
 
 Telefonu TV'nin altına koy, ekranı TV'ye yansıt, geri çekil ve vücudunla oyna. Tadaroo ön kamerayla hareketlerini görür; kumanda ya da ek cihaz gerekmez. Oyunun dili İngilizce.
 
-- 6 oyun: Dodge the X, Pose Wall, Snap Dodge, Yoga, Together, Learn & Play
+- 10 hareket oyunu: Dodge the X, Splat!, Freeze Dance, Pose Wall, Snap Dodge, Copycat, Super Save, Cake Tower, Yoga, Together; ayrıca İngilizce kelime oyunları
+- Ücretsiz indirilir; isteğe bağlı yıllık Tadaroo Family aboneliği (3 gün ücretsiz deneme) bütün oyunları, pozları ve kostümleri açar
 - 1 ya da 2 oyuncu aynı anda; seçmek için elini kaldır
 - Kamera görüntüsü yalnız telefonda işlenir; kaydedilmez, gönderilmez
 - Hesap yok, reklam yok, ölçüm yok
@@ -90,7 +91,7 @@ Telefonu TV'nin altına koy, ekranı TV'ye yansıt, geri çekil ve vücudunla oy
 | <img src="public/media/tadaroo/kare-1.webp" width="260" alt="Duvardaki şekle gir"> | <img src="public/media/tadaroo/kare-2.webp" width="260" alt="Çarpılardan kaç"> | <img src="public/media/tadaroo/kare-3.webp" width="260" alt="Oynarken İngilizce"> |
 | Duvar yaklaşıyor: pozu yap, delikten geç. | İki oyuncu yan yana; fotoğraf çekilmeden kırmızı çarpılardan kaç. | Renkler, şekiller ve hareketler sesli anlatımla: "Yellow!" |
 
-**Yakında Google Play'de.**
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.tadaroo.app)
 
 ---
 
