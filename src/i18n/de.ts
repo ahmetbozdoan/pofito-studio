@@ -184,8 +184,10 @@ export const de: Content = {
       tagline: 'Leg die Strecke, schick den Zug los.',
       summary: 'Zieh Sechseckteile und ordne Zahlen derselben Farbe 1, 2, 3; ist das Brett voll, fährt eine Spielzeugbahn deine Strecke.',
       body: 'Zieh eines der drei Teile aus der Ablage aufs Sechseck-Brett. Zahlen derselben Farbe müssen der Reihe nach Nachbarn sein: 1, 2, 3 … Fülle jedes Feld, und die Spielzeugbahn fährt über die Schienen, die du gelegt hast. Jedes Level hat genau eine Lösung. Kein Timer, keine Leben, verlieren geht nicht; Rückgängig ist immer kostenlos.',
-      facts: ['60 handgemachte Level in 12 Kapiteln, je mit einer Lösung', 'Kein Timer, keine Leben, kostenloses Rückgängig', 'Ab Level 41 versperren Felsen den Weg', 'Jeden Tag ein neues Tagesrätsel', 'Dein Zug: 4 Loks, 10 Wagenladungen', 'Offline spielbar, 11 Sprachen'],
+      facts: ['60 Level in 12 Kapiteln, je mit einer Lösung', 'Kein Timer, keine Leben, kostenloses Rückgängig', 'Ab Level 41 versperren Felsen den Weg', 'Jeden Tag ein neues Tagesrätsel', 'Dein Zug: 3 Loks, 10 Wagenladungen', 'Offline spielbar, 11 Sprachen'],
       videoTitle: 'Tally Tracks Store-Bilder: Zahlenlinien auf einem Sechseck-Brett und eine Spielzeugbahn',
+      note,
+      join: join('Das Spiel'),
       stills: [
         ['Leg die Strecke, schick den Zug los', 'Ist das Brett voll, fährt die Spielzeugbahn über deine Schienen.'],
         ['1, 2, 3 … nebeneinander', 'Zahlen derselben Farbe müssen der Reihe nach Nachbarn sein.'],
