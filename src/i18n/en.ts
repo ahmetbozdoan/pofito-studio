@@ -186,8 +186,6 @@ export const en: Content = {
       body: 'Drag one of the three pieces from your tray onto the hex board. Numbers of the same color must be neighbors in order: 1, 2, 3… Fill every cell, and the toy train rides the tracks you laid. Each level has exactly one solution. No timer, no lives, no way to lose; undo is always free.',
       facts: ['60 handcrafted levels in 12 chapters, each with one solution', 'No timer, no lives, free undo', 'Rocks block the way from level 41', 'A new Daily Puzzle every day', 'My Train collection: 4 locomotives, 10 wagon cargos', 'Plays offline, 11 languages'],
       videoTitle: 'Tally Tracks store screens: number lines on a hex board and a toy train',
-      note,
-      join: gameJoin('game'),
       stills: [
         ['Lay your line, send the train', 'When the board is full, the toy train rides the tracks you laid.'],
         ['Line up 1, 2, 3…', 'Numbers of the same color must be neighbors in order.'],

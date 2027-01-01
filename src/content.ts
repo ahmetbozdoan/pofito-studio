@@ -324,7 +324,7 @@ export const apps: App[] = [
     category: {schema: 'GameApplication', label: 'Altıgen tahtada tren ve sayı bulmacası'},
     slug: 'tallytracks',
     for: ['oyun', 'bulmaca'],
-    play: {status: 'testing', url: 'https://play.google.com/apps/testing/com.pofito.tallytracks'},
+    play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.pofito.tallytracks'},
     name: 'Tally Tracks: Tren Bulmacası',
     kind: 'Oyun · Android',
     tagline: 'Hattını kur, tren yola çıksın.',
@@ -335,15 +335,6 @@ export const apps: App[] = [
     poster: '/media/tallytracks/poster.jpg',
     videoTitle: 'Tally Tracks mağaza ekranları: altıgen tahtada sayı hatları ve oyuncak tren',
     actions: [],
-    note: 'Google Play sürümü kapalı testte',
-    join: {
-      title: 'Test grubumuza katıl',
-      body: 'Oyun Google Play’de kapalı testte. İki adımda telefonuna indirebilirsin:',
-      steps: [
-        {label: 'Test grubuna katıl', hint: 'Google Grupları’nda “Gruba katıl”a dokun', href: 'https://groups.google.com/g/bocuk-roll-test'},
-        {label: 'Testçi ol ve indir', hint: 'Aynı Google hesabıyla “Testçi ol”a bas, sonra aynı sayfadan indir', href: 'https://play.google.com/apps/testing/com.pofito.tallytracks'},
-      ],
-    },
     stills: [
       {image: '/media/tallytracks/kare-1.webp', title: 'Hattını kur, tren yola çıksın', body: 'Tahta dolunca oyuncak tren senin döşediğin raylardan geçer.'},
       {image: '/media/tallytracks/kare-2.webp', title: '1, 2, 3… yan yana diz', body: 'Aynı renkteki sayılar sırayla komşu olmalı.'},
