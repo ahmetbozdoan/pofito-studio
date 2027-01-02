@@ -221,8 +221,9 @@ export const apps: App[] = [
     slug: 'tadaroo',
     for: ['cocuk', 'oyun'],
     play: {status: 'live', url: 'https://play.google.com/store/apps/details?id=com.tadaroo.app'},
+    appStore: {status: 'live', url: 'https://apps.apple.com/tr/app/id6848585309'},
     name: 'Tadaroo: Family Motion Games',
-    kind: 'Oyun · Android',
+    kind: 'Oyun · Android ve iPhone',
     tagline: 'Kumanda sensin.',
     summary: 'Telefonu TV’nin altına koy, geri çekil ve vücudunla oyna: çarpılardan kaç, duvardaki şekle gir, poz ver. Kumanda yok, ek cihaz yok.',
     body: 'Tadaroo, telefonun ön kamerasıyla hareketlerini görür ve oturma odanı oyun alanına çevirir. Telefonu TV’nin altına ya da bir rafa koy, ekranı TV’ye yansıt, bir iki adım geri çekil. Kırmızı çarpılardan kaç, yaklaşan duvardaki şekle gir, kamera kareyi yakalamadan kaç. Bir ya da iki kişi aynı anda oynar; anne baba ve çocuk birlikte. Oyunun dili İngilizce.',
@@ -618,7 +619,7 @@ export const info: Info[] = [
       },
       {
         heading: 'Uygulamalarımız',
-        body: ['Şu an rafımızda on iki uygulama var. Hepsi Android için ve Google Play’den indirilir; bazıları henüz kapalı testte, Nöbetçi Eczane yakında. YKS, KPSS, Pofito, TileRiff, Sumshot, Böcük Roll ve Son Dolmuş iPhone’da App Store’da da var.'],
+        body: ['Şu an rafımızda on iki uygulama var. Hepsi Android için ve Google Play’den indirilir; bazıları henüz kapalı testte, Nöbetçi Eczane yakında. YKS, KPSS, Pofito, TileRiff, Sumshot, Böcük Roll, Son Dolmuş ve Tadaroo iPhone’da App Store’da da var.'],
         apps: true,
       },
       {
@@ -838,7 +839,7 @@ export const info: Info[] = [
           'Sumshot: yalnız oyuncu isteyince açılan ödüllü Google AdMob reklamları (alt şerit yok), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, güçlendirici, reklam ve satın alma olayları). Altın paketleri Google Play üzerinden satılır.',
           'Wordfling: Google AdMob reklamları (alt şerit ve isteğe bağlı ödüllü video), GameAnalytics ölçümü (rastgele kimlik, cihaz modeli, Android sürümü, bölüm ilerlemesi, ipucu, reklam ve satın alma olayları). Reklamsız sürüm ve ipucu paketi Google Play üzerinden satılır.',
           'TileRiff: Google AdMob reklamları (isteğe bağlı ödüllü reklam, 21. bölümden sonra ara sıra geçiş reklamı, 22. bölümden itibaren altta şerit) ve GameAnalytics ile anonim ölçüm (ayarlardan kapatılabilir). Dünya sıralaması, haftalık kupa, davet ve hediyeler için Google Firebase’de anonim hesap açılır. Bölüm ilerlemesi ve ayarlar telefonda durur. Reklamsız paket ara ve şerit reklamları kapatır.',
-          'Tadaroo: reklam yok. Android sürümünde ölçüm ve internet izni de yok. Hazırlanan iPhone sürümünde hareketi algılayan Google MediaPipe kitaplığı, Google’a kullanım ve performans ölçümü gönderebilir; kamera görüntüsü gönderilmez. Kamera yalnız oyun sırasında hareketleri algılamak için kullanılır; görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Oyun ayarları yalnız telefonda durur. İsteğe bağlı Tadaroo Family aboneliği Android’de Google Play, iPhone’da App Store üzerinden satılır.',
+          'Tadaroo: reklam yok. Android sürümünde ölçüm ve internet izni de yok. iPhone sürümünde hareketi algılayan Google MediaPipe kitaplığı, Google’a kullanım ve performans ölçümü gönderebilir; kamera görüntüsü gönderilmez. Kamera yalnız oyun sırasında hareketleri algılamak için kullanılır; görüntü telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Oyun ayarları yalnız telefonda durur. İsteğe bağlı Tadaroo Family aboneliği Android’de Google Play, iPhone’da App Store üzerinden satılır.',
           'Son Dolmuş: reklam yok. 0.15 sürümünden itibaren GameAnalytics ölçümü var (rastgele kimlik, oynanan geceler, seferin sonucu, modifiye ekranı ve jeton alımı, oturum süresi, kare hızı, hatalar, oyun ve işletim sistemi sürümü); oyunun Ayarlar bölümünden kapatılır. Android’deki Sohbet sürer modunda oyun, yazdığın Twitch kanalının herkese açık sohbetine bağlanır; mesajlar kaydedilmez. Oyun kaydı telefonda durur; jeton paketleri ve Karakış Hattı Android’de Google Play, iPhone’da App Store üzerinden satılır.',
           'Böcük Roll: yalnız oyuncu isteyince açılan ödüllü reklamlar; bu reklamlar çocuklara yönelik olarak işaretlenir, kişiselleştirilmez ve reklam kimliği kullanılmaz. GameAnalytics ölçümü var. Çevrim içi oyunda takma adın, kıyafetin ve hamlelerin odadaki diğer oyunculara iletilir; sunucu bunları saklamaz, sohbet yok.',
           'YKS Konu Takip Çizelgesi ve KPSS & AGS Takip Çizelgesi: Google AdMob reklamları, GameAnalytics ölçümü (rastgele kimlik, cihaz ve Android sürümü, ekran ve kullanım olayları, uygulama hataları). Çalışma kayıtların telefonda durur; günlük hatırlatmalar telefonda kurulur. Yedekler yalnız senin paylaştığın dosyalardır.',

@@ -74,7 +74,7 @@ Sen bir hamam böceğisin ve tek çıkış yolun yokuşun dibindeki rögar. Fizi
 
 ### <img src="public/media/tadaroo/icon.webp" width="32" align="top" alt=""> Tadaroo: Family Motion Games
 
-**Oyun · Android** · *Kumanda sensin.*
+**Oyun · Android ve iPhone** · *Kumanda sensin.*
 
 Telefonu TV'nin altına koy, ekranı TV'ye yansıt, geri çekil ve vücudunla oyna. Tadaroo ön kamerayla hareketlerini görür; kumanda ya da ek cihaz gerekmez. Oyunun dili İngilizce.
 
@@ -82,7 +82,7 @@ Telefonu TV'nin altına koy, ekranı TV'ye yansıt, geri çekil ve vücudunla oy
 - Ücretsiz indirilir; isteğe bağlı yıllık Tadaroo Family aboneliği (3 gün ücretsiz deneme) bütün oyunları, pozları ve kostümleri açar
 - 1 ya da 2 oyuncu aynı anda; seçmek için elini kaldır
 - Kamera görüntüsü yalnız telefonda işlenir; kaydedilmez, gönderilmez
-- Hesap yok, reklam yok, ölçüm yok
+- Hesap yok, reklam yok; Android sürümünde ölçüm de yok
 
 <img src="public/media/tadaroo/poster.jpg" width="640" alt="Tadaroo ana menüsü: altı oyun kartı ve arkada oynayan bir aile">
 
@@ -91,7 +91,7 @@ Telefonu TV'nin altına koy, ekranı TV'ye yansıt, geri çekil ve vücudunla oy
 | <img src="public/media/tadaroo/kare-1.webp" width="260" alt="Duvardaki şekle gir"> | <img src="public/media/tadaroo/kare-2.webp" width="260" alt="Çarpılardan kaç"> | <img src="public/media/tadaroo/kare-3.webp" width="260" alt="Oynarken İngilizce"> |
 | Duvar yaklaşıyor: pozu yap, delikten geç. | İki oyuncu yan yana; fotoğraf çekilmeden kırmızı çarpılardan kaç. | Renkler, şekiller ve hareketler sesli anlatımla: "Yellow!" |
 
-[Google Play'den indir](https://play.google.com/store/apps/details?id=com.tadaroo.app)
+[Google Play'den indir](https://play.google.com/store/apps/details?id=com.tadaroo.app) · [App Store'dan indir](https://apps.apple.com/tr/app/id6848585309)
 
 ---
 
